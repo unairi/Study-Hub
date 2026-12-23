@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% block title %}Homework | IB Study Hub{% endblock %}
+{% block extra_css %}
+<style>
+    .ib-homework-filters {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .ib-filter-btn {
+        padding: 9px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--ib-gray-300);
+        background: white;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: var(--ib-gray-700);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        box-shadow: var(--ib-shadow-sm);
+    }
+    .ib-filter-btn:hover {
+        border-color: var(--ib-light-blue);
+        color: var(--ib-blue);
+        transform: translateY(-1px);
+    }
+    .ib-filter-btn.active {
+        background: linear-gradient(135deg, var(--ib-blue) 0%, var(--ib-light-blue) 100%);
+        color: white;
+        border-color: var(--ib-blue);
+        box-shadow: var(--ib-shadow-md);
+    }
+    .ib-homework-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+    .ib-homework-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ib-homework-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--ib-shadow-md);
+    }
+    .ib-status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: capitalize;
+        letter-spacing: 0.3px;
+    }
+    .ib-status-badge::before {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+    .ib-status-overdue,
+    .ib-status-due-today {
+        background-color: #fdecea;
+        color: #b02a37;
+    }
+    .ib-status-due-soon {
+        background-color: #fff4e5;
+        color: #9a6700;
+    }
+    .ib-status-not-started {
+        background-color: var(--ib-gray-200);
+        color: var(--ib-gray-700);
+    }
+    .ib-status-in-progress {
+        background-color: #d1ecf1;
+        color: #0c5460;
+    }
+    .ib-status-completed {
+        background-color: #e6f4ea;
+        color: #1e7e34;
+    }
+    .ib-status-submitted {
+        background-color: #e7f1fb;
+        color: #0b5ed7;
+    }
+    .ib-homework-meta-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 16px;
+        padding: 14px 16px;
+        background: var(--ib-gray-100);
+        border-radius: var(--ib-border-radius);
+    }
+    .ib-homework-meta-grid div {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    .ib-homework-meta-grid strong {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--ib-gray-500);
+        font-weight: 600;
+    }
+    .ib-homework-meta-grid span {
+        font-size: 0.95rem;
+        color: var(--ib-gray-800);
+        font-weight: 500;
+    }
+    .ib-progress-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        font-size: 0.85rem;
+        color: var(--ib-gray-600);
+    }
+    .ib-card-footer-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+    }
+    @media (max-width: 768px) {
+        .ib-homework-meta-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ib-section-header">
+    <h2 class="ib-section-title">Homework & Assignments</h2>
+    <p class="ib-text-muted">Manage all your IB coursework and assessments</p>
+</div>
+
+<!-- Filter Buttons -->
+<div class="ib-homework-filters">
+    <button class="ib-filter-btn active" data-filter="all">All <span class="ib-filter-count">12</span></button>
+    <button class="ib-filter-btn" data-filter="overdue">Overdue <span class="ib-filter-count">2</span></button>
+    <button class="ib-filter-btn" data-filter="due-today">Due Today <span class="ib-filter-count">1</span></button>
+    <button class="ib-filter-btn" data-filter="due-soon">Due Soon <span class="ib-filter-count">4</span></button>
+    <button class="ib-filter-btn" data-filter="not-started">Not Started <span class="ib-filter-count">5</span></button>
+</div>
+
+<!-- Homework Cards -->
+<div class="ib-homework-list">
+    {% for homework in all_homework %}
+    <div class="ib-card ib-homework-card {% if homework.status == 'overdue' %}overdue{% elif homework.status == 'due_today' %}due-today{% elif homework.status == 'due_soon' %}due-soon{% endif %}">
+        <div class="ib-card-header">
+            <div class="ib-grid ib-grid-2" style="align-items: center;">
+                <div>
+                    <h4 class="ib-card-title">{{ homework.title }}</h4>
+                    <p class="ib-card-subtitle ib-text-muted">
+                        {{ homework.subject }} • {{ homework.assessment_type }} • HL/SL
+                    </p>
+                </div>
+                <div style="text-align: right;">
+                    <span class="ib-status-badge ib-status-{{ homework.status.replace('_', '-') }}">{{ homework.status.replace('_', ' ') }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="ib-card-body">
+            <p>{{ homework.description }}</p>
+
+            <div class="ib-homework-meta-grid">
+                <div>
+                    <strong>Due Date</strong>
+                    <span>{{ homework.due_date }}</span>
+                </div>
+                <div>
+                    <strong>Subject</strong>
+                    <span>{{ homework.subject }}</span>
+                </div>
+                <div>
+                    <strong>Assessment Type</strong>
+                    <span>{{ homework.assessment_type }}</span>
+                </div>
+            </div>
+        </div>
+        <div class="ib-card-footer">
+            <div class="ib-grid ib-grid-2" style="align-items: center;">
+                <div>
+                    <div class="ib-progress-label">
+                        <span>Progress</span>
+                        <span>{{ homework.progress }}%</span>
+                    </div>
+                    <span class="ib-progress">
+                        <div class="ib-progress-bar {% if homework.progress >= 50 %}success{% elif homework.progress >= 25 %}warning{% endif %}" style="width: {{ homework.progress }}%"></div>
+                    </span>
+                </div>
+                <div class="ib-card-footer-actions">
+                    <button class="ib-btn ib-btn-outline ib-btn-small">Mark as Complete</button>
+                    <button class="ib-btn ib-btn-primary ib-btn-small">View Details</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- IB-Specific Homework Info -->
+<div class="ib-card" style="margin-top: 30px;">
+    <div class="ib-card-header">
+        <h3 class="ib-card-title">📚 IB Homework Resources</h3>
+    </div>
+    <div class="ib-card-body">
+        <p class="ib-text-muted">Use these resources to support your IB assignments:</p>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+            <li><strong>Extended Essay</strong> - Check the Resources section for EE guides and examples</li>
+            <li><strong>Internal Assessments (IA)</strong> - Subject-specific IA criteria and samples</li>
+            <li><strong>Theory of Knowledge (TOK)</strong> - TOK essay prompts and exhibition guidance</li>
+            <li><strong>Electives</strong> - Group 3 and Group 4 subject resources</li>
+        </ul>
+    </div>
+</div>
+
+{% endblock %}

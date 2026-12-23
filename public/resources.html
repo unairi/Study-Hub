@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+{% block title %}Resources | IB Study Hub{% endblock %}
+{% block extra_css %}
+<style>
+    .ib-resources-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+    }
+    .ib-resource-card {
+        border-left: 4px solid var(--ib-blue);
+    }
+    .ib-resource-card.core {
+        border-left-color: var(--ib-blue);
+    }
+    .ib-resource-card.support {
+        border-left-color: var(--ib-green);
+    }
+    .ib-resource-card.external {
+        border-left-color: #6f42c1;
+    }
+    .ib-resource-icon {
+        font-size: 2rem;
+        margin-bottom: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ib-section-header">
+    <h2 class="ib-section-title">Study Resources</h2>
+    <p class="ib-text-muted">Curated materials for IB Diploma Programme success</p>
+</div>
+
+<!-- Core Subject Resources -->
+<div class="ib-section-header">
+    <h3 class="ib-section-title">📚 Core Subject Resources</h3>
+    <span class="ib-tag">Group 1-5 Subjects</span>
+</div>
+
+<div class="ib-grid ib-grid-2 ib-resources-grid">
+    {% for subject in core_subjects %}
+    <div class="ib-card ib-resource-card core">
+        <div class="ib-card-header">
+            <div class="ib-resource-icon">{{ subject.icon }}</div>
+            <h4 class="ib-card-title">{{ subject.name }}</h4>
+        </div>
+        <div class="ib-card-body">
+            <ul style="padding-left: 20px; font-size: 0.9rem;">
+                {% for resource in subject.resources %}
+                <li style="margin-bottom: 5px;">
+                    <a href="{{ resource.url }}" class="ib-text-primary" style="text-decoration: none;">
+                        {{ resource.title }}
+                    </a>
+                    <span style="font-size: 0.8rem; color: var(--ib-gray-500);">{{ resource.type }}</span>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Extended Essay & TOK Resources -->
+<div class="ib-section-header">
+    <h3 class="ib-section-title">🎓 Extended Essay & TOK</h3>
+    <span class="ib-tag">Core Components</span>
+</div>
+
+<div class="ib-grid ib-grid-2" style="margin-bottom: 30px;">
+    <div class="ib-card ib-resource-card">
+        <div class="ib-card-header">
+            <h4 class="ib-card-title">Extended Essay</h4>
+        </div>
+        <div class="ib-card-body">
+            <ul style="padding-left: 20px;">
+                <li><a href="#" class="ib-text-primary">EE Topic Selection Guide</a></li>
+                <li><a href="#" class="ib-text-primary">IB Criteria & Assessment Grid</a></li>
+                <li><a href="#" class="ib-text-primary">EE Sample Papers (2020-2025)</a></li>
+                <li><a href="#" class="ib-text-primary">Citation & Referencing (IB format)</a></li>
+                <li><a href="#" class="ib-text-primary">EE Supervisor Meeting Log</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="ib-card ib-resource-card">
+        <div class="ib-card-header">
+            <h4 class="ib-card-title">Theory of Knowledge</h4>
+        </div>
+        <div class="ib-card-body">
+            <ul style="padding-left: 20px;">
+                <li><a href="#" class="ib-text-primary">TOK Essay Planning</a></li>
+                <li><a href="#" class="ib-text-primary">Exhibition Guide & Examples</a></li>
+                <li><a href="#" class="ib-text-primary">Knowledge Questions Database</a></li>
+                <li><a href="#" class="ib-text-primary">AO1 & AO2 Assessment Breakdown</a></li>
+                <li><a href="#" class="ib-text-primary">Real World Conditions Explained</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- CAS Resources -->
+<div class="ib-section-header">
+    <h3 class="ib-section-title">🌱 CAS (Creativity, Activity, Service)</h3>
+    <span class="ib-tag">Community & Wellbeing</span>
+</div>
+
+<div class="ib-card">
+    <div class="ib-card-header">
+        <h4 class="ib-card-title">CAS Project Ideas & Templates</h4>
+    </div>
+    <div class="ib-card-body">
+        <div class="ib-grid ib-grid-3">
+            <div class="ib-card" style="border: none; box-shadow: none;">
+                <div class="ib-card-body">
+                    <h5>Creativity</h5>
+                    <ul style="font-size: 0.9rem; padding-left: 20px;">
+                        <li>Arts & Performance</li>
+                        <li>Writing & Publishing</li>
+                        <li>Digital Media Projects</li>
+                        <li>Community Events</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ib-card" style="border: none; box-shadow: none;">
+                <div class="ib-card-body">
+                    <h5>Activity</h5>
+                    <ul style="font-size: 0.9rem; padding-left: 20px;">
+                        <li>Sports & Fitness</li>
+                        <li>Adventure Activities</li>
+                        <li>Health & Wellness</li>
+                        <li>Learning New Skills</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ib-card" style="border: none; box-shadow: none;">
+                <div class="ib-card-body">
+                    <h5>Service</h5>
+                    <ul style="font-size: 0.9rem; padding-left: 20px;">
+                        <li>Community Service</li>
+                        <li>Environmental Projects</li>
+                        <li>Global Issues</li>
+                        <li>Social Impact Initiatives</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- IB Exams & Revision -->
+<div class="ib-section-header">
+    <h3 class="ib-section-title">📝 IB Exams & Revision</h3>
+    <span class="ib-tag">Practice & Preparation</span>
+</div>
+
+<div class="ib-card">
+    <div class="ib-card-header">
+        <h4 class="ib-card-title">Past Papers & Revision Resources</h4>
+    </div>
+    <div class="ib-card-body">
+        <p class="ib-text-muted">Access official IB materials and curated revision guides:</p>
+        <ul style="margin-top: 15px; padding-left: 20px;">
+            <li><strong>Official IB Publications:</strong> Mathematics, Sciences, and LA guides</li>
+            <li><strong>Past Papers:</strong> November and May sessions (10-year archive)</li>
+            <li><strong>Revision Timetables:</strong> Subject-specific study schedules</li>
+            <li><strong>Mind Maps & Cheatsheets:</strong> Student-created learning materials</li>
+            <li><strong>Exam Technique:</strong> Time management and marking scheme guides</li>
+        </ul>
+    </div>
+</div>
+
+<!-- External Links Section -->
+<div class="ib-section-header">
+    <h3 class="ib-section-title">🔗 External Resources</h3>
+    <span class="ib-tag">Verified Links</span>
+</div>
+
+<div class="ib-grid ib-grid-3">
+    <div class="ib-card ib-resource-card external">
+        <div class="ib-card-header">
+            <h4 class="ib-card-title">IBO Website</h4>
+        </div>
+        <div class="ib-card-body">
+            <p style="font-size: 0.9rem;">Official International Baccalaureate Organisation resources</p>
+            <a href="https://ibo.org" class="ib-btn ib-btn-outline" target="_blank">Visit ibo.org</a>
+        </div>
+    </div>
+    
+    <div class="ib-card ib-resource-card external">
+        <div class="ib-card-header">
+            <h4 class="ib-card-title">Revision Village</h4>
+        </div>
+        <div class="ib-card-body">
+            <p style="font-size: 0.9rem;">Math-specific exam-style questions and analytics</p>
+            <a href="https://revisionvillage.com" class="ib-btn ib-btn-outline" target="_blank">Visit Revision Village</a>
+        </div>
+    </div>
+    
+    <div class="ib-card ib-resource-card external">
+        <div class="ib-card-header">
+            <h4 class="ib-card-title">Khan Academy</h4>
+        </div>
+        <div class="ib-card-body">
+            <p style="font-size: 0.9rem;">Free video lessons for Math, Science, and Economics</p>
+            <a href="https://khanacademy.org" class="ib-btn ib-btn-outline" target="_blank">Visit Khan Academy</a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
