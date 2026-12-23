@@ -1,0 +1,267 @@
+{% extends "base.html" %}
+{% block title %}Practice | IB Study Hub{% endblock %}
+{% block extra_css %}
+<style>
+    .practice-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .practice-header {
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .practice-header h1 {
+        font-size: 1.8rem;
+        color: var(--ib-gray-800);
+        margin-bottom: 8px;
+    }
+
+    .practice-header p {
+        color: var(--ib-gray-500);
+        font-size: 0.95rem;
+    }
+
+    .subject-selector {
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .subject-selector label {
+        font-weight: 500;
+        color: var(--ib-gray-700);
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .subject-selector select {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid var(--ib-gray-300);
+        border-radius: 8px;
+        font-size: 1rem;
+        background: #fff;
+        cursor: pointer;
+    }
+
+    .subject-selector select:focus {
+        outline: none;
+        border-color: var(--ib-blue);
+        box-shadow: 0 0 0 3px var(--ib-blue-100);
+    }
+
+    .practice-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+    }
+
+    .practice-card {
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        transition: transform 0.2s ease;
+    }
+
+    .practice-card:hover {
+        transform: translateY(-2px);
+    }
+
+    .practice-card h3 {
+        font-size: 1.2rem;
+        color: var(--ib-gray-800);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .practice-card p {
+        color: var(--ib-gray-500);
+        font-size: 0.95rem;
+        margin-bottom: 20px;
+    }
+
+    .practice-card.available {
+        border-left: 4px solid #10b981;
+    }
+
+    .practice-card.unavailable {
+        opacity: 0.6;
+    }
+
+    .exam-generator {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        margin-top: 30px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .exam-generator h3 {
+        font-size: 1.3rem;
+        color: var(--ib-gray-800);
+        margin-bottom: 20px;
+    }
+
+    .exam-generator label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 500;
+        color: var(--ib-gray-700);
+    }
+
+    .exam-generator select,
+    .exam-generator input {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid var(--ib-gray-300);
+        border-radius: 8px;
+        font-size: 1rem;
+        margin-bottom: 15px;
+        background: #fff;
+    }
+
+    .exam-generator select:focus,
+    .exam-generator input:focus {
+        outline: none;
+        border-color: var(--ib-blue);
+        box-shadow: 0 0 0 3px var(--ib-blue-100);
+    }
+
+    .exam-details {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 20px;
+    }
+
+    .exam-details p {
+        margin: 8px 0;
+        font-size: 0.95rem;
+    }
+
+    .ib-btn-small {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+        border-radius: 6px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="practice-page">
+
+    <div class="practice-header">
+        <h1>Practice Zone</h1>
+        <p>Test your knowledge and prepare for IB exams</p>
+    </div>
+
+    <!-- Subject Selector -->
+    <div class="subject-selector">
+        <label>Select Subject</label>
+        <select id="subject-select" onchange="loadPracticeQuestions(this.value)">
+            <option value="">All Subjects</option>
+            {% for subject in subjects %}
+            <option value="{{ subject.name }}" {% if subject.name == (subject|evaluate|default if False else '') %}selected{% endif %}>
+                {{ subject.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Practice Questions Grid -->
+    <div class="practice-grid">
+        {% for question in questions %}
+        <div class="practice-card {% if question.status == 'available' %}available{% else %}unavailable{% endif %}">
+            <h3>{{ question.title }}</h3>
+            <p>{{ question.description | default('Practice question to test your understanding') }}</p>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span>Type: {{ question.type }}</span>
+                <span>Difficulty: {{ question.difficulty }}</span>
+            </div>
+        </div>
+        {% else %}
+        <div class="practice-card unavailable">
+            <h3>No questions available</h3>
+            <p>Select a subject to load practice questions</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Exam Generator -->
+    <div class="exam-generator">
+        <h3>Generate Practice Exam</h3>
+        
+        <label for="exam-subject">Subject</label>
+        <select id="exam-subject">
+            <option value="">Select Subject</option>
+            {% for subject in subjects %}
+            <option value="{{ subject.name }}">{{ subject.name }}</option>
+            {% endfor %}
+        </select>
+        
+        <label for="exam-class">Class Level</label>
+        <select id="exam-class">
+            <option value="">Select Level</option>
+            <option value="HL">Higher Level (HL)</option>
+            <option value="SL">Standard Level (SL)</option>
+        </select>
+        
+        <label for="exam-questions">Number of Questions</label>
+        <input type="number" id="exam-questions" min="5" max="20" value="10">
+        
+        <label for="exam-duration">Duration</label>
+        <input type="text" id="exam-duration" value="60 min">
+        
+        <button class="ib-btn ib-btn-primary ib-btn-small" onclick="generateExam()">Generate Exam</button>
+        
+        <div id="exam-result" class="exam-details" style="margin-top: 20px; display: none;"></div>
+    </div>
+
+</div>
+
+<script>
+function loadPracticeQuestions(subject) {
+    // Fetch practice questions for the selected subject
+    console.log('Loading questions for:', subject);
+}
+
+function generateExam() {
+    const subject = document.getElementById('exam-subject').value;
+    const classLevel = document.getElementById('exam-class').value;
+    const numQuestions = document.getElementById('exam-questions').value;
+    
+    if (!subject || !classLevel) {
+        alert('Please select both subject and class level');
+        return;
+    }
+    
+    // Show loading state
+    const resultDiv = document.getElementById('exam-result');
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = '<p>Generating exam...</p>';
+    
+    // In a real implementation, this would call an API endpoint
+    setTimeout(() => {
+        resultDiv.innerHTML = \`
+            <p><strong>Exam Generated!</strong></p>
+            <p>Subject: {{ subject || 'Select Subject' }}</p>
+            <p>Level: {{ classLevel || 'Select Level' }}</p>
+            <p>Questions: {{ numQuestions }}</p>
+            <p>Duration: 60 min</p>
+            <p>This is a practice exam to help you prepare for IB assessments.</p>
+        \`;
+    }, 1000);
+}
+</script>
+{% endblock %}

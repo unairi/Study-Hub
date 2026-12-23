@@ -21,9 +21,32 @@
                     <li><a href="/activities" class="ib-nav-link {% if active_page == 'activities' %}ib-nav-link-active{% endif %}">Activities</a></li>
                     <li><a href="/questions" class="ib-nav-link {% if active_page == 'questions' %}ib-nav-link-active{% endif %}">Questions</a></li>
                     <li><a href="/resources" class="ib-nav-link {% if active_page == 'resources' %}ib-nav-link-active{% endif %}">Resources</a></li>
+                    <li><a href="/practice" class="ib-nav-link {% if active_page == 'practice' %}ib-nav-link-active{% endif %}">Practice</a></li>
                     <li><a href="/profile" class="ib-nav-link {% if active_page == 'profile' %}ib-nav-link-active{% endif %}">Profile</a></li>
                 </ul>
             </nav>
+            <div class="ib-header-actions">
+                {% if user_id %}
+                <div class="ib-user-menu">
+                    <button class="ib-user-btn" onclick="toggleUserMenu()">
+                        <span class="ib-user-initials">{{ user_initials|default('U') }}</span>
+                    </button>
+                    <div class="ib-user-dropdown" id="user-dropdown">
+                        <div class="ib-user-info">
+                            <span class="ib-user-name">{{ user_name|default('Student') }}</span>
+                            <span class="ib-user-email">{{ user_email|default('student@example.com') }}</span>
+                        </div>
+                        <div class="ib-user-dropdown-divider"></div>
+                        <a href="/profile" class="ib-user-dropdown-item">Profile & Classes</a>
+                        <a href="/gmail/connect" class="ib-user-dropdown-item">Connect Gmail</a>
+                        <div class="ib-user-dropdown-divider"></div>
+                        <a href="/logout" class="ib-user-dropdown-item ib-user-dropdown-danger">Logout</a>
+                    </div>
+                </div>
+                {% else %}
+                <a href="/login" class="ib-btn ib-btn-primary">Sign In</a>
+                {% endif %}
+            </div>
         </div>
     </header>
 
@@ -40,5 +63,21 @@
     </footer>
 
     {% block extra_js %}{% endblock %}
+    <script>
+    // User dropdown toggle
+    function toggleUserMenu() {
+        const dropdown = document.getElementById('user-dropdown');
+        if (dropdown) dropdown.classList.toggle('show');
+    }
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(e) {
+        const dropdown = document.getElementById('user-dropdown');
+        const btn = document.querySelector('.ib-user-btn');
+        if (dropdown && btn && !dropdown.contains(e.target) && !btn.contains(e.target)) {
+            dropdown.classList.remove('show');
+        }
+    });
+    </script>
 </body>
 </html>

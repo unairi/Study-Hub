@@ -3513,6 +3513,80 @@
           "status": "unsigned"
         }
       }
+    },
+    "web-design": {
+      "version": "1.0.0",
+      "registry": "https://clawhub.ai",
+      "installedAt": 1798040451494,
+      "ownerHandle": "wpank",
+      "artifact": {
+        "kind": "archive",
+        "sha256": "69540c33d3bf3280dd631011a05c68e8a896ba7ea61fdd79c919704df7a4cd8f",
+        "integrity": "sha256-aVQMM9O/MoDdYxARoFxo6KiWun6mH915yRlwTfekzY8="
+      },
+      "skillFile": {
+        "path": "SKILL.md",
+        "sha256": "5d31016a179e1985c609ed85117d2cc4e3fcd38c40f6748d0752693eb77e2434"
+      },
+      "fileTreeSha256": "sha256:f1b4f6270facf592d508cd97c6fdd8bd87f5a6d54abb4a58e3d62135e4c10939",
+      "verification": {
+        "schema": "clawhub.skill.verify.v1",
+        "ok": false,
+        "decision": "fail",
+        "reasons": [
+          "security.status_not_clean"
+        ],
+        "card": {
+          "available": true,
+          "path": "skill-card.md",
+          "url": "https://wry-manatee-359.convex.site/api/v1/skills/web-design/card?ownerHandle=wpank&version=1.0.0",
+          "sha256": "91430286aeb8af069df30bf102330b4b07091953e07e61476afbf83326bd2b2d",
+          "size": 1895,
+          "contentType": "text/markdown; charset=utf-8"
+        },
+        "artifact": {
+          "sourceFingerprint": "bd70df0a37a36f17ad325917300ddc865efa50476dbae73ab7a5dfe1f63f7e27",
+          "bundleFingerprints": [
+            "81569ff6c96874029f7478704cd0d0fc970a89576b1992423e668b93c9bf5c73",
+            "1e6324b2df3e6ac7fd9b74900f5aca0d43d656095c1ea7672c004553e27c5e64"
+          ],
+          "files": [
+            {
+              "path": "README.md",
+              "size": 2286,
+              "sha256": "79b577bd51d8aa95f5afcc36b7fa95f1d5efcb46933e23172a91abe2a229cf16",
+              "contentType": "text/markdown"
+            },
+            {
+              "path": "SKILL.md",
+              "size": 11251,
+              "sha256": "5d31016a179e1985c609ed85117d2cc4e3fcd38c40f6748d0752693eb77e2434",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        "provenance": {
+          "source": "unavailable",
+          "reason": "No server-resolved GitHub import provenance is stored for this version."
+        },
+        "security": {
+          "status": "suspicious",
+          "passed": false,
+          "rawStatus": "suspicious",
+          "verdict": "suspicious",
+          "confidence": "medium",
+          "summary": "The skill content is ordinary web-design guidance, but its install instructions rely on mutable unpinned remote executors that users should review before running.",
+          "model": null,
+          "checkedAt": 1789058062118,
+          "scannerReports": {
+            "aig": null,
+            "skillspector": null
+          }
+        },
+        "signature": {
+          "status": "unsigned"
+        }
+      }
     }
   }
 }
