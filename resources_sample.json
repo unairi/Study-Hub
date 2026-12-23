@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "total_resources": 3,
+    "last_updated": "2026-12-23T13:36:00",
+    "generated_by": "resources_sync.py",
+    "source_sheets": []
+  },
+  "resources": [
+    {
+      "title": "Algebra Fundamentals",
+      "link": "https://docs.google.com/document/d/1abc123/edit",
+      "subject": "Math | Algebra",
+      "type": "document",
+      "external_badge": false,
+      "source_sheet": "https://docs.google.com/spreadsheets/d/1xyz789/edit"
+    },
+    {
+      "title": "Photosynthesis Explained",
+      "link": "https://www.khanacademy.org/science/biology/photosynthesis",
+      "subject": "Science | Biology",
+      "type": "link",
+      "external_badge": true,
+      "source_sheet": "https://docs.google.com/spreadsheets/d/1xyz789/edit"
+    },
+    {
+      "title": "Python Basics Video",
+      "link": "https://www.youtube.com/watch?v=python-basics",
+      "subject": "Computer Science | Programming",
+      "type": "video",
+      "external_badge": true,
+      "source_sheet": "https://docs.google.com/spreadsheets/d/1xyz789/edit"
+    }
+  ]
+}

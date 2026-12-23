@@ -1,0 +1,5 @@
+{
+  "buildCommand": "pip install -r requirements.txt && python -m py_compile app.py",
+  "outputDirectory": ".",
+  "framework": "flask"
+}

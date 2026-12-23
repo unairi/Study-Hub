@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Add New Assignment | IB Study Hub{% endblock %}
+{% block extra_css %}
+<style>
+    .ib-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+    .ib-form-group {
+        margin-bottom: 20px;
+    }
+    .ib-form-group.full-width {
+        grid-column: 1 / -1;
+    }
+    .ib-form-control {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--ib-gray-300);
+        border-radius: 6px;
+        font-size: 1rem;
+    }
+    .ib-form-control:focus {
+        outline: none;
+        border-color: var(--ib-blue);
+        box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.25);
+    }
+    .ib-ib-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--ib-blue) 0%, var(--ib-light-blue) 100%);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-weight: 600;
+        margin-top: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ib-section-header">
+    <h2 class="ib-section-title">Add New Assignment</h2>
+    <p class="ib-text-muted">Track your IB homework and assessments</p>
+</div>
+
+<div class="ib-card">
+    <div class="ib-card-header">
+        <h3 class="ib-card-title">Assignment Details</h3>
+    </div>
+    <div class="ib-card-body">
+        <form>
+            <div class="ib-form-grid">
+                <div class="ib-form-group">
+                    <label for="assignment-title" style="font-weight: 500; margin-bottom: 8px;">Assignment Title *</label>
+                    <input type="text" id="assignment-title" class="ib-form-control" placeholder="e.g., Physics HL Option A Essay">
+                </div>
+                
+                <div class="ib-form-group">
+                    <label for="subject" style="font-weight: 500; margin-bottom: 8px;">Subject *</label>
+                    <select id="subject" class="ib-form-control">
+                        <option value="">Select subject</option>
+                        <option value="Physics">Physics HL/SL</option>
+                        <option value="Chemistry">Chemistry HL/SL</option>
+                        <option value="Biology">Biology HL/SL</option>
+                        <option value="Mathematics">Mathematics AA HL/SL/AI HL/SL</option>
+                        <option value="History">History HL/SL</option>
+                        <option value="English">English A LL/AO</option>
+                        <option value="Spanish">Spanish B/ML</option>
+                        <option value="French">French B/SL</option>
+                        <option value="German">German B/SL</option>
+                        <option value="Mandarin">Mandarin B/SL</option>
+                        <option value="Art">Visual Arts HL/SL</option>
+                        <option value="Music">Music HL/SL</option>
+                        <option value="Theatre">Theatre HL/SL</option>
+                        <option value="TOK">Theory of Knowledge</option>
+                        <option value="EE">Extended Essay</option>
+                    </select>
+                </div>
+                
+                <div class="ib-form-group">
+                    <label for="assessment-type" style="font-weight: 500; margin-bottom: 8px;">Assessment Type *</label>
+                    <select id="assessment-type" class="ib-form-control">
+                        <option value="">Select type</option>
+                        <option value="Internal Assessment">Internal Assessment (IA)</option>
+                        <option value="Examination">External Assessment (Exam)</option>
+                        <option value="Essay">Extended Essay</option>
+                        <option value="Oral">Oral Exam</option>
+                        <option value="Paper 1">Paper 1 (MCQ/Short Answer)</option>
+                        <option value="Paper 2">Paper 2 (Essay)</option>
+                        <option value="Task">Task (Emergent)</option>
+                        <option value="Portfolio">Portfolio</option>
+                    </select>
+                </div>
+                
+                <div class="ib-form-group">
+                    <label for="due-date" style="font-weight: 500; margin-bottom: 8px;">Due Date *</label>
+                    <input type="date" id="due-date" class="ib-form-control">
+                </div>
+                
+                <div class="ib-form-group">
+                    <label for="priority" style="font-weight: 500; margin-bottom: 8px;">Priority</label>
+                    <select id="priority" class="ib-form-control">
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+                
+                <div class="ib-form-group">
+                    <label for="level" style="font-weight: 500; margin-bottom: 8px;">Level</label>
+                    <select id="level" class="ib-form-control">
+                        <option value="">HL or SL</option>
+                        <option value="HL">Higher Level (HL)</option>
+                        <option value="SL">Standard Level (SL)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="ib-form-group full-width">
+                <label for="description" style="font-weight: 500; margin-bottom: 8px;">Description / Instructions</label>
+                <textarea id="description" class="ib-form-control" rows="5" placeholder="Add any specific instructions, word limits, or requirements..."></textarea>
+            </div>
+            
+            <div class="ib-form-group full-width">
+                <button type="submit" class="ib-btn ib-btn-primary">Save Assignment</button>
+                <button type="button" class="ib-btn ib-btn-outline" style="margin-left: 10px;">Save as Draft</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div style="margin-top: 20px; padding: 15px; background-color: var(--ib-gray-100); border-radius: 8px;">
+    <p class="ib-text-muted" style="font-size: 0.9rem; margin: 0;">
+        <strong>Tip:</strong> Include assessment criteria reference numbers (e.g., HL Criteria B.2) for better organization.
+    </p>
+</div>
+{% endblock %}

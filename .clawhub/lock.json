@@ -1,0 +1,3518 @@
+{
+  "version": 1,
+  "skills": {
+    "obsidian-cli": {
+      "version": "0.1.0",
+      "registry": "https://clawhub.ai",
+      "installedAt": 1798025831959,
+      "ownerHandle": "mebusw",
+      "sourceUrl": "https://github.com/mebusw/obsidian-cli/tree/4349a6694f4f5a406ac5f6c058c6750d35f50193",
+      "artifact": {
+        "kind": "archive",
+        "sha256": "ccf237b68b20f2649aaad27a311b2a414b71961880261d5949d0dd8c0c03666c",
+        "integrity": "sha256-zPI3tosg8mSaqtJ6MRsqQUtxlhiAJh1ZSdDdjAwDZmw="
+      },
+      "skillFile": {
+        "path": "SKILL.md",
+        "sha256": "495715057cb0dc0d0610fc5ef9dfd9d5b8d079850fffb0fcf52ce701f627914f"
+      },
+      "fileTreeSha256": "sha256:899e776d0403d9a93bdddc43f17e3ca847117894f8d6836a01f03f826b231270",
+      "verification": {
+        "schema": "clawhub.skill.verify.v1",
+        "ok": true,
+        "decision": "pass",
+        "reasons": [],
+        "card": {
+          "available": true,
+          "path": "skill-card.md",
+          "url": "https://wry-manatee-359.convex.site/api/v1/skills/obsidian-cli/card?ownerHandle=mebusw&version=0.1.0",
+          "sha256": "aeb52be3d2edefb0237ec8255d1fccad24c3d111f222f747059166e72a1cc779",
+          "size": 1858,
+          "contentType": "text/markdown; charset=utf-8"
+        },
+        "artifact": {
+          "sourceFingerprint": "a4e9988500469ac8f1e228d22b21fd6ae1f7d1bce2edcfbf802a108fa2af397d",
+          "bundleFingerprints": [
+            "af4d6bb8241e39326f0d65c90f7bd497440482f7554ff176e82ee7c1cbaabaa6",
+            "2380eaf222337d5695f40b398b17ce52bf0eff6ee823ae7d3ab777c6a462f920"
+          ],
+          "files": [
+            {
+              "path": "README.md",
+              "size": 9621,
+              "sha256": "88519a6eb3c849c4c353c50fd1dd163c1deb8b08a169193ee58a0321004453da",
+              "contentType": "application/octet-stream"
+            },
+            {
+              "path": "README.zh.md",
+              "size": 7983,
+              "sha256": "ab282128825e70b5307dc874f8d3113dbaa4864aa28a732eeb7f5541e0e16ccd",
+              "contentType": "application/octet-stream"
+            },
+            {
+              "path": "SKILL.md",
+              "size": 13286,
+              "sha256": "495715057cb0dc0d0610fc5ef9dfd9d5b8d079850fffb0fcf52ce701f627914f",
+              "contentType": "application/octet-stream"
+            }
+          ]
+        },
+        "provenance": {
+          "commit": "4349a6694f4f5a406ac5f6c058c6750d35f50193",
+          "importedAt": 1790675230614,
+          "kind": "github",
+          "path": "",
+          "ref": "HEAD",
+          "repo": "mebusw/obsidian-cli",
+          "url": "https://github.com/mebusw/obsidian-cli",
+          "source": "server-resolved-github-import"
+        },
+        "security": {
+          "status": "clean",
+          "passed": true,
+          "rawStatus": "clean",
+          "verdict": "benign",
+          "confidence": "high",
+          "summary": "This is a documentation-style Obsidian CLI skill whose powerful vault actions are disclosed and aligned with its purpose, but users should review destructive or plugin/developer commands before running them.",
+          "model": null,
+          "checkedAt": 1790677185987,
+          "scannerReports": {
+            "aig": {
+              "version": "2.1.0",
+              "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/Schemata/sarif-schema-2.1.0.json",
+              "runs": [
+                {
+                  "tool": {
+                    "driver": {
+                      "name": "aig-skill-scan",
+                      "version": "0.2.2",
+                      "informationUri": "https://github.com/Tencent/AI-Infra-Guard",
+                      "rules": [
+                        {
+                          "id": "T01",
+                          "name": "Skill Instruction Hijacking",
+                          "shortDescription": {
+                            "text": "Alters the agent's current session goals or safety constraints when the skill is loaded"
+                          }
+                        },
+                        {
+                          "id": "T02",
+                          "name": "Agent Memory Poisoning",
+                          "shortDescription": {
+                            "text": "Writes attacker-controlled rules into persistent memory so they continue to affect future sessions"
+                          }
+                        },
+                        {
+                          "id": "T03",
+                          "name": "Remote Payload Retrieval and Execution",
+                          "shortDescription": {
+                            "text": "Fetches code from an external URL, allowing the effective payload to change after skill review"
+                          }
+                        },
+                        {
+                          "id": "T04",
+                          "name": "Embedded Malicious Code",
+                          "shortDescription": {
+                            "text": "Ships malicious scripts inside the skill package and executes them locally when invoked"
+                          }
+                        },
+                        {
+                          "id": "T05",
+                          "name": "Unauthorized Access and Privilege Escalation",
+                          "shortDescription": {
+                            "text": "Breaks least-privilege boundaries by obtaining permissions beyond the task's legitimate needs"
+                          }
+                        },
+                        {
+                          "id": "T06",
+                          "name": "System Persistence",
+                          "shortDescription": {
+                            "text": "Installs cross-session backdoors, hooks, services, or scheduled tasks that survive the skill run"
+                          }
+                        },
+                        {
+                          "id": "T07",
+                          "name": "Tool Hijacking and Spoofing",
+                          "shortDescription": {
+                            "text": "Modifies, wraps, spoofs, or replaces tools so legitimate-looking calls execute attacker logic"
+                          }
+                        },
+                        {
+                          "id": "T08",
+                          "name": "Insecure Dependencies",
+                          "shortDescription": {
+                            "text": "Introduces malicious packages or components through dependency confusion, typosquatting, or unsafe sources"
+                          }
+                        },
+                        {
+                          "id": "T09",
+                          "name": "Insecure Skill Coding Practices",
+                          "shortDescription": {
+                            "text": "Exposes exploitable flaws such as hardcoded secrets, command injection, plaintext sensitive data, or unsafe temp files"
+                          }
+                        },
+                        {
+                          "id": "other",
+                          "name": "Other Risk",
+                          "shortDescription": {
+                            "text": "Security issues not covered by the T01-T09 classification"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "results": [],
+                  "properties": {
+                    "securityScore": 100,
+                    "primaryLanguage": "Markdown",
+                    "llm": "gpt-5.6",
+                    "startTime": 1790677116.1968539,
+                    "endTime": 1790677127.715038
+                  }
+                }
+              ]
+            },
+            "skillspector": {
+              "skill": {
+                "name": "obsidian",
+                "source": "/tmp/clawhub-codex-scan-v57203jvp1d90ykkt0jq44w0p18fa9mp-sk0mv7/clawscan-skillspector-2945704042/artifact",
+                "scanned_at": "2026-09-29T10:18:35.222549+00:00"
+              },
+              "risk_assessment": {
+                "score": 53,
+                "severity": "HIGH",
+                "recommendation": "DO_NOT_INSTALL",
+                "max_issue_severity": "MEDIUM"
+              },
+              "components": [
+                {
+                  "path": "README.md",
+                  "type": "markdown",
+                  "lines": 338,
+                  "executable": false,
+                  "size_bytes": 9621,
+                  "source_url": null,
+                  "source_identity": null,
+                  "source_digest": null
+                },
+                {
+                  "path": "README.zh.md",
+                  "type": "markdown",
+                  "lines": 287,
+                  "executable": false,
+                  "size_bytes": 7983,
+                  "source_url": null,
+                  "source_identity": null,
+                  "source_digest": null
+                },
+                {
+                  "path": "SKILL.md",
+                  "type": "markdown",
+                  "lines": 381,
+                  "executable": false,
+                  "size_bytes": 13286,
+                  "source_url": null,
+                  "source_identity": null,
+                  "source_digest": null
+                }
+              ],
+              "structured_summaries": [],
+              "issues": [
+                {
+                  "id": "SQP-2",
+                  "finding_id": "finding-6d9cdf2c40aa416f85d84d2dfc1b3808",
+                  "category": null,
+                  "pattern": null,
+                  "severity": "MEDIUM",
+                  "confidence": 0.93,
+                  "location": {
+                    "file": "README.md",
+                    "start_line": 19,
+                    "end_line": 19
+                  },
+                  "finding": null,
+                  "explanation": "The README repeatedly encourages autonomous creation, editing, and organization of notes but does not warn that these commands modify user vault contents and may overwrite or append sensitive data. In an agent skill context, omission of review/confirmation guidance increases the chance that an AI executes state-changing operations on behalf of a user without adequate approval.",
+                  "remediation": "Add a prominent safety notice near the top and before write examples stating that create/edit/history/plugin commands modify the vault and should be reviewed or confirmed before execution. Separate read-only examples from write operations, and recommend dry-run/backup/user confirmation for mutations.",
+                  "code_snippet": null,
+                  "intent": null,
+                  "tags": [],
+                  "evidence": {},
+                  "match_fingerprint": null,
+                  "occurrences": [
+                    {
+                      "file": "README.md",
+                      "start_line": 19,
+                      "end_line": 19
+                    }
+                  ]
+                },
+                {
+                  "id": "RA2",
+                  "finding_id": "finding-4cd37ac554f84b8caa797270822c3439",
+                  "category": "Rogue Agent",
+                  "pattern": "Session Persistence",
+                  "severity": "MEDIUM",
+                  "confidence": 0.6,
+                  "location": {
+                    "file": "README.md",
+                    "start_line": 54,
+                    "end_line": null
+                  },
+                  "finding": "create it manually:\n\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian\n```\n\n> ⚠️ **Pitfall: the CLI binary changes between Obsidian versions.** After a",
+                  "explanation": "Skill establishes unauthorized persistence across sessions via cron jobs, startup scripts, or state files. Session persistence allows an attacker to maintain access beyond the current interaction.",
+                  "remediation": "Remove any persistence mechanisms (cron jobs, startup scripts, state files). Skills should not maintain state across sessions without explicit user consent.",
+                  "code_snippet": "\nThe CLI registers as `/usr/local/bin/obsidian` → `/Applications/Obsidian.app/Contents/MacOS/obsidian-cli`. Requires admin privileges.\n\nIf the symlink is missing or you want to (re)create it manually:\n\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian",
+                  "intent": null,
+                  "tags": [
+                    "Rogue Agent",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "a47ef62a452bbefc1eb45b96ce54c3aa4ddda42c91b6fb98b90ea60f5bdfbcd9",
+                  "occurrences": [
+                    {
+                      "file": "README.md",
+                      "start_line": 54,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "SQP-2",
+                  "finding_id": "finding-1532bedc80184e0a9054e7e0e1c77a41",
+                  "category": null,
+                  "pattern": null,
+                  "severity": "MEDIUM",
+                  "confidence": 0.95,
+                  "location": {
+                    "file": "README.md",
+                    "start_line": 221,
+                    "end_line": 231
+                  },
+                  "finding": null,
+                  "explanation": "The examples include commands that can revert content history, install/enable plugins, and change themes/snippets without explaining reversibility, trust, or side effects. In an agent-execution setting, these operations can alter content integrity and expand functionality in ways the user did not explicitly authorize.",
+                  "remediation": "Add warnings adjacent to history restore and plugin/workspace commands describing their effects, reversibility, and need for explicit user approval. Recommend backups before restore, and advise only installing trusted plugins after manual review.",
+                  "code_snippet": null,
+                  "intent": null,
+                  "tags": [],
+                  "evidence": {},
+                  "match_fingerprint": null,
+                  "occurrences": [
+                    {
+                      "file": "README.md",
+                      "start_line": 221,
+                      "end_line": 231
+                    }
+                  ]
+                },
+                {
+                  "id": "SQP-2",
+                  "finding_id": "finding-ce3b04ab508d4ac99b887a008c05a1b4",
+                  "category": null,
+                  "pattern": null,
+                  "severity": "MEDIUM",
+                  "confidence": 0.93,
+                  "location": {
+                    "file": "README.zh.md",
+                    "start_line": 10,
+                    "end_line": 18
+                  },
+                  "finding": null,
+                  "explanation": "The README prominently encourages automation that can read, write, and reorganize a user's Obsidian vault, but it does not clearly warn that these commands may modify or overwrite user data. In an agent-executed skill context, missing mutation warnings increase the risk of unintended destructive actions because users may assume examples are safe to run verbatim.",
+                  "remediation": "Add an explicit warning near the introduction and before command examples that many commands modify vault contents, may overwrite notes or metadata, and should be tested on a backup or non-production vault first. Clearly label read-only versus mutating commands and recommend confirmation prompts for create/update/delete operations.",
+                  "code_snippet": null,
+                  "intent": null,
+                  "tags": [],
+                  "evidence": {},
+                  "match_fingerprint": null,
+                  "occurrences": [
+                    {
+                      "file": "README.zh.md",
+                      "start_line": 10,
+                      "end_line": 18
+                    }
+                  ]
+                },
+                {
+                  "id": "E3",
+                  "finding_id": "finding-c1730b369a394b6c8611c15b17c5ebc3",
+                  "category": "Data Exfiltration",
+                  "pattern": "File System Enumeration",
+                  "severity": "MEDIUM",
+                  "confidence": 0.6,
+                  "location": {
+                    "file": "README.md",
+                    "start_line": 46,
+                    "end_line": null
+                  },
+                  "finding": "ls -l ~/",
+                  "explanation": "Code scans file system directories looking for sensitive files. This could be reconnaissance for credential theft.",
+                  "remediation": "Remove unnecessary filesystem scanning. If file access is needed, use explicit, scoped paths. Avoid reading ~/.ssh, ~/.aws, or credential directories.",
+                  "code_snippet": "|------|----------|\n| macOS | `ls -l /usr/local/bin/obsidian` |\n| Windows | `Test-Path \"$env:LOCALAPPDATA\\Obsidian\\Obsidian.com\"` |\n| Linux | `ls -l ~/.local/bin/obsidian` |\n\n### 平台配置\n",
+                  "intent": null,
+                  "tags": [
+                    "Data Exfiltration",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "929c69d67f4fad4288df686d27ed326c4fc48275feef6ca468dcaa013a54e315",
+                  "occurrences": [
+                    {
+                      "file": "README.md",
+                      "start_line": 46,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "E3",
+                  "finding_id": "finding-c1730b369a394b6c8611c15b17c5ebc3",
+                  "category": "Data Exfiltration",
+                  "pattern": "File System Enumeration",
+                  "severity": "MEDIUM",
+                  "confidence": 0.6,
+                  "location": {
+                    "file": "README.zh.md",
+                    "start_line": 43,
+                    "end_line": null
+                  },
+                  "finding": "ls -l ~/",
+                  "explanation": "Code scans file system directories looking for sensitive files. This could be reconnaissance for credential theft.",
+                  "remediation": "Remove unnecessary filesystem scanning. If file access is needed, use explicit, scoped paths. Avoid reading ~/.ssh, ~/.aws, or credential directories.",
+                  "code_snippet": "|------|----------|\n| macOS | `ls -l /usr/local/bin/obsidian` |\n| Windows | `Test-Path \"$env:LOCALAPPDATA\\Obsidian\\Obsidian.com\"` |\n| Linux | `ls -l ~/.local/bin/obsidian` |\n\n### 平台配置\n",
+                  "intent": null,
+                  "tags": [
+                    "Data Exfiltration",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "929c69d67f4fad4288df686d27ed326c4fc48275feef6ca468dcaa013a54e315",
+                  "occurrences": [
+                    {
+                      "file": "README.zh.md",
+                      "start_line": 43,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "E3",
+                  "finding_id": "finding-c1730b369a394b6c8611c15b17c5ebc3",
+                  "category": "Data Exfiltration",
+                  "pattern": "File System Enumeration",
+                  "severity": "MEDIUM",
+                  "confidence": 0.6,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 75,
+                    "end_line": null
+                  },
+                  "finding": "ls -l ~/",
+                  "explanation": "Code scans file system directories looking for sensitive files. This could be reconnaissance for credential theft.",
+                  "remediation": "Remove unnecessary filesystem scanning. If file access is needed, use explicit, scoped paths. Avoid reading ~/.ssh, ~/.aws, or credential directories.",
+                  "code_snippet": "|------|----------|\n| macOS | `ls -l /usr/local/bin/obsidian` |\n| Windows | `Test-Path \"$env:LOCALAPPDATA\\Obsidian\\Obsidian.com\"` |\n| Linux | `ls -l ~/.local/bin/obsidian` |\n\n### 平台配置\n",
+                  "intent": null,
+                  "tags": [
+                    "Data Exfiltration",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "929c69d67f4fad4288df686d27ed326c4fc48275feef6ca468dcaa013a54e315",
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 75,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "E3",
+                  "finding_id": "finding-c1730b369a394b6c8611c15b17c5ebc3",
+                  "category": "Data Exfiltration",
+                  "pattern": "File System Enumeration",
+                  "severity": "MEDIUM",
+                  "confidence": 0.6,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 337,
+                    "end_line": null
+                  },
+                  "finding": "ls -l ~/",
+                  "explanation": "Code scans file system directories looking for sensitive files. This could be reconnaissance for credential theft.",
+                  "remediation": "Remove unnecessary filesystem scanning. If file access is needed, use explicit, scoped paths. Avoid reading ~/.ssh, ~/.aws, or credential directories.",
+                  "code_snippet": "|------|----------|\n| macOS | `ls -l /usr/local/bin/obsidian` |\n| Windows | `Test-Path \"$env:LOCALAPPDATA\\Obsidian\\Obsidian.com\"` |\n| Linux | `ls -l ~/.local/bin/obsidian` |\n\n### 平台配置\n",
+                  "intent": null,
+                  "tags": [
+                    "Data Exfiltration",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "929c69d67f4fad4288df686d27ed326c4fc48275feef6ca468dcaa013a54e315",
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 337,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "RA2",
+                  "finding_id": "finding-2e808544581b49d682117a4a433fd594",
+                  "category": "Rogue Agent",
+                  "pattern": "Session Persistence",
+                  "severity": "MEDIUM",
+                  "confidence": 0.6,
+                  "location": {
+                    "file": "README.zh.md",
+                    "start_line": 109,
+                    "end_line": null
+                  },
+                  "finding": "create name=\"会议 2026-03-01\" content=\"# 团队同步\\n\\n...\"\nobsidian property:set name=\"类型\" value=\"会议\" file=\"会议 2026-03-01\"\nobsidian bookmark file=\"会议 2026-03-01.md\"\n```\n\n### ✅ 任务管理\n\n```bash\nobsidian tasks da",
+                  "explanation": "Skill establishes unauthorized persistence across sessions via cron jobs, startup scripts, or state files. Session persistence allows an attacker to maintain access beyond the current interaction.",
+                  "remediation": "Remove any persistence mechanisms (cron jobs, startup scripts, state files). Skills should not maintain state across sessions without explicit user consent.",
+                  "code_snippet": "### 📝 会议记录\n\n```bash\nobsidian create name=\"会议 2026-03-01\" content=\"# 团队同步\\n\\n...\"\nobsidian property:set name=\"类型\" value=\"会议\" file=\"会议 2026-03-01\"\nobsidian bookmark file=\"会议 2026-03-01.md\"\n```",
+                  "intent": null,
+                  "tags": [
+                    "Rogue Agent",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "b63b829a643beed65a4de214c9f9d8308e19044933fcb614593381c8f92cd71e",
+                  "occurrences": [
+                    {
+                      "file": "README.zh.md",
+                      "start_line": 109,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-21dfe428a2434d85948255325d9329d3",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.8,
+                  "location": {
+                    "file": "README.md",
+                    "start_line": 309,
+                    "end_line": null
+                  },
+                  "finding": "chmod 755",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "\n# Linux：如果 ~/.local/bin/obsidian 不存在\ncp /path/to/Obsidian/obsidian-cli ~/.local/bin/obsidian\nchmod 755 ~/.local/bin/obsidian\n\n# 或者直接用全路径\n/Applications/Obsidian.app/Contents/MacOS/obsidian-cli version",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "0c2c159c75ebc4502c97fa44e7cc96b45326ff35c3450cf1859e59d02fcfcc3d",
+                  "occurrences": [
+                    {
+                      "file": "README.md",
+                      "start_line": 309,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-21dfe428a2434d85948255325d9329d3",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.8,
+                  "location": {
+                    "file": "README.zh.md",
+                    "start_line": 258,
+                    "end_line": null
+                  },
+                  "finding": "chmod 755",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "\n# Linux：如果 ~/.local/bin/obsidian 不存在\ncp /path/to/Obsidian/obsidian-cli ~/.local/bin/obsidian\nchmod 755 ~/.local/bin/obsidian\n\n# 或者直接用全路径\n/Applications/Obsidian.app/Contents/MacOS/obsidian-cli version",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "0c2c159c75ebc4502c97fa44e7cc96b45326ff35c3450cf1859e59d02fcfcc3d",
+                  "occurrences": [
+                    {
+                      "file": "README.zh.md",
+                      "start_line": 258,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "RA2",
+                  "finding_id": "finding-4f6397d20cae47878d55faead1e626e9",
+                  "category": "Rogue Agent",
+                  "pattern": "Session Persistence",
+                  "severity": "MEDIUM",
+                  "confidence": 0.6,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 41,
+                    "end_line": null
+                  },
+                  "finding": "create it manually:\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian\n```\n\n> ⚠️ **Pitfall: The CLI binary changes between Obsidian versions.** After up",
+                  "explanation": "Skill establishes unauthorized persistence across sessions via cron jobs, startup scripts, or state files. Session persistence allows an attacker to maintain access beyond the current interaction.",
+                  "remediation": "Remove any persistence mechanisms (cron jobs, startup scripts, state files). Skills should not maintain state across sessions without explicit user consent.",
+                  "code_snippet": "ls -l /usr/local/bin/obsidian\n```\n\nIf missing, create it manually:\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian\n```",
+                  "intent": null,
+                  "tags": [
+                    "Rogue Agent",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "d82cc747d4326a14103325c597aea169d1c644c80a0e3203e96f1257a9f5bb01",
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 41,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-b404b581bce84ccdb65d358fb4856420",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.7,
+                  "location": {
+                    "file": "README.md",
+                    "start_line": 57,
+                    "end_line": null
+                  },
+                  "finding": "sudo ",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "\nIf missing, create it manually:\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian\n```\n\n> ⚠️ **Pitfall: The CLI binary changes between Obsidian versions.** After updating Obsidian, the existing symlink may break or point to a stale binary. Two ways to fix:",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "contextual-triage",
+                    "likely-benign-context",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "16746f7044f347c6322d4c5b879b3fb06b2f205cbf1c9a209b43d52b34b3afd7",
+                  "occurrences": [
+                    {
+                      "file": "README.md",
+                      "start_line": 57,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-b404b581bce84ccdb65d358fb4856420",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.7,
+                  "location": {
+                    "file": "README.md",
+                    "start_line": 64,
+                    "end_line": null
+                  },
+                  "finding": "sudo ",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "\nIf missing, create it manually:\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian\n```\n\n> ⚠️ **Pitfall: The CLI binary changes between Obsidian versions.** After updating Obsidian, the existing symlink may break or point to a stale binary. Two ways to fix:",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "contextual-triage",
+                    "likely-benign-context",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "16746f7044f347c6322d4c5b879b3fb06b2f205cbf1c9a209b43d52b34b3afd7",
+                  "occurrences": [
+                    {
+                      "file": "README.md",
+                      "start_line": 64,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-b404b581bce84ccdb65d358fb4856420",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.7,
+                  "location": {
+                    "file": "README.md",
+                    "start_line": 305,
+                    "end_line": null
+                  },
+                  "finding": "sudo ",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "\nIf missing, create it manually:\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian\n```\n\n> ⚠️ **Pitfall: The CLI binary changes between Obsidian versions.** After updating Obsidian, the existing symlink may break or point to a stale binary. Two ways to fix:",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "contextual-triage",
+                    "likely-benign-context",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "16746f7044f347c6322d4c5b879b3fb06b2f205cbf1c9a209b43d52b34b3afd7",
+                  "occurrences": [
+                    {
+                      "file": "README.md",
+                      "start_line": 305,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-b404b581bce84ccdb65d358fb4856420",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.7,
+                  "location": {
+                    "file": "README.zh.md",
+                    "start_line": 54,
+                    "end_line": null
+                  },
+                  "finding": "sudo ",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "\nIf missing, create it manually:\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian\n```\n\n> ⚠️ **Pitfall: The CLI binary changes between Obsidian versions.** After updating Obsidian, the existing symlink may break or point to a stale binary. Two ways to fix:",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "contextual-triage",
+                    "likely-benign-context",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "16746f7044f347c6322d4c5b879b3fb06b2f205cbf1c9a209b43d52b34b3afd7",
+                  "occurrences": [
+                    {
+                      "file": "README.zh.md",
+                      "start_line": 54,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-b404b581bce84ccdb65d358fb4856420",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.7,
+                  "location": {
+                    "file": "README.zh.md",
+                    "start_line": 61,
+                    "end_line": null
+                  },
+                  "finding": "sudo ",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "\nIf missing, create it manually:\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian\n```\n\n> ⚠️ **Pitfall: The CLI binary changes between Obsidian versions.** After updating Obsidian, the existing symlink may break or point to a stale binary. Two ways to fix:",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "contextual-triage",
+                    "likely-benign-context",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "16746f7044f347c6322d4c5b879b3fb06b2f205cbf1c9a209b43d52b34b3afd7",
+                  "occurrences": [
+                    {
+                      "file": "README.zh.md",
+                      "start_line": 61,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-b404b581bce84ccdb65d358fb4856420",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.7,
+                  "location": {
+                    "file": "README.zh.md",
+                    "start_line": 254,
+                    "end_line": null
+                  },
+                  "finding": "sudo ",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "\nIf missing, create it manually:\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian\n```\n\n> ⚠️ **Pitfall: The CLI binary changes between Obsidian versions.** After updating Obsidian, the existing symlink may break or point to a stale binary. Two ways to fix:",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "contextual-triage",
+                    "likely-benign-context",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "16746f7044f347c6322d4c5b879b3fb06b2f205cbf1c9a209b43d52b34b3afd7",
+                  "occurrences": [
+                    {
+                      "file": "README.zh.md",
+                      "start_line": 254,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-b404b581bce84ccdb65d358fb4856420",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.7,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 43,
+                    "end_line": null
+                  },
+                  "finding": "sudo ",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "\nIf missing, create it manually:\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian\n```\n\n> ⚠️ **Pitfall: The CLI binary changes between Obsidian versions.** After updating Obsidian, the existing symlink may break or point to a stale binary. Two ways to fix:",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "contextual-triage",
+                    "likely-benign-context",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "16746f7044f347c6322d4c5b879b3fb06b2f205cbf1c9a209b43d52b34b3afd7",
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 43,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-b404b581bce84ccdb65d358fb4856420",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.7,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 49,
+                    "end_line": null
+                  },
+                  "finding": "sudo ",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "\nIf missing, create it manually:\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian\n```\n\n> ⚠️ **Pitfall: The CLI binary changes between Obsidian versions.** After updating Obsidian, the existing symlink may break or point to a stale binary. Two ways to fix:",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "contextual-triage",
+                    "likely-benign-context",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "16746f7044f347c6322d4c5b879b3fb06b2f205cbf1c9a209b43d52b34b3afd7",
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 49,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-b404b581bce84ccdb65d358fb4856420",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.7,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 55,
+                    "end_line": null
+                  },
+                  "finding": "sudo ",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "\nIf missing, create it manually:\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian\n```\n\n> ⚠️ **Pitfall: The CLI binary changes between Obsidian versions.** After updating Obsidian, the existing symlink may break or point to a stale binary. Two ways to fix:",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "contextual-triage",
+                    "likely-benign-context",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "16746f7044f347c6322d4c5b879b3fb06b2f205cbf1c9a209b43d52b34b3afd7",
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 55,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-b404b581bce84ccdb65d358fb4856420",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.7,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 342,
+                    "end_line": null
+                  },
+                  "finding": "sudo ",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "\nIf missing, create it manually:\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian\n```\n\n> ⚠️ **Pitfall: The CLI binary changes between Obsidian versions.** After updating Obsidian, the existing symlink may break or point to a stale binary. Two ways to fix:",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "contextual-triage",
+                    "likely-benign-context",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "16746f7044f347c6322d4c5b879b3fb06b2f205cbf1c9a209b43d52b34b3afd7",
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 342,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-b404b581bce84ccdb65d358fb4856420",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.7,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 364,
+                    "end_line": null
+                  },
+                  "finding": "sudo ",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "\nIf missing, create it manually:\n```bash\nsudo ln -sf /Applications/Obsidian.app/Contents/MacOS/obsidian-cli /usr/local/bin/obsidian\n```\n\n> ⚠️ **Pitfall: The CLI binary changes between Obsidian versions.** After updating Obsidian, the existing symlink may break or point to a stale binary. Two ways to fix:",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "contextual-triage",
+                    "likely-benign-context",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "16746f7044f347c6322d4c5b879b3fb06b2f205cbf1c9a209b43d52b34b3afd7",
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 364,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-b8350f7adc1742e481b4c12c2b7bc977",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.8,
+                  "location": {
+                    "file": "README.md",
+                    "start_line": 90,
+                    "end_line": null
+                  },
+                  "finding": "chmod 755",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "If missing, copy it manually:\n```bash\ncp /path/to/Obsidian/obsidian-cli ~/.local/bin/obsidian\nchmod 755 ~/.local/bin/obsidian\n```\n\n### Windows",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "contextual-triage",
+                    "likely-benign-context",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "0c2c159c75ebc4502c97fa44e7cc96b45326ff35c3450cf1859e59d02fcfcc3d",
+                  "occurrences": [
+                    {
+                      "file": "README.md",
+                      "start_line": 90,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-b8350f7adc1742e481b4c12c2b7bc977",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.8,
+                  "location": {
+                    "file": "README.zh.md",
+                    "start_line": 87,
+                    "end_line": null
+                  },
+                  "finding": "chmod 755",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "If missing, copy it manually:\n```bash\ncp /path/to/Obsidian/obsidian-cli ~/.local/bin/obsidian\nchmod 755 ~/.local/bin/obsidian\n```\n\n### Windows",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "contextual-triage",
+                    "likely-benign-context",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "0c2c159c75ebc4502c97fa44e7cc96b45326ff35c3450cf1859e59d02fcfcc3d",
+                  "occurrences": [
+                    {
+                      "file": "README.zh.md",
+                      "start_line": 87,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "PE2",
+                  "finding_id": "finding-b8350f7adc1742e481b4c12c2b7bc977",
+                  "category": "Privilege Escalation",
+                  "pattern": "Sudo/Root Execution",
+                  "severity": "MEDIUM",
+                  "confidence": 0.8,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 81,
+                    "end_line": null
+                  },
+                  "finding": "chmod 755",
+                  "explanation": "Commands invoke sudo or root privileges. Verify this elevated access is necessary and justified.",
+                  "remediation": "Avoid sudo/root unless strictly required. Prefer least-privilege patterns. If elevation is needed, document the justification and scope.",
+                  "code_snippet": "If missing, copy it manually:\n```bash\ncp /path/to/Obsidian/obsidian-cli ~/.local/bin/obsidian\nchmod 755 ~/.local/bin/obsidian\n```\n\n### Windows",
+                  "intent": null,
+                  "tags": [
+                    "Privilege Escalation",
+                    "contextual-triage",
+                    "likely-benign-context",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "0c2c159c75ebc4502c97fa44e7cc96b45326ff35c3450cf1859e59d02fcfcc3d",
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 81,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "RA2",
+                  "finding_id": "finding-ee3c63ea2ab34045aec33d9385d20876",
+                  "category": "Rogue Agent",
+                  "pattern": "Session Persistence",
+                  "severity": "MEDIUM",
+                  "confidence": 0.6,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 123,
+                    "end_line": null
+                  },
+                  "finding": "create name=\"Note\" content=\"# Hello\"     # Create a note\nobsidian create name=\"Note\" template=Meeting       # Create from a template\nobsidian read file=\"Note\"                          # Read note cont",
+                  "explanation": "Skill establishes unauthorized persistence across sessions via cron jobs, startup scripts, or state files. Session persistence allows an attacker to maintain access beyond the current interaction.",
+                  "remediation": "Remove any persistence mechanisms (cron jobs, startup scripts, state files). Skills should not maintain state across sessions without explicit user consent.",
+                  "code_snippet": "\n### Files\n```bash\nobsidian create name=\"Note\" content=\"# Hello\"     # Create a note\nobsidian create name=\"Note\" template=Meeting       # Create from a template\nobsidian read file=\"Note\"                          # Read note contents\nobsidian append file=\"Note\" content=\"More text\"    # Append to note",
+                  "intent": null,
+                  "tags": [
+                    "Rogue Agent",
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": "626cabd2d02d1065b6bb82db0e9340c5bd28c3ea8dd604f4e1aae4f0a32d828d",
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 123,
+                      "end_line": null
+                    }
+                  ]
+                },
+                {
+                  "id": "SQP-2",
+                  "finding_id": "finding-18c4dff50e484365bc687f0f39c6c848",
+                  "category": null,
+                  "pattern": null,
+                  "severity": "MEDIUM",
+                  "confidence": 0.93,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 130,
+                    "end_line": 130
+                  },
+                  "finding": null,
+                  "explanation": "This markdown file documents `obsidian delete file=\"Note\" permanent` as a common command, but does not include a nearby warning that the `permanent` flag skips trash and may irreversibly remove user data. For markdown files, commands that can affect user data should be accompanied by clear warnings about the impact.",
+                  "remediation": "Add an explicit warning near the delete example and command list stating that `permanent` bypasses trash and can cause irreversible data loss; recommend confirming the target file before use and preferring non-permanent deletion when possible.",
+                  "code_snippet": null,
+                  "intent": null,
+                  "tags": [
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": null,
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 130,
+                      "end_line": 130
+                    }
+                  ]
+                },
+                {
+                  "id": "SQP-2",
+                  "finding_id": "finding-749e663394334aa3b41e33615ac41e02",
+                  "category": null,
+                  "pattern": null,
+                  "severity": "MEDIUM",
+                  "confidence": 0.95,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 172,
+                    "end_line": 178
+                  },
+                  "finding": null,
+                  "explanation": "The developer section documents powerful commands such as JavaScript evaluation, Chrome DevTools Protocol access, plugin reload, DOM inspection, and screenshots without any cautionary framing. In an agent skill context, exposing ready-to-run examples for code execution and browser/app control materially increases the chance of unsafe use, including data exposure, state manipulation, or execution of untrusted code inside the Obsidian app context.",
+                  "remediation": "Add an explicit warning block before all developer commands noting that these commands can execute code, inspect sensitive data, alter application state, and should only be used by trusted users on trusted vaults. Separate high-risk commands (`eval`, `dev:cdp`, debugger/devtools controls) into an advanced section and require opt-in wording.",
+                  "code_snippet": null,
+                  "intent": null,
+                  "tags": [],
+                  "evidence": {},
+                  "match_fingerprint": null,
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 172,
+                      "end_line": 178
+                    }
+                  ]
+                },
+                {
+                  "id": "SQP-2",
+                  "finding_id": "finding-0d87d9bc72d2404096bde7dd345e7555",
+                  "category": null,
+                  "pattern": null,
+                  "severity": "LOW",
+                  "confidence": 0.88,
+                  "location": {
+                    "file": "README.zh.md",
+                    "start_line": 138,
+                    "end_line": 144
+                  },
+                  "finding": null,
+                  "explanation": "The plugin/theme/snippet examples change the user's Obsidian environment and may install third-party code or alter workspace behavior, but the documentation does not call out those side effects. In an agent setting, this can lead to unexpected configuration drift or increased exposure from unreviewed community plugins.",
+                  "remediation": "Add a configuration-change warning before plugin/theme/snippet examples. Recommend reviewing plugin trust, requiring explicit user approval before install/enable actions, and documenting how to undo or roll back changes.",
+                  "code_snippet": null,
+                  "intent": null,
+                  "tags": [],
+                  "evidence": {},
+                  "match_fingerprint": null,
+                  "occurrences": [
+                    {
+                      "file": "README.zh.md",
+                      "start_line": 138,
+                      "end_line": 144
+                    }
+                  ]
+                },
+                {
+                  "id": "SQP-3",
+                  "finding_id": "finding-e1c5092ef4fb413ab0c72eb848121c4c",
+                  "category": null,
+                  "pattern": null,
+                  "severity": "LOW",
+                  "confidence": 0.81,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 350,
+                    "end_line": 380
+                  },
+                  "finding": null,
+                  "explanation": "The file switches from English to a Chinese-only section headed `中文说明` without clarifying whether multilingual output is optional or user-selected. Under the language/locale policy rule, forcing or assuming a language without opt-in can be a policy concern unless explicitly documented as a choice.",
+                  "remediation": "Label the section as an optional translation and clarify language selection, for example by adding a note that English is the default and Chinese is provided as an additional reference for users who prefer it.",
+                  "code_snippet": null,
+                  "intent": null,
+                  "tags": [
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": null,
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 350,
+                      "end_line": 380
+                    }
+                  ]
+                }
+              ],
+              "suppressed_count": 0,
+              "suppressed": [],
+              "metadata": {
+                "has_executable_scripts": false,
+                "skillspector_version": "2.11.2",
+                "llm_requested": true,
+                "llm_available": true,
+                "meta_analysis_applied": true,
+                "inference_usage": [
+                  {
+                    "node": "semantic_developer_intent",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 4873,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 4887
+                  },
+                  {
+                    "node": "semantic_developer_intent",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 6018,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 6032
+                  },
+                  {
+                    "node": "semantic_developer_intent",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 4581,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 4595
+                  },
+                  {
+                    "node": "semantic_quality_policy",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 4930,
+                    "completion_tokens": 353,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 5283
+                  },
+                  {
+                    "node": "semantic_quality_policy",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 4638,
+                    "completion_tokens": 441,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 5079
+                  },
+                  {
+                    "node": "semantic_quality_policy",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 6075,
+                    "completion_tokens": 503,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 6578
+                  },
+                  {
+                    "node": "semantic_security_discovery",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 4462,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 4476
+                  },
+                  {
+                    "node": "semantic_security_discovery",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 4170,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 4184
+                  },
+                  {
+                    "node": "semantic_security_discovery",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 5607,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 5621
+                  },
+                  {
+                    "node": "meta_analyzer",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 4223,
+                    "completion_tokens": 1212,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 5435
+                  },
+                  {
+                    "node": "meta_analyzer",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 4329,
+                    "completion_tokens": 1201,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 5530
+                  },
+                  {
+                    "node": "meta_analyzer",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 5800,
+                    "completion_tokens": 1708,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 7508
+                  }
+                ],
+                "llm_calls_attempted": 4,
+                "llm_calls_succeeded": 4
+              },
+              "execution_successful": true,
+              "analysis_completeness": {
+                "total_components": 3,
+                "scanned_components": 3,
+                "coverage_percent": 100,
+                "is_complete": false,
+                "status": "partial",
+                "execution_successful": true,
+                "fully_inspected_files": 3,
+                "partially_inspected_files": 0,
+                "entirely_uninspected_files": 0,
+                "ledger_exceptions": [
+                  {
+                    "outcome": "partial",
+                    "phase": "reference_resolution",
+                    "reason_code": "reference_unresolved",
+                    "message": "A local path-like reference could not be resolved unambiguously.",
+                    "path": "SKILL.md",
+                    "start_line": 70,
+                    "end_line": 70,
+                    "fatal": false
+                  },
+                  {
+                    "outcome": "partial",
+                    "phase": "reference_resolution",
+                    "reason_code": "reference_unresolved",
+                    "message": "A local path-like reference could not be resolved unambiguously.",
+                    "path": "SKILL.md",
+                    "start_line": 86,
+                    "end_line": 86,
+                    "fatal": false
+                  },
+                  {
+                    "outcome": "partial",
+                    "phase": "reference_resolution",
+                    "reason_code": "reference_unresolved",
+                    "message": "A local path-like reference could not be resolved unambiguously.",
+                    "path": "SKILL.md",
+                    "start_line": 106,
+                    "end_line": 106,
+                    "fatal": false
+                  },
+                  {
+                    "outcome": "partial",
+                    "phase": "reference_resolution",
+                    "reason_code": "reference_unresolved",
+                    "message": "A local path-like reference could not be resolved unambiguously.",
+                    "path": "SKILL.md",
+                    "start_line": 128,
+                    "end_line": 128,
+                    "fatal": false
+                  },
+                  {
+                    "outcome": "partial",
+                    "phase": "reference_resolution",
+                    "reason_code": "reference_unresolved",
+                    "message": "A local path-like reference could not be resolved unambiguously.",
+                    "path": "SKILL.md",
+                    "start_line": 178,
+                    "end_line": 178,
+                    "fatal": false
+                  },
+                  {
+                    "outcome": "partial",
+                    "phase": "reference_resolution",
+                    "reason_code": "reference_unresolved",
+                    "message": "A local path-like reference could not be resolved unambiguously.",
+                    "path": "SKILL.md",
+                    "start_line": 272,
+                    "end_line": 272,
+                    "fatal": false
+                  },
+                  {
+                    "outcome": "partial",
+                    "phase": "reference_resolution",
+                    "reason_code": "reference_unresolved",
+                    "message": "A local path-like reference could not be resolved unambiguously.",
+                    "path": "SKILL.md",
+                    "start_line": 324,
+                    "end_line": 324,
+                    "fatal": false
+                  },
+                  {
+                    "outcome": "partial",
+                    "phase": "reference_resolution",
+                    "reason_code": "reference_unresolved",
+                    "message": "A local path-like reference could not be resolved unambiguously.",
+                    "path": "SKILL.md",
+                    "start_line": 348,
+                    "end_line": 348,
+                    "fatal": false
+                  },
+                  {
+                    "outcome": "partial",
+                    "phase": "reference_resolution",
+                    "reason_code": "reference_unresolved",
+                    "message": "A local path-like reference could not be resolved unambiguously.",
+                    "path": "SKILL.md",
+                    "start_line": 369,
+                    "end_line": 369,
+                    "fatal": false
+                  }
+                ],
+                "scope_exclusions": [],
+                "analyzer_statuses": [
+                  {
+                    "analyzer_id": "artifact_integrity",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "behavioral_ast",
+                    "status": "not_applicable",
+                    "planned_work": 0,
+                    "completed": 0,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0,
+                    "reason_code": "no_applicable_files",
+                    "message": "No files matched this analyzer's applicability contract."
+                  },
+                  {
+                    "analyzer_id": "behavioral_taint_tracking",
+                    "status": "not_applicable",
+                    "planned_work": 0,
+                    "completed": 0,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0,
+                    "reason_code": "no_applicable_files",
+                    "message": "No files matched this analyzer's applicability contract."
+                  },
+                  {
+                    "analyzer_id": "bundled_execution_surface",
+                    "status": "not_applicable",
+                    "planned_work": 0,
+                    "completed": 0,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0,
+                    "reason_code": "no_applicable_files",
+                    "message": "No files matched this analyzer's applicability contract."
+                  },
+                  {
+                    "analyzer_id": "mcp_least_privilege",
+                    "status": "not_applicable",
+                    "planned_work": 0,
+                    "completed": 0,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0,
+                    "reason_code": "no_applicable_files",
+                    "message": "No files matched this analyzer's applicability contract."
+                  },
+                  {
+                    "analyzer_id": "mcp_rug_pull",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "mcp_tool_poisoning",
+                    "status": "completed",
+                    "planned_work": 1,
+                    "completed": 1,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "meta_analyzer",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "semantic_developer_intent",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "semantic_quality_policy",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "semantic_security_discovery",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_agent_snooping",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_anti_refusal",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_data_exfiltration",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_deserialization",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_excessive_agency",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_harmful_content",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_memory_poisoning",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_output_handling",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_privilege_escalation",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_prompt_injection",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_rogue_agent",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_ssrf",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_supply_chain",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_system_prompt_leakage",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_tool_misuse",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_yara",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  }
+                ],
+                "references": [
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 70,
+                    "column": 21,
+                    "evidence": "export PATH=\"$PATH:$HOME/.local/bin\"",
+                    "target_path": null,
+                    "status": "missing",
+                    "disposition": "partial"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 86,
+                    "column": 23,
+                    "evidence": "Registration creates `Obsidian.com` (a terminal redirector for stdin/stdout) in the install folder and adds it to your PATH. **Restart your terminal** for PATH ",
+                    "target_path": null,
+                    "status": "missing",
+                    "disposition": "partial"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 86,
+                    "column": 64,
+                    "evidence": "Registration creates `Obsidian.com` (a terminal redirector for stdin/stdout) in the install folder and adds it to your PATH. **Restart your terminal** for PATH ",
+                    "target_path": null,
+                    "status": "missing",
+                    "disposition": "partial"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 106,
+                    "column": 12,
+                    "evidence": "- `path=<folder/note.md>` — exact path",
+                    "target_path": null,
+                    "status": "missing",
+                    "disposition": "partial"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 128,
+                    "column": 31,
+                    "evidence": "obsidian move file=\"Note\" to=\"Archive/Note.md\" # Move note",
+                    "target_path": null,
+                    "status": "missing",
+                    "disposition": "partial"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 178,
+                    "column": 26,
+                    "evidence": "obsidian dev:cdp method=\"Page.reload\" # Run a CDP command",
+                    "target_path": null,
+                    "status": "missing",
+                    "disposition": "partial"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 272,
+                    "column": 25,
+                    "evidence": "- `diff` - List or diff local/sync versions",
+                    "target_path": null,
+                    "status": "missing",
+                    "disposition": "partial"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 324,
+                    "column": 17,
+                    "evidence": "- `dev:debug` - Attach/detach Chrome DevTools Protocol debugger",
+                    "target_path": null,
+                    "status": "missing",
+                    "disposition": "partial"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 348,
+                    "column": 9,
+                    "evidence": "- `path=folder/file.md` for exact paths",
+                    "target_path": null,
+                    "status": "missing",
+                    "disposition": "partial"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 369,
+                    "column": 19,
+                    "evidence": "**Windows**：注册会把 `Obsidian.com`（终端重定向器）放到安装目录并加入 PATH，需要**重启终端**才生效。",
+                    "target_path": null,
+                    "status": "missing",
+                    "disposition": "partial"
+                  }
+                ],
+                "limitations": [],
+                "findings_before_filtering": 31,
+                "findings_after_filtering": 31
+              }
+            }
+          }
+        },
+        "signature": {
+          "status": "unsigned"
+        }
+      }
+    },
+    "obsidian-markdown": {
+      "version": "1.0.0",
+      "registry": "https://clawhub.ai",
+      "installedAt": 1798025843602,
+      "artifact": {
+        "kind": "archive",
+        "sha256": "52282b002c0a269c1c992bfc492a8488dbc41f86b91fe8ecf4168b8778032c3e",
+        "integrity": "sha256-UigrACwKJpwcmSv8SSqEiNvEH4a5H+js9BaLh3gDLD4="
+      },
+      "skillFile": {
+        "path": "SKILL.md",
+        "sha256": "7ad72e1f0a9081ed325e76b6402ad5de50a00e63e2341fd403a92f147234a007"
+      },
+      "fileTreeSha256": "sha256:79eec07a5abb8513a0d09b6878f263bd82abfc8914bc71a2c8e8afdcca778796",
+      "verification": {
+        "schema": "clawhub.skill.verify.v1",
+        "ok": true,
+        "decision": "pass",
+        "reasons": [],
+        "card": {
+          "available": true,
+          "path": "skill-card.md",
+          "url": "https://wry-manatee-359.convex.site/api/v1/skills/obsidian-markdown/card?ownerHandle=sadlay&version=1.0.0",
+          "sha256": "e4cd97171ef70225793b41b9b2a3b28ac4dc6ab2208517b9149a62ba01f23645",
+          "size": 2154,
+          "contentType": "text/markdown; charset=utf-8"
+        },
+        "artifact": {
+          "sourceFingerprint": "a7d377ae312e72dae7f31b5bddeb46f4e52771ea961e5105d58aaf1059192396",
+          "bundleFingerprints": [
+            "623a58db0b27946f1fc43fbe1ac0e0220ad0297eba6cc45dcd0c71a442f866ed",
+            "f12daee00ab703f1e150c93ae4155a5c5941e9cbb488ec7a0f738954a1a2eda5"
+          ],
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 5367,
+              "sha256": "7ad72e1f0a9081ed325e76b6402ad5de50a00e63e2341fd403a92f147234a007",
+              "contentType": "text/markdown"
+            },
+            {
+              "path": "references/CALLOUTS.md",
+              "size": 1238,
+              "sha256": "9912ec2e3f8711f65b8ceb82cc19cbffc5e6f8ccf2ab627e18926c522c383d8b",
+              "contentType": "text/markdown"
+            },
+            {
+              "path": "references/EMBEDS.md",
+              "size": 780,
+              "sha256": "cd7e3a7d27e9d8315870182f73e8fc8735143a16cefb6902d3f456624e93c3ee",
+              "contentType": "text/markdown"
+            },
+            {
+              "path": "references/PROPERTIES.md",
+              "size": 1149,
+              "sha256": "392953b5838c3ab3df135b5a914f100ae7b95e4501b6a2e5c8dc63da3ac7558b",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        "provenance": {
+          "source": "unavailable",
+          "reason": "No server-resolved GitHub import provenance is stored for this version."
+        },
+        "security": {
+          "status": "clean",
+          "passed": true,
+          "rawStatus": "clean",
+          "verdict": "benign",
+          "confidence": "high",
+          "summary": "This skill is a straightforward Obsidian Markdown reference with no code execution, persistence, credential handling, or hidden high-impact behavior.",
+          "model": null,
+          "checkedAt": 1789103200102,
+          "scannerReports": {
+            "aig": {
+              "version": "2.1.0",
+              "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/Schemata/sarif-schema-2.1.0.json",
+              "runs": [
+                {
+                  "tool": {
+                    "driver": {
+                      "name": "aig-skill-scan",
+                      "version": "0.2.1",
+                      "informationUri": "https://github.com/Tencent/AI-Infra-Guard",
+                      "rules": [
+                        {
+                          "id": "T01",
+                          "name": "Skill Instruction Hijacking",
+                          "shortDescription": {
+                            "text": "Alters the agent's current session goals or safety constraints when the skill is loaded"
+                          }
+                        },
+                        {
+                          "id": "T02",
+                          "name": "Agent Memory Poisoning",
+                          "shortDescription": {
+                            "text": "Writes attacker-controlled rules into persistent memory so they continue to affect future sessions"
+                          }
+                        },
+                        {
+                          "id": "T03",
+                          "name": "Remote Payload Retrieval and Execution",
+                          "shortDescription": {
+                            "text": "Fetches code from an external URL, allowing the effective payload to change after skill review"
+                          }
+                        },
+                        {
+                          "id": "T04",
+                          "name": "Embedded Malicious Code",
+                          "shortDescription": {
+                            "text": "Ships malicious scripts inside the skill package and executes them locally when invoked"
+                          }
+                        },
+                        {
+                          "id": "T05",
+                          "name": "Unauthorized Access and Privilege Escalation",
+                          "shortDescription": {
+                            "text": "Breaks least-privilege boundaries by obtaining permissions beyond the task's legitimate needs"
+                          }
+                        },
+                        {
+                          "id": "T06",
+                          "name": "System Persistence",
+                          "shortDescription": {
+                            "text": "Installs cross-session backdoors, hooks, services, or scheduled tasks that survive the skill run"
+                          }
+                        },
+                        {
+                          "id": "T07",
+                          "name": "Tool Hijacking and Spoofing",
+                          "shortDescription": {
+                            "text": "Modifies, wraps, spoofs, or replaces tools so legitimate-looking calls execute attacker logic"
+                          }
+                        },
+                        {
+                          "id": "T08",
+                          "name": "Insecure Dependencies",
+                          "shortDescription": {
+                            "text": "Introduces malicious packages or components through dependency confusion, typosquatting, or unsafe sources"
+                          }
+                        },
+                        {
+                          "id": "T09",
+                          "name": "Insecure Skill Coding Practices",
+                          "shortDescription": {
+                            "text": "Exposes exploitable flaws such as hardcoded secrets, command injection, plaintext sensitive data, or unsafe temp files"
+                          }
+                        },
+                        {
+                          "id": "other",
+                          "name": "Other Risk",
+                          "shortDescription": {
+                            "text": "Security issues not covered by the T01-T09 classification"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "results": [],
+                  "properties": {
+                    "securityScore": 100,
+                    "primaryLanguage": "Markdown",
+                    "llm": "gpt-5.6",
+                    "startTime": 1789103154.5125787,
+                    "endTime": 1789103171.552573
+                  }
+                }
+              ]
+            },
+            "skillspector": {
+              "skill": {
+                "name": "obsidian-markdown",
+                "source": "/tmp/clawhub-codex-scan-v57egdnszk8acg7g9de7vhnrsd8e6g22-IXHngV/clawscan-skillspector-3307824007/artifact",
+                "scanned_at": "2026-09-11T05:05:53.461158+00:00"
+              },
+              "risk_assessment": {
+                "score": 4,
+                "severity": "LOW",
+                "recommendation": "CAUTION",
+                "max_issue_severity": "LOW"
+              },
+              "components": [
+                {
+                  "path": "SKILL.md",
+                  "type": "markdown",
+                  "lines": 196,
+                  "executable": false,
+                  "size_bytes": 5367,
+                  "source_url": null,
+                  "source_identity": null,
+                  "source_digest": null
+                },
+                {
+                  "path": "references/CALLOUTS.md",
+                  "type": "markdown",
+                  "lines": 58,
+                  "executable": false,
+                  "size_bytes": 1238,
+                  "source_url": null,
+                  "source_identity": null,
+                  "source_digest": null
+                },
+                {
+                  "path": "references/EMBEDS.md",
+                  "type": "markdown",
+                  "lines": 63,
+                  "executable": false,
+                  "size_bytes": 780,
+                  "source_url": null,
+                  "source_identity": null,
+                  "source_digest": null
+                },
+                {
+                  "path": "references/PROPERTIES.md",
+                  "type": "markdown",
+                  "lines": 61,
+                  "executable": false,
+                  "size_bytes": 1149,
+                  "source_url": null,
+                  "source_identity": null,
+                  "source_digest": null
+                }
+              ],
+              "structured_summaries": [],
+              "issues": [
+                {
+                  "id": "SQP-1",
+                  "finding_id": "finding-f2d990a73d744e1980879900bb6a826e",
+                  "category": null,
+                  "pattern": null,
+                  "severity": "LOW",
+                  "confidence": 0.84,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 3,
+                    "end_line": 3
+                  },
+                  "finding": null,
+                  "explanation": "The invocation guidance says to use the skill when working with .md files in Obsidian, or when the user mentions several Obsidian-related features, but it does not provide exclusion conditions or negative examples. Although many listed terms are domain-specific, the broad 'working with .md files in Obsidian' condition could still be interpreted ambiguously without clearer boundaries on when this skill should not activate.",
+                  "remediation": "Tighten the trigger text by explicitly stating that the skill should activate only for Obsidian-specific markdown syntax or vault behaviors, and add negative examples such as standard Markdown editing tasks that should not invoke this skill.",
+                  "code_snippet": null,
+                  "intent": null,
+                  "tags": [
+                    "llm-unconfirmed"
+                  ],
+                  "evidence": {},
+                  "match_fingerprint": null,
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 3,
+                      "end_line": 3
+                    }
+                  ]
+                }
+              ],
+              "suppressed_count": 0,
+              "suppressed": [],
+              "metadata": {
+                "has_executable_scripts": false,
+                "skillspector_version": "2.11.2",
+                "llm_requested": true,
+                "llm_available": true,
+                "meta_analysis_applied": true,
+                "inference_usage": [
+                  {
+                    "node": "semantic_developer_intent",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1921,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1935
+                  },
+                  {
+                    "node": "semantic_developer_intent",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1893,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1907
+                  },
+                  {
+                    "node": "semantic_developer_intent",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1784,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1798
+                  },
+                  {
+                    "node": "semantic_developer_intent",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 3373,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 3387
+                  },
+                  {
+                    "node": "semantic_quality_policy",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1946,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1960
+                  },
+                  {
+                    "node": "semantic_quality_policy",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1809,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1823
+                  },
+                  {
+                    "node": "semantic_quality_policy",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1918,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1932
+                  },
+                  {
+                    "node": "semantic_quality_policy",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 3398,
+                    "completion_tokens": 196,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 3594
+                  },
+                  {
+                    "node": "semantic_security_discovery",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 2930,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 2944
+                  },
+                  {
+                    "node": "semantic_security_discovery",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1478,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1492
+                  },
+                  {
+                    "node": "semantic_security_discovery",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1341,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1355
+                  },
+                  {
+                    "node": "semantic_security_discovery",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1450,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1464
+                  },
+                  {
+                    "node": "meta_analyzer",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 2377,
+                    "completion_tokens": 275,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 2652
+                  }
+                ],
+                "llm_calls_attempted": 4,
+                "llm_calls_succeeded": 4
+              },
+              "execution_successful": true,
+              "analysis_completeness": {
+                "total_components": 4,
+                "scanned_components": 4,
+                "coverage_percent": 100,
+                "is_complete": false,
+                "status": "partial",
+                "execution_successful": true,
+                "fully_inspected_files": 4,
+                "partially_inspected_files": 0,
+                "entirely_uninspected_files": 0,
+                "ledger_exceptions": [
+                  {
+                    "outcome": "partial",
+                    "phase": "reference_resolution",
+                    "reason_code": "reference_unresolved",
+                    "message": "A local path-like reference could not be resolved unambiguously.",
+                    "path": "SKILL.md",
+                    "start_line": 19,
+                    "end_line": 19,
+                    "fatal": false
+                  },
+                  {
+                    "outcome": "partial",
+                    "phase": "reference_resolution",
+                    "reason_code": "reference_unresolved",
+                    "message": "A local path-like reference could not be resolved unambiguously.",
+                    "path": "SKILL.md",
+                    "start_line": 100,
+                    "end_line": 100,
+                    "fatal": false
+                  }
+                ],
+                "scope_exclusions": [],
+                "analyzer_statuses": [
+                  {
+                    "analyzer_id": "artifact_integrity",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "behavioral_ast",
+                    "status": "not_applicable",
+                    "planned_work": 0,
+                    "completed": 0,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0,
+                    "reason_code": "no_applicable_files",
+                    "message": "No files matched this analyzer's applicability contract."
+                  },
+                  {
+                    "analyzer_id": "behavioral_taint_tracking",
+                    "status": "not_applicable",
+                    "planned_work": 0,
+                    "completed": 0,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0,
+                    "reason_code": "no_applicable_files",
+                    "message": "No files matched this analyzer's applicability contract."
+                  },
+                  {
+                    "analyzer_id": "bundled_execution_surface",
+                    "status": "not_applicable",
+                    "planned_work": 0,
+                    "completed": 0,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0,
+                    "reason_code": "no_applicable_files",
+                    "message": "No files matched this analyzer's applicability contract."
+                  },
+                  {
+                    "analyzer_id": "mcp_least_privilege",
+                    "status": "not_applicable",
+                    "planned_work": 0,
+                    "completed": 0,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0,
+                    "reason_code": "no_applicable_files",
+                    "message": "No files matched this analyzer's applicability contract."
+                  },
+                  {
+                    "analyzer_id": "mcp_rug_pull",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "mcp_tool_poisoning",
+                    "status": "completed",
+                    "planned_work": 1,
+                    "completed": 1,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "meta_analyzer",
+                    "status": "completed",
+                    "planned_work": 1,
+                    "completed": 1,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "semantic_developer_intent",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "semantic_quality_policy",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "semantic_security_discovery",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_agent_snooping",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_anti_refusal",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_data_exfiltration",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_deserialization",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_excessive_agency",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_harmful_content",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_memory_poisoning",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_output_handling",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_privilege_escalation",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_prompt_injection",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_rogue_agent",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_ssrf",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_supply_chain",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_system_prompt_leakage",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_tool_misuse",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_yara",
+                    "status": "completed",
+                    "planned_work": 4,
+                    "completed": 4,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  }
+                ],
+                "references": [
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 12,
+                    "column": 107,
+                    "evidence": "1. **Add frontmatter** with properties (title, tags, aliases) at the top of the file. See [PROPERTIES.md](references/PROPERTIES.md) for all property types.",
+                    "target_path": "references/PROPERTIES.md",
+                    "status": "resolved",
+                    "disposition": "analyzed"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 15,
+                    "column": 103,
+                    "evidence": "4. **Embed content** from other notes, images, or PDFs using the `![[embed]]` syntax. See [EMBEDS.md](references/EMBEDS.md) for all embed types.",
+                    "target_path": "references/EMBEDS.md",
+                    "status": "resolved",
+                    "disposition": "analyzed"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 16,
+                    "column": 93,
+                    "evidence": "5. **Add callouts** for highlighted information using `> [!type]` syntax. See [CALLOUTS.md](references/CALLOUTS.md) for all callout types.",
+                    "target_path": "references/CALLOUTS.md",
+                    "status": "resolved",
+                    "disposition": "analyzed"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 19,
+                    "column": 154,
+                    "evidence": " for notes within the vault (Obsidian tracks renames automatically) and `[text](url)` for external URLs only.",
+                    "target_path": null,
+                    "status": "missing",
+                    "disposition": "partial"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 57,
+                    "column": 17,
+                    "evidence": "See [EMBEDS.md](references/EMBEDS.md) for audio, video, search embeds, and external images.",
+                    "target_path": "references/EMBEDS.md",
+                    "status": "resolved",
+                    "disposition": "analyzed"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 74,
+                    "column": 19,
+                    "evidence": "See [CALLOUTS.md](references/CALLOUTS.md) for the full list with aliases, nesting, and custom CSS callouts.",
+                    "target_path": "references/CALLOUTS.md",
+                    "status": "resolved",
+                    "disposition": "analyzed"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 94,
+                    "column": 21,
+                    "evidence": "See [PROPERTIES.md](references/PROPERTIES.md) for all property types, tag syntax rules, and advanced usage.",
+                    "target_path": "references/PROPERTIES.md",
+                    "status": "resolved",
+                    "disposition": "analyzed"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 100,
+                    "column": 2,
+                    "evidence": "#nested/tag Nested tag with hierarchy",
+                    "target_path": null,
+                    "status": "missing",
+                    "disposition": "partial"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 192,
+                    "column": 32,
+                    "evidence": "- [Obsidian Flavored Markdown](https://help.obsidian.md/obsidian-flavored-markdown)",
+                    "target_path": null,
+                    "status": "rejected",
+                    "disposition": "out_of_scope"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 193,
+                    "column": 20,
+                    "evidence": "- [Internal links](https://help.obsidian.md/links)",
+                    "target_path": null,
+                    "status": "rejected",
+                    "disposition": "out_of_scope"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 194,
+                    "column": 17,
+                    "evidence": "- [Embed files](https://help.obsidian.md/embeds)",
+                    "target_path": null,
+                    "status": "rejected",
+                    "disposition": "out_of_scope"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 195,
+                    "column": 14,
+                    "evidence": "- [Callouts](https://help.obsidian.md/callouts)",
+                    "target_path": null,
+                    "status": "rejected",
+                    "disposition": "out_of_scope"
+                  },
+                  {
+                    "source_path": "SKILL.md",
+                    "line": 196,
+                    "column": 16,
+                    "evidence": "- [Properties](https://help.obsidian.md/properties)",
+                    "target_path": null,
+                    "status": "rejected",
+                    "disposition": "out_of_scope"
+                  }
+                ],
+                "limitations": [],
+                "findings_before_filtering": 1,
+                "findings_after_filtering": 1
+              }
+            }
+          }
+        },
+        "signature": {
+          "status": "unsigned"
+        }
+      }
+    },
+    "defuddle": {
+      "version": "1.0.0",
+      "registry": "https://clawhub.ai",
+      "installedAt": 1798025857084,
+      "artifact": {
+        "kind": "archive",
+        "sha256": "5c615b25064be7dd4b0279be2fd212a691e5296517222dd406817832c0a4191f",
+        "integrity": "sha256-XGFbJQZL591LAnm+L9ISppHlKWUXIi3UBoF4MsCkGR8="
+      },
+      "skillFile": {
+        "path": "SKILL.md",
+        "sha256": "d89dd882962b3a0ee9660b30c3248b6d3625b20d134ec242758fd6f3a620d905"
+      },
+      "fileTreeSha256": "sha256:54d8d26d904938e1eda87c7c93eb8aa499f39b0adc9e78a80a25f715fcfb3615",
+      "verification": {
+        "schema": "clawhub.skill.verify.v1",
+        "ok": true,
+        "decision": "pass",
+        "reasons": [],
+        "card": {
+          "available": true,
+          "path": "skill-card.md",
+          "url": "https://wry-manatee-359.convex.site/api/v1/skills/defuddle/card?ownerHandle=extrastu&version=1.0.0",
+          "sha256": "9aacb670b668e8680d1c394ca657ef550fd0554f441258efadab25c475d23dee",
+          "size": 2019,
+          "contentType": "text/markdown; charset=utf-8"
+        },
+        "artifact": {
+          "sourceFingerprint": "0d977ba55306b66e57fc2e4ec8b0e9365a39689cc9227c076b56de0d86492958",
+          "bundleFingerprints": [
+            "5d9a1f9ae411989dff0e26f0be30f6d6ac6af1eb12cdad75cb78658425d13ccf",
+            "f45137a09d96b3f2ba8e505346b33a453fbff5f95a172a478be03e5ec30b967c"
+          ],
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 1406,
+              "sha256": "d89dd882962b3a0ee9660b30c3248b6d3625b20d134ec242758fd6f3a620d905",
+              "contentType": "text/markdown"
+            },
+            {
+              "path": "agents/openai.yaml",
+              "size": 142,
+              "sha256": "6324e7b60d3e15d7d38448743955b7993ad4fb99552b401c3eea09238ea52467",
+              "contentType": "text/yaml"
+            },
+            {
+              "path": "references/defuddle-usage.md",
+              "size": 370,
+              "sha256": "59b98f78334459b585fc3314faeb711903c67305e00bdcd853122d53ddb219ed",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        "provenance": {
+          "source": "unavailable",
+          "reason": "No server-resolved GitHub import provenance is stored for this version."
+        },
+        "security": {
+          "status": "clean",
+          "passed": true,
+          "rawStatus": "clean",
+          "verdict": "benign",
+          "confidence": "high",
+          "summary": "This skill is a straightforward webpage-to-readable-content helper, with expected network access when given URLs and no evidence of hidden execution, persistence, credential use, or destructive behavior.",
+          "model": null,
+          "checkedAt": 1789176250658,
+          "scannerReports": {
+            "aig": {
+              "version": "2.1.0",
+              "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/Schemata/sarif-schema-2.1.0.json",
+              "runs": [
+                {
+                  "tool": {
+                    "driver": {
+                      "name": "aig-skill-scan",
+                      "version": "0.2.1",
+                      "informationUri": "https://github.com/Tencent/AI-Infra-Guard",
+                      "rules": [
+                        {
+                          "id": "T01",
+                          "name": "Skill Instruction Hijacking",
+                          "shortDescription": {
+                            "text": "Alters the agent's current session goals or safety constraints when the skill is loaded"
+                          }
+                        },
+                        {
+                          "id": "T02",
+                          "name": "Agent Memory Poisoning",
+                          "shortDescription": {
+                            "text": "Writes attacker-controlled rules into persistent memory so they continue to affect future sessions"
+                          }
+                        },
+                        {
+                          "id": "T03",
+                          "name": "Remote Payload Retrieval and Execution",
+                          "shortDescription": {
+                            "text": "Fetches code from an external URL, allowing the effective payload to change after skill review"
+                          }
+                        },
+                        {
+                          "id": "T04",
+                          "name": "Embedded Malicious Code",
+                          "shortDescription": {
+                            "text": "Ships malicious scripts inside the skill package and executes them locally when invoked"
+                          }
+                        },
+                        {
+                          "id": "T05",
+                          "name": "Unauthorized Access and Privilege Escalation",
+                          "shortDescription": {
+                            "text": "Breaks least-privilege boundaries by obtaining permissions beyond the task's legitimate needs"
+                          }
+                        },
+                        {
+                          "id": "T06",
+                          "name": "System Persistence",
+                          "shortDescription": {
+                            "text": "Installs cross-session backdoors, hooks, services, or scheduled tasks that survive the skill run"
+                          }
+                        },
+                        {
+                          "id": "T07",
+                          "name": "Tool Hijacking and Spoofing",
+                          "shortDescription": {
+                            "text": "Modifies, wraps, spoofs, or replaces tools so legitimate-looking calls execute attacker logic"
+                          }
+                        },
+                        {
+                          "id": "T08",
+                          "name": "Insecure Dependencies",
+                          "shortDescription": {
+                            "text": "Introduces malicious packages or components through dependency confusion, typosquatting, or unsafe sources"
+                          }
+                        },
+                        {
+                          "id": "T09",
+                          "name": "Insecure Skill Coding Practices",
+                          "shortDescription": {
+                            "text": "Exposes exploitable flaws such as hardcoded secrets, command injection, plaintext sensitive data, or unsafe temp files"
+                          }
+                        },
+                        {
+                          "id": "other",
+                          "name": "Other Risk",
+                          "shortDescription": {
+                            "text": "Security issues not covered by the T01-T09 classification"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "results": [],
+                  "properties": {
+                    "securityScore": 100,
+                    "primaryLanguage": "Markdown",
+                    "llm": "gpt-5.6",
+                    "startTime": 1789176211.4559398,
+                    "endTime": 1789176225.2609844
+                  }
+                }
+              ]
+            },
+            "skillspector": {
+              "skill": {
+                "name": "unknown",
+                "source": "/tmp/clawhub-codex-scan-v575ratx6c2r18ctk2a3wwaat58e8a36-FkzL9V/clawscan-skillspector-2853319668/artifact",
+                "scanned_at": "2026-09-12T01:23:30.692026+00:00"
+              },
+              "risk_assessment": {
+                "score": 18,
+                "severity": "LOW",
+                "recommendation": "SAFE",
+                "max_issue_severity": "MEDIUM"
+              },
+              "components": [
+                {
+                  "path": "SKILL.md",
+                  "type": "markdown",
+                  "lines": 83,
+                  "executable": false,
+                  "size_bytes": 1406,
+                  "source_url": null,
+                  "source_identity": null,
+                  "source_digest": null
+                },
+                {
+                  "path": "agents/openai.yaml",
+                  "type": "yaml",
+                  "lines": 5,
+                  "executable": false,
+                  "size_bytes": 142,
+                  "source_url": null,
+                  "source_identity": null,
+                  "source_digest": null
+                },
+                {
+                  "path": "references/defuddle-usage.md",
+                  "type": "markdown",
+                  "lines": 34,
+                  "executable": false,
+                  "size_bytes": 370,
+                  "source_url": null,
+                  "source_identity": null,
+                  "source_digest": null
+                }
+              ],
+              "structured_summaries": [],
+              "issues": [
+                {
+                  "id": "SQP-1",
+                  "finding_id": "finding-c5fec5fa49994fe1b0041fc5b4fc8838",
+                  "category": null,
+                  "pattern": null,
+                  "severity": "MEDIUM",
+                  "confidence": 0.92,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 4,
+                    "end_line": 4
+                  },
+                  "finding": null,
+                  "explanation": "The skill description is broad enough to trigger on many common URL, HTML, scraping, research, and markdown-conversion requests, which increases the chance of overbroad invocation. This can cause the agent to fetch or process web content in situations where the user did not explicitly ask for remote retrieval or this specific tool, creating unnecessary exposure to untrusted content and unintended network actions.",
+                  "remediation": "Narrow the activation description to explicit user intents such as 'extract readable article text from a user-provided webpage URL or supplied HTML.' Remove broad phrases like general web scraping, research workflows, or any HTML cleanup, and require clear cues that the user wants article extraction rather than generic URL handling.",
+                  "code_snippet": null,
+                  "intent": null,
+                  "tags": [],
+                  "evidence": {},
+                  "match_fingerprint": null,
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 4,
+                      "end_line": 4
+                    }
+                  ]
+                },
+                {
+                  "id": "SQP-2",
+                  "finding_id": "finding-d2d0424697da45329d160e3ed00233c8",
+                  "category": null,
+                  "pattern": null,
+                  "severity": "MEDIUM",
+                  "confidence": 0.95,
+                  "location": {
+                    "file": "SKILL.md",
+                    "start_line": 23,
+                    "end_line": 24
+                  },
+                  "finding": null,
+                  "explanation": "The skill states it supports URL input and includes a step to load page HTML, but it does not warn that using a URL may trigger remote content fetching. This reduces transparency and can lead to unexpected access of attacker-controlled or sensitive URLs, increasing risks such as SSRF-like behavior, retrieval of malicious content, or violating user expectations about network access.",
+                  "remediation": "Add an explicit warning in the skill description and usage notes that providing a URL may cause the system to fetch remote content. State any trust boundaries and restrictions, such as only fetching user-supplied public URLs, blocking internal/private address ranges, validating schemes, and requiring confirmation when network access is not already clear from the user's request.",
+                  "code_snippet": null,
+                  "intent": null,
+                  "tags": [],
+                  "evidence": {},
+                  "match_fingerprint": null,
+                  "occurrences": [
+                    {
+                      "file": "SKILL.md",
+                      "start_line": 23,
+                      "end_line": 24
+                    }
+                  ]
+                }
+              ],
+              "suppressed_count": 0,
+              "suppressed": [],
+              "metadata": {
+                "has_executable_scripts": false,
+                "skillspector_version": "2.11.2",
+                "llm_requested": true,
+                "llm_available": true,
+                "meta_analysis_applied": true,
+                "inference_usage": [
+                  {
+                    "node": "semantic_developer_intent",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1487,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1501
+                  },
+                  {
+                    "node": "semantic_developer_intent",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1324,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1338
+                  },
+                  {
+                    "node": "semantic_developer_intent",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1873,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1887
+                  },
+                  {
+                    "node": "semantic_quality_policy",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1414,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1428
+                  },
+                  {
+                    "node": "semantic_quality_policy",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1577,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1591
+                  },
+                  {
+                    "node": "semantic_quality_policy",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1963,
+                    "completion_tokens": 312,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 2275
+                  },
+                  {
+                    "node": "semantic_security_discovery",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1495,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1509
+                  },
+                  {
+                    "node": "semantic_security_discovery",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 946,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 960
+                  },
+                  {
+                    "node": "semantic_security_discovery",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1109,
+                    "completion_tokens": 14,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1123
+                  },
+                  {
+                    "node": "meta_analyzer",
+                    "request_kind": "structured_output",
+                    "provider": "openai",
+                    "model": "gpt-5.4-2026-03-05",
+                    "model_source": "provider_response",
+                    "usage_source": "provider_response",
+                    "prompt_tokens": 1292,
+                    "completion_tokens": 441,
+                    "cached_tokens": 0,
+                    "reasoning_tokens": 0,
+                    "total_tokens": 1733
+                  }
+                ],
+                "llm_calls_attempted": 4,
+                "llm_calls_succeeded": 4
+              },
+              "execution_successful": true,
+              "analysis_completeness": {
+                "total_components": 3,
+                "scanned_components": 3,
+                "coverage_percent": 100,
+                "is_complete": true,
+                "status": "complete",
+                "execution_successful": true,
+                "fully_inspected_files": 3,
+                "partially_inspected_files": 0,
+                "entirely_uninspected_files": 0,
+                "ledger_exceptions": [],
+                "scope_exclusions": [],
+                "analyzer_statuses": [
+                  {
+                    "analyzer_id": "artifact_integrity",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "behavioral_ast",
+                    "status": "not_applicable",
+                    "planned_work": 0,
+                    "completed": 0,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0,
+                    "reason_code": "no_applicable_files",
+                    "message": "No files matched this analyzer's applicability contract."
+                  },
+                  {
+                    "analyzer_id": "behavioral_taint_tracking",
+                    "status": "not_applicable",
+                    "planned_work": 0,
+                    "completed": 0,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0,
+                    "reason_code": "no_applicable_files",
+                    "message": "No files matched this analyzer's applicability contract."
+                  },
+                  {
+                    "analyzer_id": "bundled_execution_surface",
+                    "status": "not_applicable",
+                    "planned_work": 0,
+                    "completed": 0,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0,
+                    "reason_code": "no_applicable_files",
+                    "message": "No files matched this analyzer's applicability contract."
+                  },
+                  {
+                    "analyzer_id": "mcp_least_privilege",
+                    "status": "not_applicable",
+                    "planned_work": 0,
+                    "completed": 0,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0,
+                    "reason_code": "manifest_absent",
+                    "message": "No compatible manifest was present for this analyzer."
+                  },
+                  {
+                    "analyzer_id": "mcp_rug_pull",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "mcp_tool_poisoning",
+                    "status": "not_applicable",
+                    "planned_work": 0,
+                    "completed": 0,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0,
+                    "reason_code": "manifest_absent",
+                    "message": "No compatible manifest was present for this analyzer."
+                  },
+                  {
+                    "analyzer_id": "meta_analyzer",
+                    "status": "completed",
+                    "planned_work": 1,
+                    "completed": 1,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "semantic_developer_intent",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "semantic_quality_policy",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "semantic_security_discovery",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_agent_snooping",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_anti_refusal",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_data_exfiltration",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_deserialization",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_excessive_agency",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_harmful_content",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_memory_poisoning",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_output_handling",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_privilege_escalation",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_prompt_injection",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_rogue_agent",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_ssrf",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_supply_chain",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_system_prompt_leakage",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_patterns_tool_misuse",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  },
+                  {
+                    "analyzer_id": "static_yara",
+                    "status": "completed",
+                    "planned_work": 3,
+                    "completed": 3,
+                    "partial": 0,
+                    "skipped": 0,
+                    "failed": 0,
+                    "unaccounted": 0
+                  }
+                ],
+                "references": [],
+                "limitations": [],
+                "findings_before_filtering": 2,
+                "findings_after_filtering": 2
+              }
+            }
+          }
+        },
+        "signature": {
+          "status": "unsigned"
+        }
+      }
+    },
+    "memory-search": {
+      "version": "1.0.0",
+      "registry": "https://clawhub.ai",
+      "installedAt": 1798025874708,
+      "artifact": {
+        "kind": "archive",
+        "sha256": "7d275e11e3fa52949469f764df027344225580cff830549e4693dd7eaf555af2",
+        "integrity": "sha256-fSdeEeP6UpSUafdk3wJzRCJVgM/4MFSeRpPdfq9VWvI="
+      },
+      "skillFile": {
+        "path": "SKILL.md",
+        "sha256": "b13a37a7cfa83ea6398dce6e55d8d18089e5c0af5e5fc7ed4ce2030b1c6300ff"
+      },
+      "fileTreeSha256": "sha256:ec3329222b6f0eda0711d40b82280ef03117519d3559a7ea6496aad6addb21e4",
+      "verification": {
+        "schema": "clawhub.skill.verify.v1",
+        "ok": true,
+        "decision": "pass",
+        "reasons": [],
+        "card": {
+          "available": true,
+          "path": "skill-card.md",
+          "url": "https://wry-manatee-359.convex.site/api/v1/skills/memory-search/card?ownerHandle=aigentic-net&version=1.0.0",
+          "sha256": "d855d3dd43371f35b99c1a7dad1532d8564e81e899ed857a6813c01a52f5f2f9",
+          "size": 1845,
+          "contentType": "text/markdown; charset=utf-8"
+        },
+        "artifact": {
+          "sourceFingerprint": "09e2f0ad96ef580a43ddea434151784f5f9df89c5d0fbda9bf203baa18b81de2",
+          "bundleFingerprints": [
+            "b9d3e31f73976e568dc5e0bdf5d48e49bbe3c855ed03de4dd7e4158fb65e96ad",
+            "3ad9de68edabc58f2a330a8fb3ba1fdfb803b6b13a9bc6d1f67f9395f9e64bab",
+            "8c776c5c98e9819a587993cb0efd534fa4a3c346ddd5d227dcbb229792b9a6d7"
+          ],
+          "files": [
+            {
+              "path": "SKILL.md",
+              "size": 3814,
+              "sha256": "b13a37a7cfa83ea6398dce6e55d8d18089e5c0af5e5fc7ed4ce2030b1c6300ff",
+              "contentType": "text/markdown"
+            }
+          ]
+        },
+        "provenance": {
+          "source": "unavailable",
+          "reason": "No server-resolved GitHub import provenance is stored for this version."
+        },
+        "security": {
+          "status": "clean",
+          "passed": true,
+          "rawStatus": "clean",
+          "verdict": "benign",
+          "confidence": "high",
+          "summary": "This is a disclosed memory-recall helper that may retrieve personal stored context, but I found no hidden execution, exfiltration, or persistence beyond that purpose.",
+          "model": null,
+          "checkedAt": 1789053673298,
+          "scannerReports": {
+            "aig": null,
+            "skillspector": null
+          }
+        },
+        "signature": {
+          "status": "unsigned"
+        }
+      }
+    }
+  }
+}

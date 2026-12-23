@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Study Hub{% endblock %} | IB Study Center</title>
+    <link rel="stylesheet" href="/static/css/ib-theming.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="ib-header">
+        <div class="ib-container">
+            <div class="ib-header-brand">
+                <h1>IB Study Hub</h1>
+                <p class="ib-tagline">International Baccalaureate • Study • Succeed</p>
+            </div>
+            <nav class="ib-navigation">
+                <ul class="ib-nav-list">
+                    <li><a href="/dashboard" class="ib-nav-link {% if active_page == 'dashboard' %}ib-nav-link-active{% endif %}">Dashboard</a></li>
+                    <li><a href="/homework" class="ib-nav-link {% if active_page == 'homework' %}ib-nav-link-active{% endif %}">Homework</a></li>
+                    <li><a href="/activities" class="ib-nav-link {% if active_page == 'activities' %}ib-nav-link-active{% endif %}">Activities</a></li>
+                    <li><a href="/questions" class="ib-nav-link {% if active_page == 'questions' %}ib-nav-link-active{% endif %}">Questions</a></li>
+                    <li><a href="/resources" class="ib-nav-link {% if active_page == 'resources' %}ib-nav-link-active{% endif %}">Resources</a></li>
+                    <li><a href="/profile" class="ib-nav-link {% if active_page == 'profile' %}ib-nav-link-active{% endif %}">Profile</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="ib-main">
+        <div class="ib-container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="ib-footer">
+        <div class="ib-container">
+            <p>&copy; 2026 IB Study Hub | Designed for International Baccalaureate Students</p>
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,515 @@
+/* IB-Themed CSS for Study Hub */
+/* Colors based on IB visual identity */
+
+:root {
+    /* IB Primary Colors */
+    --ib-blue: #003366;
+    --ib-light-blue: #0066cc;
+    --ib-dark-blue: #001f4d;
+    
+    /* IB Secondary Colors */
+    --ib-yellow: #FFCC00;
+    --ib-light-yellow: #FFE680;
+    --ib-dark-yellow: #E6B800;
+    
+    /* Neutral Colors */
+    --ib-gray-100: #f8f9fa;
+    --ib-gray-200: #e9ecef;
+    --ib-gray-300: #dee2e6;
+    --ib-gray-400: #ced4da;
+    --ib-gray-500: #6c757d;
+    --ib-gray-600: #495057;
+    --ib-gray-700: #343a40;
+    --ib-gray-800: #212529;
+    --ib-gray-900: #212529;
+    
+    /* Status Colors */
+    --ib-success: #28a745;
+    --ib-danger: #dc3545;
+    --ib-warning: #ffc107;
+    --ib-info: #17a2b8;
+    
+    /* Borders and Shadows */
+    --ib-border-radius: 8px;
+    --ib-shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+    --ib-shadow-md: 0 4px 6px rgba(0,0,0,0.16);
+    --ib-shadow-lg: 0 8px 16px rgba(0,0,0,0.20);
+    
+    /* Typography */
+    --ib-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --ib-font-size-base: 16px;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--ib-font-family);
+    font-size: var(--ib-font-size-base);
+    line-height: 1.6;
+    color: var(--ib-gray-800);
+    background-color: var(--ib-gray-100);
+}
+
+a {
+    text-decoration: none;
+    color: var(--ib-blue);
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--ib-light-blue);
+}
+
+/* Container */
+.ib-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styles */
+.ib-header {
+    background: linear-gradient(135deg, var(--ib-blue) 0%, var(--ib-dark-blue) 100%);
+    color: white;
+    padding: 20px 0;
+    box-shadow: var(--ib-shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.ib-header-brand h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.ib-tagline {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    font-style: italic;
+}
+
+.ib-navigation {
+    margin-top: 15px;
+}
+
+.ib-nav-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ib-nav-link {
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: background-color 0.2s ease;
+    font-weight: 500;
+}
+
+.ib-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.ib-nav-link-active {
+    background-color: var(--ib-yellow);
+    color: var(--ib-gray-800);
+    font-weight: 600;
+}
+
+/* Main Content */
+.ib-main {
+    padding: 30px 0;
+}
+
+/* Footer */
+.ib-footer {
+    background-color: var(--ib-gray-800);
+    color: white;
+    padding: 15px 0;
+    text-align: center;
+    margin-top: 30px;
+}
+
+.ib-footer p {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Card Styles */
+.ib-card {
+    background: white;
+    border-radius: var(--ib-border-radius);
+    box-shadow: var(--ib-shadow-sm);
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ib-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ib-shadow-md);
+}
+
+.ib-card-header {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--ib-gray-200);
+}
+
+.ib-card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--ib-gray-800);
+    margin-bottom: 5px;
+}
+
+.ib-card-subtitle {
+    font-size: 0.9rem;
+    color: var(--ib-gray-500);
+}
+
+.ib-card-body {
+    padding: 20px;
+}
+
+.ib-card-footer {
+    padding: 15px 20px;
+    border-top: 1px solid var(--ib-gray-200);
+    background-color: var(--ib-gray-50);
+}
+
+/* Homework Section Styles */
+.ib-section-header {
+    margin-bottom: 25px;
+}
+
+.ib-section-title {
+    font-size: 1.8rem;
+    color: var(--ib-blue);
+    margin-bottom: 10px;
+    position: relative;
+    display: inline-block;
+}
+
+.ib-section-title::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 40px;
+    height: 3px;
+    background-color: var(--ib-yellow);
+}
+
+/* Homework Cards */
+.ib-homework-card {
+    border-left: 4px solid var(--ib-blue);
+}
+
+.ib-homework-card.due-today {
+    border-left-color: var(--ib-danger);
+    background-color: #fff5f5;
+}
+
+.ib-homework-card.overdue {
+    border-left-color: var(--ib-danger);
+    background-color: #fff5f5;
+}
+
+.ib-homework-card.due-soon {
+    border-left-color: var(--ib-warning);
+    background-color: #fffef0;
+}
+
+.ib-homework-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--ib-gray-600);
+}
+
+.ib-status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.ib-status-not-started {
+    background-color: var(--ib-gray-200);
+    color: var(--ib-gray-700);
+}
+
+.ib-status-in-progress {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.ib-status-completed {
+    background-color: var(--ib-success);
+    color: white;
+}
+
+.ib-status-submitted {
+    background-color: var(--ib-info);
+    color: white;
+}
+
+/* Activities Section Styles */
+.ib-activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.ib-activity-card {
+    border-left: 4px solid var(--ib-light-blue);
+}
+
+.ib-activity-card.collaborative {
+    border-left-color: var(--ib-green);
+}
+
+.ib-activity-card.eading {
+    border-left-color: var(--ib-yellow);
+}
+
+.ib-activity-card.extra-curricular {
+    border-left-color: #6f42c1;
+}
+
+.ib-activity-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--ib-gray-200);
+}
+
+.ib-activity-type {
+    background-color: var(--ib-gray-200);
+    color: var(--ib-gray-700);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.ib-activity-time {
+    color: var(--ib-gray-500);
+    font-size: 0.9rem;
+}
+
+/* Button Styles */
+.ib-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    font-size: 1rem;
+}
+
+.ib-btn-primary {
+    background-color: var(--ib-blue);
+    color: white;
+}
+
+.ib-btn-primary:hover {
+    background-color: var(--ib-light-blue);
+}
+
+.ib-btn-success {
+    background-color: var(--ib-success);
+    color: white;
+}
+
+.ib-btn-warning {
+    background-color: var(--ib-warning);
+    color: var(--ib-gray-800);
+}
+
+.ib-btn-outline {
+    background-color: transparent;
+    border: 2px solid var(--ib-blue);
+    color: var(--ib-blue);
+}
+
+.ib-btn-outline:hover {
+    background-color: var(--ib-blue);
+    color: white;
+}
+
+/* List Styles */
+.ib-list-group {
+    list-style: none;
+}
+
+.ib-list-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--ib-gray-200);
+}
+
+.ib-list-item:last-child {
+    border-bottom: none;
+}
+
+.ib-list-item-icon {
+    margin-right: 15px;
+    color: var(--ib-blue);
+    font-size: 1.5rem;
+}
+
+.ib-list-item-content {
+    flex: 1;
+}
+
+/* Typography */
+.ib-heading-1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.ib-heading-2 {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.ib-heading-3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 10px;
+}
+
+.ib-text-muted {
+    color: var(--ib-gray-500);
+}
+
+.ib-text-success {
+    color: var(--ib-success);
+}
+
+.ib-text-warning {
+    color: var(--ib-warning);
+}
+
+.ib-text-danger {
+    color: var(--ib-danger);
+}
+
+.ib-text-primary {
+    color: var(--ib-blue);
+}
+
+/* Grid Layout */
+.ib-grid {
+    display: grid;
+    gap: 20px;
+}
+
+.ib-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.ib-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.ib-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 768px) {
+    .ib-nav-list {
+        justify-content: center;
+    }
+    
+    .ib-grid-2, .ib-grid-3, .ib-grid-4 {
+        grid-template-columns: 1fr;
+    }
+    
+    .ib-header-brand h1 {
+        font-size: 1.5rem;
+    }
+    
+    .ib-section-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* Focus Styles */
+.ib-btn:focus,
+.ib-nav-link:focus {
+    outline: 2px solid var(--ib-blue);
+    outline-offset: 2px;
+}
+
+/* Progress Bar */
+.ib-progress {
+    height: 8px;
+    background-color: var(--ib-gray-200);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.ib-progress-bar {
+    height: 100%;
+    background-color: var(--ib-blue);
+    transition: width 0.3s ease;
+}
+
+.ib-progress-bar.warning {
+    background-color: var(--ib-warning);
+}
+
+.ib-progress-bar.success {
+    background-color: var(--ib-success);
+}
+
+/* Tooltip */
+.ib-tooltip {
+    position: relative;
+    cursor: help;
+}
+
+.ib-tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--ib-gray-800);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+}
+
+.ib-tooltip:hover::after {
+    opacity: 1;
+    visibility: visible;
+}
