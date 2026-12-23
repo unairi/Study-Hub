@@ -1,4 +1,0 @@
-# Google Sheets Resources Sync Dependencies
-flask>=2.0.0
-sqlite3  # Built-in Python module
-json  # Built-in Python module
