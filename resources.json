@@ -1,0 +1,22 @@
+{
+  "source": "Google Sheets CSV",
+  "total_resources": 150,
+  "classes": {
+    "All IB": 15,
+    "Biology": 12,
+    "Chemistry": 9,
+    "Physics": 12,
+    "ESS": 1,
+    "Economics": 21,
+    "English": 12,
+    "Geography": 11,
+    "Global Politics (GloPo)": 15,
+    "History": 18,
+    "Mathematics Analysis and Approaches": 9,
+    "Mathematics Applications and Interpretation": 6,
+    "Psychology": 1,
+    "Buisiness Management": 7,
+    "TOK": 1
+  },
+  "distribution_note": "Resources filtered from 1017 CSV rows, excluding meta-comment rows and empty entries. 784 Uncategorized rows removed."
+}
