@@ -37,7 +37,7 @@
 - [x] **Authentication routes** — `/login`, `/logout`, `/signup` routes working with templates
 - [ ] **Gmail OAuth integration** — Connect composio-gmail for auto-discovery of Google Sheets from emails
 - [ ] **Google Sheets API** — Set up Sheets discovery and resource sync from email attachments/links
-- [ ] **Homework API endpoints** — Implement `/api/homework` CRUD operations and progress tracking
+- [x] **Homework API endpoints** — Implemented `/api/homework` CRUD (create, read, update, delete) with per-user SQLite scoping
 - [ ] **Practice questions API** — Implement `/api/practice/questions` generation and filtering
 - [ ] **Progress tracking** — Add subject-level progress calculations and visualization
 
@@ -46,7 +46,7 @@
 ## Up Next (Prioritized)
 
 - [ ] **Set up Gmail MCP connection** — Connect composio-gmail via OpenClaw settings to enable OAuth flow for Sheets auto-discovery.
-- [ ] **Build homework API routes** — Implement the homework management API (create, read, update, mark complete) connecting to the homework template.
+- [x] **Build homework API routes** — Implemented homework management API (create, read, update, delete) connecting to the homework template, plus resources filtered by chosen classes
 - [ ] **Connect Gmail OAuth and test sync** — After auth is working, connect the Gmail integration and test that Sheets are discovered from emails.
 
 ---

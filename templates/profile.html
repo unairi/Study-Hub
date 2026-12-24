@@ -787,6 +787,30 @@
     </section>
 
     <!-- ============================================================
+         Chosen classes (personalises the Resources view)
+         ============================================================ -->
+    <section class="profile-card groups-card">
+        <div class="profile-card-header">
+            <div>
+                <h2 class="profile-card-title">📚 Your Classes</h2>
+                <p class="profile-card-subtitle">Choose the IB classes you are taking. The Resources page filters to these classes.</p>
+            </div>
+            <span class="profile-chip">{{ chosen_classes|length }} selected</span>
+        </div>
+        <div class="subject-grid" style="max-width: 700px;">
+            {% for class_name in all_classes %}
+            <label style="display:flex; align-items:center; gap:10px; padding:10px 14px; border:1px solid var(--ib-gray-200); border-radius:10px; margin-bottom:8px; cursor:pointer; background:white; transition:all 0.2s;">
+                <input type="checkbox" name="classes" value="{{ class_name }}" style="width:18px; height:18px; cursor:pointer;" {% if class_name in chosen_classes %}checked{% endif %} onchange="updateClasses()">
+                <span style="flex:1; font-weight:500; color:var(--ib-gray-800);">{{ class_name }}</span>
+            </label>
+            {% else %}
+            <p class="ib-text-muted">No classes available.</p>
+            {% endfor %}
+        </div>
+        <p class="ib-text-muted" style="margin-top:10px; font-size:0.85rem;">Changes are saved automatically and reflected on the Resources page.</p>
+    </section>
+
+    <!-- ============================================================
          IB subject breakdown
          ============================================================ -->
     <section class="profile-card subjects-card">
@@ -949,5 +973,23 @@
         });
     }
 })();
+
+// Chosen classes: auto-save to the API when checkboxes change
+function updateClasses() {
+    var inputs = document.querySelectorAll('input[name="classes"]:checked');
+    var classes = Array.prototype.map.call(inputs, function (input) {
+        return input.value;
+    });
+    fetch('/api/user/classes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ classes: classes })
+    }).then(function (resp) { return resp.json(); }).then(function (data) {
+        if (data.success) {
+            var chip = document.querySelector('.profile-chip');
+            if (chip) chip.textContent = data.classes.length + ' selected';
+        }
+    });
+}
 </script>
 {% endblock %}

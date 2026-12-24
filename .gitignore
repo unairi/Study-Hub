@@ -1,6 +1,17 @@
 .vercel
 .env*
 
+# Bytecode / virtualenv
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local SQLite database (dev only)
+*.db
+sqlite_hub.db
+study_hub.db
+
 Agents/
 .openclaw/
 

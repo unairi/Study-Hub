@@ -1,0 +1,932 @@
+{
+  "All IB": [
+    {
+      "link": "https://drive.google.com/drive/u/3/folders/1PGhb9sQIane2zatitI7BcTzWvStT1jc-",
+      "type": "Resource repository",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "Revision Dojo",
+      "type": "Guide",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://ib-planner.lovable.app/",
+      "type": "General Learning Help",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.youtube.com/@revisionvillage/playlists",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://drive.google.com/drive/folders/1E-FGk7IeYU-aSRFI4NwLSTx9NUY8rjjj?usp=sharing",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://dl.ibdocs.re/IB%20QUESTIONBANKS/4.%20Fourth%20Edition%20-%20TOPIC/questionbank.ibo.org/en/teachers/00000/questionbanks/7-dp-mathematics-hl/syllabus_sections.html",
+      "type": "Questions",
+      "notes": "Able to choose questions for a specific topic",
+      "rating": "0"
+    },
+    {
+      "link": "https://revision-town.pages.dev/#app",
+      "type": "Questions",
+      "notes": "Typical question bank",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.exam-mate.com/",
+      "type": "Questions",
+      "notes": "PPs, MCQs, and Topic PPs (some are out of date)",
+      "rating": "0"
+    },
+    {
+      "link": "https://dl.ibdocs.re/",
+      "type": "Resource repository",
+      "notes": "Collection of useful resources from many sources (sometimes this link doesn't work, use Mirrors link to find newest mirror)",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibresources.in/mirrors",
+      "type": "Resource repository",
+      "notes": "mirror links for IB Docs",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibresources.in/",
+      "type": "Resource repository",
+      "notes": "Mirror IB Docs",
+      "rating": "0"
+    },
+    {
+      "link": "https://pirateib.xyz/",
+      "type": "Resource repository",
+      "notes": "Mirror IB Docs",
+      "rating": "0"
+    },
+    {
+      "link": "https://pirateib.xyz/ibnotes/",
+      "type": "Resource repository, Notes",
+      "notes": "Mirror IB Docs",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.tutorchase.com/resources/ib",
+      "type": "Resource repository",
+      "notes": "Collection of resources for subjects",
+      "rating": "0"
+    },
+    {
+      "link": "https://fortyfiveib.com/home",
+      "type": "General Learning Help",
+      "notes": "Its like Revision Dojo but its free and has gamification options",
+      "rating": "0"
+    }
+  ],
+  "English": [
+    {
+      "link": "IB English Guys",
+      "type": "Learning/Revision",
+      "notes": "IO, Paper 1, Paper 2, EE, HL Essay, Skills Practice",
+      "rating": "0"
+    },
+    {
+      "link": "https://dougslangandlit.blog/",
+      "type": "Learning/Revision, Guide, Resource repository",
+      "notes": "",
+      "rating": "5"
+    },
+    {
+      "link": "https://dougslangandlit.blog/20-20/",
+      "type": "Guide",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://drive.google.com/drive/folders/1hvJAJA_3lg07ogIc4mNxMBnkH6rYP9uK?dmr=1&ec=wgc-drive-globalnav-goto",
+      "type": "Example",
+      "notes": "Scanned written Paper examples, only for lit but still good",
+      "rating": "0"
+    },
+    {
+      "link": "https://padlet.com/hgitanjali/gee-s-hl-resources-rjkdz04ch8jd4r9b",
+      "type": "Resource repository",
+      "notes": "",
+      "rating": "5"
+    },
+    {
+      "link": "https://app.milanote.com/1IeyE91MesoG3J/learner-portfolio?p=xnzh5BFXxJO",
+      "type": "Resource repository, Example",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibwisdom.wordpress.com/category/english-literature/",
+      "type": "Notes",
+      "notes": "English Literature notes",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1NUGsfffyDi3iIBpDHfNA8vx0utJEgecrZDqms4DUiAY/edit?tab=t.0",
+      "type": "Example",
+      "notes": "Scored 18/20",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1sSwI8LJbp7XY0VIs6f1kbbtrvPcVCQmsjutttlZ7a6g/edit?tab=t.0",
+      "type": "Example",
+      "notes": "Given a 7; creator said they did not memorise it and their real oral was much better",
+      "rating": "0"
+    },
+    {
+      "link": "https://sites.google.com/view/ibrevisioncenter/english-lang-lit",
+      "type": "Resource repository",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://blog.prepscholar.com/the-best-ib-english-study-guide-and-notes-sl-hl#:~:text=How%20to%20Write%20Your%20Essay",
+      "type": "Notes, Guide",
+      "notes": "Study guide and notes SL/HL",
+      "rating": ""
+    },
+    {
+      "link": "https://hernandeziblangandlit.weebly.com/paper-1-resources.html#:~:text=Paper%201%20Resources%20",
+      "type": "Resource repository",
+      "notes": "Resource repository",
+      "rating": ""
+    }
+  ],
+  "Math AA": [
+    {
+      "link": "https://www.christosnikolaidis.com/en/maa-lecture-notes/",
+      "type": "Learning/Revision, Notes",
+      "notes": "Basically the pdfs we use in class",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.christosnikolaidis.com/en/maa-exercise/",
+      "type": "Questions",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibtaskmaker.com/maker.php",
+      "type": "Questions",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibtaskmaker.com/practice.php",
+      "type": "Questions",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://revision-town.pages.dev/#app/ib-math",
+      "type": "Questions",
+      "notes": "Typical question bank",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.iitianacademy.com/ibdp-maths/",
+      "type": "Resource repository",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.christosnikolaidis.com/en/maa/",
+      "type": "Notes, Questions",
+      "notes": "Full course notes & exercises",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.mrmacmaths.com/a-and-a",
+      "type": "Learning/Revision",
+      "notes": "Math AA resources",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.youtube.com/@ibpodcasting/playlists",
+      "type": "Learning/Revision",
+      "notes": "YouTube playlists",
+      "rating": "0"
+    }
+  ],
+  "Biology": [
+    {
+      "link": "https://revision-town.pages.dev/#app/ib-biology",
+      "type": "Questions",
+      "notes": "Typical question bank",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/dp_sciences_biology_subject-brief_jan_2022_e.pdf",
+      "type": "Guide",
+      "notes": "[Paywall color highlight in PDF] Official IB subject brief/syllabus",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.iitianacademy.com/ibdp/ibdp-biology/",
+      "type": "Resource repository",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://ib.bioninja.com.au/",
+      "type": "Learning/Revision, Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.biologyforlife.com/",
+      "type": "Learning/Revision, Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.youtube.com/@siriusrevision/playlists",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://dl.ibdocs.re/IB%20BOOKS/Group%204%20-%20Sciences/Biology/PEARSON/Biology%20HL%20-%20Alan%20Damon%2C%20Randy%20McGonegal%2C%20William%20Ward%20-%20Third%20Edition%20-%20Pearson%202023.pdf",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.biomanbio.com/",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.youtube.com/@Elec2ricLearning/playlists",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://bio-letters.com/",
+      "type": "Notes, Questions",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.youtube.com/@thesevenstudent/videos",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/11LZymodyDXvASOnTsXfckdg9Gk96VVZokgHQV8yrEFc/edit?tab=t.0",
+      "type": "Example",
+      "notes": "",
+      "rating": "0"
+    }
+  ],
+  "Chemistry": [
+    {
+      "link": "https://revision-town.pages.dev/#app/ib-chemistry",
+      "type": "Questions",
+      "notes": "Typical question bank",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.iitianacademy.com/ibdp/ibdp-chemistry/",
+      "type": "Resource repository",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.ibchem.com/IB25/index.php",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.pearsonactivelearn.com/app/library/ebook?id=MTEzNTE1N3xib29rfDEzOXwwfDA=",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.youtube.com/@Elec2ricLearning/playlists",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibchemistry.sg/wp-content/uploads/2024/09/2025-IB-Data-Booklet.pdf",
+      "type": "Guide",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://pubchem.ncbi.nlm.nih.gov/",
+      "type": "General Learning Help",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.msjchem.com/videos-first-exams-2025.html",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.youtube.com/@nikleschemistry/playlists",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    }
+  ],
+  "Physics": [
+    {
+      "link": "https://revision-town.pages.dev/#app/ib-physics",
+      "type": "Questions",
+      "notes": "Typical question bank",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.iitianacademy.com/ibdp-physics/",
+      "type": "Resource repository",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibphysics.org/",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibguides.com/physics/home/",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibmadeasy.wixsite.com/ibmadeasy/physics-sl-hl",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://blog.prepscholar.com/the-best-ib-physics-study-guide-notes-sl-hl",
+      "type": "Guide, Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://drive.google.com/file/d/1cTZKHCO28xTuNis9kZ8XIoUP0A4kaYBC/view",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/12wP59mAPeO3LMezY__8lc8SJMaNqofuSTqPHS-DBpIg/edit?tab=t.0",
+      "type": "Resource repository",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://imgur.com/a/hzN1syB",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.youtube.com/@Elec2ricLearning/playlists",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.thrivingscholars.com/post/free-ib-physics-study-resources-for-2025-your-ultimate-guide-by-rajat-sir",
+      "type": "Guide, Notes, Questions",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://paperplainz.com/free-resources/#physicsnewsyllabus",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    }
+  ],
+  "Psychology": [
+    {
+      "link": "https://revision-town.pages.dev/#app/ib-psychology",
+      "type": "Questions",
+      "notes": "Typical question bank",
+      "rating": "0"
+    }
+  ],
+  "Economics": [
+    {
+      "link": "https://revision-town.pages.dev/#app/ib-economics",
+      "type": "Questions",
+      "notes": "Typical question bank",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.cosmopolitanschool.de/wp-content/uploads/2018/10/dp-economics-guide.pdf",
+      "type": "Guide",
+      "notes": "DP Economics guide PDF",
+      "rating": "0"
+    },
+    {
+      "link": "https://drive.google.com/file/d/10PHXPWRrOvJd1ryvrxrNkAD1Rowb7iyy/view",
+      "type": "Notes",
+      "notes": "Cheat sheet PDF",
+      "rating": "0"
+    },
+    {
+      "link": "https://drive.google.com/file/d/1cZEAIDIx7P7wrDsKkHS4T8wO6MLBvAgW/view",
+      "type": "Notes",
+      "notes": "Cheat sheet PDF",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.youtube.com/watch?v=l5hLBGxXbxQ",
+      "type": "Learning/Revision",
+      "notes": "YouTube video on Microeconomics diagrams",
+      "rating": "0"
+    },
+    {
+      "link": "https://drive.google.com/drive/folders/1mO48EXu_q48W9EqcDKPfr1AkYVoO5--O",
+      "type": "Notes",
+      "notes": "Google Drive folder of Economics graphs",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.youtube.com/user/EconplusDal/videos",
+      "type": "Learning/Revision",
+      "notes": "YouTube channel",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.econinja.net/",
+      "type": "Learning/Revision",
+      "notes": "Economics revision site",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibeconnotes.wordpress.com/",
+      "type": "Notes",
+      "notes": "Economics notes blog",
+      "rating": "0"
+    },
+    {
+      "link": "http://ibeconomist.com/",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibmadeasy.wixsite.com/ibmadeasy/economics-sl-hl",
+      "type": "Notes",
+      "notes": "Economics SL/HL notes",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibyourwayout.wordpress.com/more-notes/economics/",
+      "type": "Notes",
+      "notes": "Economics notes",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibnotes42teocgiralgo.notion.site/IBDP-Notes-Business-Management-and-Economics-11d3588e24468006bcf0f5f402ee6eda#11d3588e244680a4a198ced4566535b1",
+      "type": "Notes",
+      "notes": "Notion notes for Economics",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/spreadsheets/d/1TIn587xZhNP5hwTsCyUSIA8Ww68r2d2HsnzLG0xU-Tc/edit?gid=1621253951#gid=1621253951",
+      "type": "Notes",
+      "notes": "Spreadsheet of real-life examples",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.oeconomica.org/",
+      "type": "Learning/Revision",
+      "notes": "Economics resource site",
+      "rating": "0"
+    },
+    {
+      "link": "https://classic-gemini-29a.notion.site/IB-Econ-Final-Flashcards-8dd26dde1f1e4fcebde8ad9637768926",
+      "type": "Learning/Revision",
+      "notes": "Notion flashcards",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1KL8xChGaJwceE-u5kuXacwEHSEmfLQ5fJCrijIgwnWE/edit?tab=t.0",
+      "type": "Notes",
+      "notes": "Topic notes",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/15xlrIL36ZjYB-ouH16siPTV8AjtiarjoFOKSnFmQnkA/edit?tab=t.0",
+      "type": "Notes",
+      "notes": "Topic notes",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1UowmcwDM8JfMqPjgkCHp5pyDxB3Qaw-NKC0Z17Bxd-U/edit?tab=t.0",
+      "type": "Notes",
+      "notes": "Topic notes",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/16cF-1XT9B3pAlki9T2_jyNx8p9xGdGSB-3X6ziGr-kY/edit?tab=t.0",
+      "type": "Notes",
+      "notes": "Covers International, Macroeconomics, and Microeconomics diagrams",
+      "rating": "0"
+    },
+    {
+      "link": "https://drive.google.com/file/d/1V7-IYBu2ui5NW_GhT41GvP_KKEiNXOff/view",
+      "type": "Notes",
+      "notes": "Important Diagrams PDF",
+      "rating": "0"
+    }
+  ],
+  "Buisiness Management": [
+    {
+      "link": "https://revision-town.pages.dev/#app/ib-business",
+      "type": "Questions",
+      "notes": "Typical question bank",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibfreestudentnotes.blogspot.com/p/business-and-management-slhl.html",
+      "type": "Notes",
+      "notes": "Apparently, this website is suspicious, so be careful",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.businessmadeeasy.xyz/",
+      "type": "Learning/Revision",
+      "notes": "Business Management site",
+      "rating": "0"
+    },
+    {
+      "link": "https://quizlet.com/au/93036208/ib-business-and-management-sl-and-hl-definitions-flash-cards/",
+      "type": "Learning/Revision",
+      "notes": "SL and HL definitions flashcards",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/11LZymodyDXvASOnTsXfckdg9Gk96VVZokgHQV8yrEFc/edit?tab=t.0",
+      "type": "Example",
+      "notes": "HL Example IA",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1D5MJ7-UBt4ipPC9y5D7t_tnZDRT0WuCfEOvux6IDDAA/edit?usp=sharing",
+      "type": "Notes",
+      "notes": "HL Notes Google Doc",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibnotes42teocgiralgo.notion.site/IBDP-Notes-Business-Management-and-Economics-11d3588e24468006bcf0f5f402ee6eda",
+      "type": "Notes",
+      "notes": "Notion notes for Business Management",
+      "rating": "0"
+    }
+  ],
+  "ESS": [
+    {
+      "link": "https://revision-town.pages.dev/#app/ib-ess",
+      "type": "Questions",
+      "notes": "Typical question bank",
+      "rating": "0"
+    }
+  ],
+  "Math AI": [
+    {
+      "link": "https://www.youtube.com/@ibpodcasting/playlists",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.iitianacademy.com/ibdp-maths/",
+      "type": "Resource repository",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.christosnikolaidis.com/en/mai/",
+      "type": "Notes, Questions",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.mrmacmaths.com/a-i",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.revisionvillage.com/ib-math/applications-and-interpretation-formula-booklet/",
+      "type": "Guide",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1lOFQk_JDSXBCpTQG5dAR4fxep6AoBRF6ytJlJkDLtm0/edit?tab=t.0",
+      "type": "Example",
+      "notes": "",
+      "rating": "0"
+    }
+  ],
+  "History": [
+    {
+      "link": "https://www.internationalschoolhistory.com/",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1gpYlmM9AXL4b-LrEs_OT_elj9xavs7pbil-c_0Izl0I/edit?tab=t.0",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://tipta.weebly.com/",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://drive.google.com/drive/folders/1RN7TwqkVvMXJnkiCexJoVAErHIXxRVXG",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1mX_MZxIjn2XmEZYeO0KwdimjBC7WStYwZ7KGVNcHO6g/edit?tab=t.0",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/15jfVoauSp3_bN1M4hnzVJnHJjnl5MxBD60pAARohCB0/edit",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1AaqMyHxGuKQ3rNw0sEs3mT5qHhpu8uKyIjpvgUj707w/edit?tab=t.0",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1ZEU-hn3B94u1QShhQucvfkAM3rLsWaoP5XedvvpwYoE/edit?tab=t.0",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/13Md5WXG7mXtzFKx2o1bYZk9vx_GL_iUlOGu_djhVQRU/edit",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1WMB_C57ypUhzhGz6FHL8wZSvbtHEBg0qnstGycG1KSw/edit",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1v4a7HrqRaPsmyqFzdZf1n33GgX4IbhBsqwOZpsdYj2s/edit",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1vc9xrFGdTFI50RWaUg8flZAC3VetdQAXpjHIsjIKMCM/edit?tab=t.0",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.blitznotes.org/ib/history/causes_ww1.html",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.blitznotes.org/ib/history/practices_ww1.html",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://ibwisdom.wordpress.com/history-sl/",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://iblieve.org/explaining-command-terms-in-ib-history/",
+      "type": "Guide",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.tracesofevil.com/p/move-to-global-war.html",
+      "type": "Questions",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1vVtvfZeR6kmUyfQV5SaVIPU9YV4snYl5LRVlKcEpslw/edit?tab=t.0",
+      "type": "Example",
+      "notes": "",
+      "rating": "0"
+    }
+  ],
+  "Geography": [
+    {
+      "link": "https://www.thegeographeronline.net/",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.ibgeographypods.org/",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://yambilla.wordpress.com/",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://drive.google.com/file/d/1yyLC7YKZ6_lJh-mLtwmrdCJHegJDZpoX/view?pli=1",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://yambilla.wordpress.com/",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1oRpq2T7xkUy2__vVN_fPKw8_uu5Z4b_WkIQLzYTjxYc/edit",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1oRpq2T7xkUy2__vVN_fPKw8_uu5Z4b_WkIQLzYTjxYc/edit",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1lzv8_KGn_sZlW6sYaupbL9-F1fNVAz8TmPVV_ztq2AE/edit",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1ZvEGFhTav3HLnmL9oBTJaEQ0LvWTIQi1QS7O7SqsKXc/edit",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://docs.google.com/document/d/1V6HLcLVt4KOuiqrypbDwS7QozN48FWGU8OD84ao2AFY/edit",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://yambilla.wordpress.com/author/yambilla/",
+      "type": "Notes",
+      "notes": "",
+      "rating": "0"
+    }
+  ],
+  "TOK": [
+    {
+      "link": "https://theoryofknowledge.net/",
+      "type": "Resource repository",
+      "notes": "Resources for TOK",
+      "rating": "0"
+    }
+  ],
+  "GloPo": [
+    {
+      "link": "https://www.ibo.org/programmes/diploma-programme/curriculum/individuals-and-societies/global-politics/",
+      "type": "Guide",
+      "notes": "Official IB subject brief for SL & HL (first assessment 2026)",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.ibglobalpoliticsnotes.com/hl",
+      "type": "Learning/Revision, Notes",
+      "notes": "Complete study notes covering core units and HL extension topics",
+      "rating": "0"
+    },
+    {
+      "link": "https://glopoib.wordpress.com/downloadable-resources/",
+      "type": "Resource repository, Notes",
+      "notes": "Includes theories/theorists booklet, core concepts reading pack, and case study packs",
+      "rating": "0"
+    },
+    {
+      "link": "https://education.cfr.org/",
+      "type": "Learning/Revision, Guide",
+      "notes": "Readings, videos, and policy simulations mapped to IB Global Politics",
+      "rating": "0"
+    },
+    {
+      "link": "https://ourworldindata.org/",
+      "type": "General Learning Help",
+      "notes": "Charts and empirical data on poverty, conflict, inequality, democracy, and climate",
+      "rating": "0"
+    },
+    {
+      "link": "https://data.worldbank.org/",
+      "type": "General Learning Help",
+      "notes": "Comparable development indicators and country profiles for case studies",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.e-ir.info/publications/",
+      "type": "Learning/Revision, Guide",
+      "notes": "Free academic introductions to realism, liberalism, constructivism, and critical theories",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.tutopiya.com/tools/blog/ibdp-global-politics-formula-sheet/",
+      "type": "Guide, Notes",
+      "notes": "Key concepts, theoretical lenses, Paper 1/2/3 structures, and HL extension tips",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.revisiondojo.com/ib/ib-global-politics",
+      "type": "Learning/Revision, Notes, Questions",
+      "notes": "Syllabus-aligned study notes, questionbank, and Paper 2/3 exam guides",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.pearson.com/international-schools/international-baccalaureate-curriculum/ib-diploma/ib-diploma-group-3-overview/ib-diploma-group-3-global-politics1/ib-diploma-global-politics--free-lessons.html",
+      "type": "Learning/Revision, Questions",
+      "notes": "Sample student book chapter, Paper 2 practice worksheet, and revision materials",
+      "rating": "0"
+    },
+    {
+      "link": "https://glopoib.wordpress.com/wp-content/uploads/2018/03/the-glopo-paper-1-bible.pdf",
+      "type": "Guide",
+      "notes": "Old Sylabus - Updated guide is below",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.glopopolis.org/2026/assessment/paper-1",
+      "type": "Guide",
+      "notes": "Very simple - New Sylabus",
+      "rating": "0"
+    },
+    {
+      "link": "https://drive.google.com/file/d/15TOQ1byuErOvW7LRCZCRET1Ca9JMuIj0/view?usp=sharing",
+      "type": "Guide",
+      "notes": "UPDATED PAPER 1 BIBLE",
+      "rating": "0"
+    },
+    {
+      "link": "https://courses.lumenlearning.com/atd-herkimer-westerncivilization/chapter/the-peace-of-westphalia-and-sovereignty/",
+      "type": "Learning/Revision",
+      "notes": "",
+      "rating": "0"
+    },
+    {
+      "link": "https://www.youtube.com/@KorczyksClass/playlists",
+      "type": "Learning/Revision",
+      "notes": "Youtube Explanations",
+      "rating": "0"
+    }
+  ]
+}

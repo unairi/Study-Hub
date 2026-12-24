@@ -205,7 +205,7 @@
 
 <!-- Homework Cards -->
 <div class="ib-homework-list">
-    {% for homework in all_homework %}
+    {% for homework in homeworks %}
     <div class="ib-card ib-homework-card {% if homework.status == 'overdue' %}overdue{% elif homework.status == 'due_today' %}due-today{% elif homework.status == 'due_soon' %}due-soon{% endif %}" id="hw-{{ homework.id }}">
         <div class="ib-card-header">
             <div class="ib-grid ib-grid-2" style="align-items: center;">
@@ -263,7 +263,7 @@
                     </span>
                 </div>
                 <div class="ib-card-footer-actions">
-                    <button class="ib-btn ib-btn-outline ib-btn-small">Mark as Complete</button>
+                    <button class="ib-btn ib-btn-outline ib-btn-small ib-btn-mark-complete" data-id="{{ homework.id }}">Mark as Complete</button>
                     <button class="ib-btn ib-btn-primary ib-btn-small">View Details</button>
                 </div>
             </div>
@@ -287,6 +287,25 @@
         </ul>
     </div>
 </div>
+
+    <script>
+    document.querySelectorAll('.ib-btn-mark-complete').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-id');
+            fetch('/api/homework/' + id, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: 'completed' })
+            }).then(function (resp) {
+                if (resp.ok) {
+                    btn.textContent = 'Completed';
+                    btn.disabled = true;
+                    window.location.reload();
+                }
+            });
+        });
+    });
+    </script>
 
 {% endblock %}
 
