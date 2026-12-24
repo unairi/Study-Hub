@@ -33,8 +33,8 @@
 ## In Progress
 
 - [x] **Project structure setup** — Repo initialized, Flask app skeleton, templates and blueprints created
-- [ ] **Complete Flask app factory** — Add `create_app()` or app initialization in `app.py` that registers all blueprints and sets up routes
-- [ ] **Authentication system** — Implement user login/register flow (currently login template exists but no auth logic)
+- [x] **Complete Flask app factory** — Added `create_app()` factory in `app.py` that registers all blueprints and sets up routes
+- [x] **Authentication routes** — `/login`, `/logout`, `/signup` routes working with templates
 - [ ] **Gmail OAuth integration** — Connect composio-gmail for auto-discovery of Google Sheets from emails
 - [ ] **Google Sheets API** — Set up Sheets discovery and resource sync from email attachments/links
 - [ ] **Homework API endpoints** — Implement `/api/homework` CRUD operations and progress tracking
@@ -45,8 +45,6 @@
 
 ## Up Next (Prioritized)
 
-- [ ] **Create Flask app factory** in `app.py` — Initialize app with all blueprints registered, login manager, and basic context processors. This is the foundation for all other features.
-- [ ] **Implement authentication routes** — Add `/login`, `/logout`, `/register` routes using the existing templates and blueprint structure.
 - [ ] **Set up Gmail MCP connection** — Connect composio-gmail via OpenClaw settings to enable OAuth flow for Sheets auto-discovery.
 - [ ] **Build homework API routes** — Implement the homework management API (create, read, update, mark complete) connecting to the homework template.
 - [ ] **Connect Gmail OAuth and test sync** — After auth is working, connect the Gmail integration and test that Sheets are discovered from emails.

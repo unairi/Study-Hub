@@ -1,4 +1,16 @@
-# Enhanced IB Subjects with More Comprehensive Resources
+#!/usr/bin/env python3
+"""Study Hub Flask Application Factory.
+
+Creates and configures the Flask app with all blueprints registered,
+ Jinja context processors, and route handlers.
+"""
+
+import os
+from flask import Flask, render_template, jsonify, request, session, redirect, url_for
+
+from blueprints import register_blueprints
+
+# CORE_SUBJECTS data (kept from original app.py)
 CORE_SUBJECTS = [
     {
         'name': 'Mathematics Analysis and Approaches HL',
@@ -231,3 +243,130 @@ CORE_SUBJECTS = [
         ]
     },
 ]
+
+
+def create_app():
+    """Application factory: create and configure the Flask app."""
+    app = Flask(__name__)
+    app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')
+
+    # Register all blueprints
+    register_blueprints(app)
+
+    # Set CORE_SUBJECTS as app context for template access
+    app.CORE_SUBJECTS = CORE_SUBJECTS
+
+    # Context processor to make CORE_SUBJECTS and user info available in all templates
+    @app.context_processor
+    def inject_context():
+        # Determine if user is "logged in" for template purposes
+        user_id = session.get('user_id')
+        user_name = session.get('user_name', 'Student')
+        user_email = session.get('user_email', 'student@example.com')
+        user_initials = user_name[:2].upper() if user_name else 'U'
+
+        return dict(
+            user_id=user_id,
+            user_name=user_name,
+            user_email=user_email,
+            user_initials=user_initials,
+        )
+
+    # Basic route: login page (the main entry point)
+    @app.route('/')
+    def index():
+        return redirect(url_for('login'))
+
+    # Dashboard route
+    @app.route('/dashboard')
+    def dashboard():
+        return render_template('dashboard.html', homeworks=[], activities=[])
+
+    # Homework routes
+    @app.route('/homework')
+    def homework():
+        return render_template('homework.html')
+
+    # Activities routes
+    @app.route('/activities')
+    def activities():
+        return render_template('activities.html')
+
+    # Questions routes
+    @app.route('/questions')
+    def questions():
+        return render_template('questions.html')
+
+    # Resources routes
+    @app.route('/resources')
+    def resources():
+        return render_template('resources.html', subjects=CORE_SUBJECTS)
+
+    # Practice routes
+    @app.route('/practice')
+    def practice():
+        return render_template('practice.html')
+
+    # Profile routes
+    @app.route('/profile')
+    def profile():
+        return render_template('profile.html')
+
+    # API routes for homework
+    @app.route('/api/homework', methods=['GET', 'POST'])
+    def api_homework():
+        if request.method == 'GET':
+            return jsonify({'homeworks': [], 'count': 0})
+        elif request.method == 'POST':
+            data = request.get_json() or {}
+            return jsonify({
+                'success': True,
+                'homework': {
+                    'id': 1,
+                    'title': data.get('title', 'New Assignment'),
+                    'subject': data.get('subject', 'Mathematics'),
+                    'due_date': data.get('due_date', ''),
+                    'status': 'pending',
+                }
+            })
+
+    # API routes for practice questions
+    @app.route('/api/practice/questions', methods=['GET'])
+    def api_practice_questions():
+        subject = request.args.get('subject', '')
+        return jsonify({
+            'questions': [],
+            'count': 0,
+            'subject': subject,
+        })
+
+    # Gmail connection route
+    @app.route('/gmail/connect')
+    def gmail_connect():
+        return render_template('gmail_connect.html')
+
+    # Auth routes (simple placeholder)
+    @app.route('/login')
+    def login():
+        return render_template('login.html')
+
+    @app.route('/logout')
+    def logout():
+        session.pop('user_id', None)
+        session.pop('user_name', None)
+        session.pop('user_email', None)
+        return redirect(url_for('index'))
+
+    @app.route('/signup')
+    def signup():
+        return render_template('login.html')
+
+    return app
+
+
+# Create app instance for direct running
+app = create_app()
+
+if __name__ == '__main__':
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port, debug=True)
