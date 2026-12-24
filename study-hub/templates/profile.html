@@ -41,7 +41,8 @@
 
     .profile-card.sync-card::before { background: #17a2b8; }
     .profile-card.subjects-card::before { background: #0066cc; }
-    .profile-card.groups-card::before { background: #8b5cf6; }
+    .profile-card.sheets-card::before { background: #8b5cf6; }
+    .profile-card.groups-card::before { background: #b8860b; }
 
     .profile-card-header {
         display: flex;
@@ -371,6 +372,166 @@
         text-align: center;
     }
 
+    /* ---------- Connect / Disconnect actions ---------- */
+    .sync-connect-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid var(--ib-gray-200);
+    }
+
+    .oauth-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+    .oauth-btn.connect {
+        background: var(--ib-blue);
+        color: white;
+    }
+
+    .oauth-btn.connect:hover {
+        background: #0b5ed7;
+    }
+
+    .oauth-btn.disconnect {
+        background: #fdecea;
+        color: #b02a37;
+        border-color: #f5c6c2;
+    }
+
+    .oauth-btn.disconnect:hover {
+        background: #f5c6c2;
+    }
+
+    .oauth-btn.secondary {
+        background: var(--ib-gray-100);
+        color: var(--ib-gray-700);
+        border-color: var(--ib-gray-200);
+    }
+
+    .oauth-btn.secondary:hover {
+        background: var(--ib-gray-200);
+    }
+
+    /* ---------- Synced sheets management ---------- */
+    .sheets-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .sheet-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        background: white;
+        border: 1px solid var(--ib-gray-200);
+        border-radius: 10px;
+        transition: box-shadow 0.2s ease;
+    }
+
+    .sheet-item:hover {
+        box-shadow: var(--ib-shadow-md);
+    }
+
+    .sheet-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .sheet-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--ib-gray-800);
+        margin: 0 0 4px 0;
+    }
+
+    .sheet-meta {
+        display: flex;
+        gap: 12px;
+        font-size: 0.8rem;
+        color: var(--ib-gray-500);
+    }
+
+    .sheet-meta span {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .sheet-actions {
+        display: flex;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    .sheet-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+        border-radius: 6px;
+        border: 1px solid var(--ib-gray-200);
+        background: white;
+        color: var(--ib-gray-700);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .sheet-btn:hover {
+        background: var(--ib-gray-50);
+        border-color: var(--ib-blue);
+        color: var(--ib-blue);
+    }
+
+    .sheet-btn.primary {
+        background: var(--ib-blue);
+        color: white;
+        border-color: var(--ib-blue);
+    }
+
+    .sheet-btn.primary:hover {
+        background: #0b5ed7;
+    }
+
+    .sheet-btn.danger {
+        color: #b02a37;
+        border-color: #f5c6c2;
+    }
+
+    .sheet-btn.danger:hover {
+        background: #fdecea;
+        border-color: #b02a37;
+    }
+
+    .sheets-empty {
+        text-align: center;
+        padding: 32px 20px;
+        color: var(--ib-gray-500);
+        background: white;
+        border: 1px dashed var(--ib-gray-300);
+        border-radius: 12px;
+    }
+
+    .sheets-empty .empty-icon {
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+    }
+
     /* ---------- IB subject breakdown cards ---------- */
     .subject-grid {
         display: grid;
@@ -599,6 +760,23 @@
         .sync-actions .ib-btn {
             width: 100%;
         }
+        .sync-connect-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        .sync-connect-actions .oauth-btn {
+            width: 100%;
+            justify-content: center;
+        }
+        .sheet-item {
+            flex-direction: column;
+            gap: 12px;
+            align-items: stretch;
+        }
+        .sheet-actions {
+            width: 100%;
+            justify-content: space-between;
+        }
     }
 </style>
 {% endblock %}
@@ -613,6 +791,7 @@
 {% set sync_history = gmail.sync_history|default([]) %}
 {% set subjects = subjects|default([]) %}
 {% set profile = profile if profile is defined else {} %}
+{% set synced_sheets = synced_sheets|default([]) %}
 
 {% set ns = namespace(counts={'1': 0, '2': 0, '3': 0, '4': 0, '5': 0, '6': 0, 'core': 0}) %}
 {% for subject in subjects %}
@@ -693,9 +872,6 @@
                     Auto-discovers Google Sheets from emails via the Gmail integration
                 </p>
             </div>
-            <span class="subject-chip {% if connected %}science{% else %}language{% endif %}">
-                {% if connected %}Connected{% else %}Needs OAuth{% endif %}
-            </span>
         </div>
 
         <!-- Status banner -->
@@ -711,7 +887,7 @@
                     {% if connected %}
                     Last successful sync: {{ last_sync or 'Never' }}
                     {% elif gmail.needs_oauth|default(false) %}
-                    Run <code>./setup_oauth.sh</code> or connect via Settings → MCP → composio-gmail
+                    Authorize Gmail access to sync Google Sheets from your emails
                     {% else %}
                     No Gmail connection detected. Sync is disabled until authorized.
                     {% endif %}
@@ -752,13 +928,21 @@
             </div>
         </div>
 
-        <!-- Sync actions -->
+        <!-- Sync actions (connect/disconnect/sync) -->
         <div class="sync-actions" id="sync-actions">
+            {% if connected %}
             <button type="button" class="ib-btn ib-btn-primary sync-btn" id="sync-btn">
                 <span class="spinner"></span>
                 <span class="sync-btn-label">🔄 Sync Gmail &amp; Sheets</span>
             </button>
-            <a href="/resources" class="ib-btn ib-btn-outline">📚 View Synced Resources</a>
+            <button type="button" class="oauth-btn disconnect" id="disconnect-gmail">
+                🔗 Disconnect Gmail
+            </button>
+            {% else %}
+            <a href="/gmail/connect" class="oauth-btn connect" id="connect-gmail">
+                🔑 Connect Gmail
+            </a>
+            {% endif %}
         </div>
 
         <div class="sync-toast" id="sync-toast" role="status" aria-live="polite"></div>
@@ -781,9 +965,54 @@
                 {% endfor %}
             </ul>
             {% else %}
-            <div class="sync-history-empty">No sync history yet. Run your first sync to discover sheets from Gmail.</div>
+            <div class="sync-history-empty">No sync history yet. Connect Gmail and run your first sync to discover sheets.</div>
             {% endif %}
         </div>
+    </section>
+
+    <!-- ============================================================
+         Synced Sheets Management
+         ============================================================ -->
+    <section class="profile-card sheets-card">
+        <div class="profile-card-header">
+            <div>
+                <h2 class="profile-card-title">📊 Synced Google Sheets</h2>
+                <p class="profile-card-subtitle">Sheets discovered from your Gmail account</p>
+            </div>
+        </div>
+
+        {% if synced_sheets and synced_sheets|length > 0 %}
+        <div class="sheets-list" id="sheets-list">
+            {% for sheet in synced_sheets %}
+            <div class="sheet-item" id="sheet-{{ sheet.sheet_id|default(sheet.id) }}">
+                <div class="sheet-info">
+                    <div class="sheet-title">{{ sheet.sheet_title|default('Untitled Sheet') }}</div>
+                    <div class="sheet-meta">
+                        <span>🆔 {{ sheet.sheet_id|default(sheet.id) }}</span>
+                        <span>📅 {{ sheet.discovered_at|default('Recently') }}</span>
+                    </div>
+                </div>
+                <div class="sheet-actions">
+                    <button type="button" class="sheet-btn primary" onclick="openSheet('{{ sheet.sheet_id|default('') }}')">
+                        📖 Open
+                    </button>
+                    <button type="button" class="sheet-btn danger" onclick="removeSheet('{{ sheet.sheet_id|default(sheet.id) }}', '{{ sheet.sheet_title|default('') }}')">
+                        🗑️ Remove
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="sheets-empty">
+            <div class="empty-icon">📊</div>
+            <h3>No synced sheets yet</h3>
+            <p>Connect Gmail and run a sync to discover Google Sheets from your emails.</p>
+            {% if not connected %}
+            <a href="/gmail/connect" class="oauth-btn connect" style="margin-top: 12px; display: inline-block;">🔑 Connect Gmail</a>
+            {% endif %}
+        </div>
+        {% endif %}
     </section>
 
     <!-- ============================================================
@@ -793,7 +1022,7 @@
         <div class="profile-card-header">
             <div>
                 <h2 class="profile-card-title">📚 IB Subject Breakdown</h2>
-                <p class="profile-card-subtitle">Your subjects grouped by IB DP group, with workload and progress</p>
+                <p class="profile-card-subtitle">Your subjects grouped by IB DP group, with progress and practice question stats</p>
             </div>
             <span class="profile-chip">{{ subjects|length }} Subjects</span>
         </div>
@@ -807,12 +1036,15 @@
             {% set assignments = subject.assignments|default(0) %}
             {% set activities = subject.activities|default(0) %}
             {% set resources = subject.resources|default(0) %}
+            {% set practice_total = subject.practice_total|default(0) %}
+            {% set practice_answered = subject.practice_answered|default(0) %}
             {% set ib_group = subject.group|default('core') %}
+            {% set subject_icon = subject.icon|default('📘') %}
 
             <div class="subject-card group-{{ ib_group }}{% if ib_group == 'core' %} core{% endif %}">
                 <div class="subject-card-header">
-                    <h3 class="subject-card-title">{{ subject.name|default(subject.subject|default('Unknown Subject')) }}</h3>
-                    <span class="subject-card-icon">{{ subject.icon|default('📘') }}</span>
+                    <h3 class="subject-card-title">{{ subject_name }}</h3>
+                    <span class="subject-card-icon">{{ subject_icon }}</span>
                 </div>
                 <div class="subject-card-body">
                     <div class="subject-card-meta">
@@ -838,8 +1070,8 @@
                             <div class="subject-breakdown-label">Activities</div>
                         </div>
                         <div class="subject-breakdown-item">
-                            <div class="subject-breakdown-value">{{ resources }}</div>
-                            <div class="subject-breakdown-label">Resources</div>
+                            <div class="subject-breakdown-value">{{ practice_answered }}/{{ practice_total }}</div>
+                            <div class="subject-breakdown-label">Practice Questions</div>
                         </div>
                     </div>
                 </div>
@@ -899,6 +1131,8 @@
     const syncBtn = document.getElementById('sync-btn');
     const actions = document.getElementById('sync-actions');
     const toast = document.getElementById('sync-toast');
+    const disconnectBtn = document.getElementById('disconnect-gmail');
+    const connectBtn = document.getElementById('connect-gmail');
 
     function showToast(message, type) {
         toast.textContent = message;
@@ -909,6 +1143,7 @@
         }, 6000);
     }
 
+    // Sync Gmail
     if (syncBtn && actions) {
         syncBtn.addEventListener('click', async function () {
             actions.classList.add('is-syncing');
@@ -917,7 +1152,7 @@
             showToast('Starting Gmail and Google Sheets sync…', 'info');
 
             try {
-                const response = await fetch('/api/sync', {
+                const response = await fetch('/api/gmail/sync', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ trigger: 'gmail' })
@@ -946,6 +1181,71 @@
                 actions.classList.remove('is-syncing');
                 if (label) label.textContent = '🔄 Sync Gmail & Sheets';
             }
+        });
+    }
+
+    // Disconnect Gmail
+    if (disconnectBtn) {
+        disconnectBtn.addEventListener('click', async function () {
+            if (!confirm('Disconnect Gmail? This will stop sheet discovery and clear sync state.')) return;
+
+            try {
+                const response = await fetch('/api/gmail/disconnect', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    showToast('Gmail disconnected successfully.', 'success');
+                    setTimeout(function () { window.location.reload(); }, 800);
+                } else {
+                    showToast((data && data.message) || 'Could not disconnect Gmail.', 'error');
+                }
+            } catch (err) {
+                showToast('Network error while disconnecting.', 'error');
+            }
+        });
+    }
+
+    // Remove a synced sheet
+    window.removeSheet = async function (sheetId, sheetTitle) {
+        if (!confirm(`Remove sheet "${sheetTitle}" from synced sheets?`)) return;
+
+        try {
+            const response = await fetch('/api/sheets/' + encodeURIComponent(sheetId), {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                const el = document.getElementById('sheet-' + sheetId);
+                if (el) el.remove();
+                showToast('Sheet removed.', 'success');
+                // If no sheets left, reload to show empty state
+                if (document.querySelectorAll('.sheet-item').length === 0) {
+                    setTimeout(function () { window.location.reload(); }, 800);
+                }
+            } else {
+                showToast((data && data.message) || 'Could not remove sheet.', 'error');
+            }
+        } catch (err) {
+            showToast('Network error while removing sheet.', 'error');
+        };
+    };
+
+    // Open a synced sheet
+    window.openSheet = function (sheetId) {
+        if (!sheetId) return;
+        const url = 'https://docs.google.com/spreadsheets/d/' + sheetId;
+        window.open(url, '_blank');
+    };
+
+    // Connect Gmail (fallback if link click needs handling)
+    if (connectBtn) {
+        connectBtn.addEventListener('click', function (e) {
+            // Let the link work normally; this is just a safety hook
         });
     }
 })();

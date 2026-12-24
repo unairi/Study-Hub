@@ -1,575 +1,260 @@
-"""
-IB Study Hub - Flask Application
-A comprehensive study management system for International Baccalaureate students.
-"""
 
-import os
-import json
-import sqlite3
-import hashlib
-import secrets
-from datetime import datetime, timedelta
-from functools import wraps
-
-import flask
-from flask import Flask, render_template, request, redirect, url_for, jsonify, session as flask_session
-
-# ── Configuration ──────────────────────────────────────────────────────────
-app = Flask(__name__)
-app.secret_key = os.environ.get("STUDY_HUB_SECRET", secrets.token_hex(32))
-app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SECURE"] = False  # Set True behind HTTPS
-
-# ── Database ───────────────────────────────────────────────────────────────
-DATABASE_PATH = os.environ.get(
-    "STUDY_HUB_DB",
-    "/Users/unai/StudyHub/data/communications.db",
-)
-
-def get_db():
-    """Get a DB connection, creating the tables if needed."""
-    os.makedirs(os.path.dirname(DATABASE_PATH), exist_ok=True)
-    conn = sqlite3.connect(DATABASE_PATH)
-    conn.row_factory = sqlite3.Row
-    _init_db(conn)
-    return conn
-
-
-def _init_db(conn):
-    """Initialize database tables."""
-    cur = conn.cursor()
-
-    # Users table
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS users (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            username TEXT UNIQUE NOT NULL,
-            password_hash TEXT NOT NULL,
-            email TEXT,
-            full_name TEXT,
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-    """)
-
-    # Homework table
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS homework (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            task_name TEXT NOT NULL,
-            subject TEXT NOT NULL,
-            ib_topic TEXT,
-            ib_level TEXT,
-            due_date TEXT NOT NULL,
-            priority TEXT DEFAULT 'medium',
-            description TEXT,
-            source TEXT DEFAULT 'manual',
-            status TEXT DEFAULT 'not_started',
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-    """)
-
-    # Gmail sync state
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS gmail_state (
-            user_id INTEGER PRIMARY KEY,
-            connected INTEGER DEFAULT 0,
-            last_sync TEXT,
-            emails_scanned INTEGER DEFAULT 0,
-            sheets_discovered INTEGER DEFAULT 0,
-            last_error TEXT,
-            FOREIGN KEY (user_id) REFERENCES users(id)
-        )
-    """)
-
-    # Synced sheets / resources
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS synced_sheets (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            user_id INTEGER NOT NULL,
-            sheet_title TEXT,
-            sheet_id TEXT,
-            discovered_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (user_id) REFERENCES users(id)
-        )
-    """)
-
-    # Practice questions
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS practice_questions (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            subject TEXT NOT NULL,
-            ib_topic TEXT,
-            ib_level TEXT,
-            question_text TEXT NOT NULL,
-            answer TEXT,
-            hint TEXT,
-            difficulty TEXT DEFAULT 'medium',
-            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-    """)
-
-    # User progress / stats
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS user_progress (
-            user_id INTEGER PRIMARY KEY,
-            total_homework INTEGER DEFAULT 0,
-            completed_homework INTEGER DEFAULT 0,
-            total_activities INTEGER DEFAULT 0,
-            completed_activities INTEGER DEFAULT 0,
-            study_hours INTEGER DEFAULT 0,
-            ee_status TEXT DEFAULT '',
-            tok_status TEXT DEFAULT '',
-            cas_status TEXT DEFAULT '',
-            FOREIGN KEY (user_id) REFERENCES users(id)
-        )
-    """)
-
-    conn.commit()
-
-
-# Initialize DB on first import
-try:
-    _init_db(get_db())
-except Exception:
-    pass
-
-
-# ── Auth helpers ───────────────────────────────────────────────────────────
-def login_required(f):
-    """Decorator to require login for a route."""
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        if flask_session.get("user_id") is None:
-            return redirect(url_for("login", next=request.url))
-        return f(*args, **kwargs)
-    return decorated_function
-
-
-def get_current_user():
-    """Return the current user dict or None."""
-    user_id = flask_session.get("user_id")
-    if user_id is None:
-        return None
-    conn = get_db()
-    cur = conn.execute("SELECT id, username, full_name, email FROM users WHERE id = ?", (user_id,))
-    row = cur.fetchone()
-    conn.close()
-    if row:
-        return dict(row)
-    return None
-
-
-def hash_password(pw):
-    """Return a bcrypt-like hash (fallback to sha256 if bcrypt unavailable)."""
-    try:
-        import bcrypt
-        return bcrypt.hashpw(pw.encode(), bcrypt.gensalt()).decode()
-    except ImportError:
-        import hashlib
-        return hashlib.sha256(pw.encode()).hexdigest()
-
-
-def verify_password(pw, pw_hash):
-    """Verify a password against its hash."""
-    try:
-        import bcrypt
-        return bcrypt.checkpw(pw.encode(), pw_hash.encode())
-    except ImportError:
-        import hashlib
-        return hashlib.sha256(pw.encode()).hexdigest() == pw_hash
-
-
-# ── Sample data (fallback when DB is empty) ────────────────────────────────
-SAMPLE_HOMEWORK = [
-    {
-        'id': 1,
-        'title': 'Physics HL Option D: Stationary Waves IA',
-        'subject': 'Physics',
-        'assessment_type': 'Internal Assessment',
-        'description': 'Investigate the relationship between frequency and wavelength in stationary waves on a string.',
-        'due_date': datetime.now() + timedelta(days=2),
-        'status': 'due_soon',
-        'priority': 'high',
-        'progress': 30,
-        'subject_code': '7',
-        'level': 'HL'
-    },
-    {
-        'id': 2,
-        'title': 'History IA: Cold War Proxy Conflicts',
-        'subject': 'History',
-        'assessment_type': 'Internal Assessment',
-        'description': 'Analyse the causes and consequences of proxy conflicts during the Cold War period.',
-        'due_date': datetime.now() + timedelta(days=5),
-        'status': 'in_progress',
-        'priority': 'medium',
-        'progress': 60,
-        'subject_code': '3',
-        'level': 'HL'
-    },
-    {
-        'id': 3,
-        'title': 'Mathematics AA HL Calculus Task Stream',
-        'subject': 'Mathematics',
-        'assessment_type': 'Task Stream',
-        'description': 'Explore the application of integration techniques in solving real-world optimisation problems.',
-        'due_date': datetime.now() + timedelta(days=14),
-        'status': 'not_started',
-        'priority': 'low',
-        'progress': 0,
-        'subject_code': '0',
-        'level': 'HL'
-    },
-    {
-        'id': 4,
-        'title': 'Spanish B Oral Examination Preparation',
-        'subject': 'Spanish B',
-        'assessment_type': 'External Assessment',
-        'description': 'Prepare for oral examination covering personal response and visual text.',
-        'due_date': datetime.now() + timedelta(days=20),
-        'status': 'not_started',
-        'priority': 'medium',
-        'progress': 0,
-        'subject_code': '5',
-        'level': 'SL'
-    },
-    {
-        'id': 5,
-        'title': 'Chemistry Lab Report: Electrolysis',
-        'subject': 'Chemistry',
-        'assessment_type': 'Internal Assessment',
-        'description': 'Investigate factors affecting the efficiency of electrolysis processes.',
-        'due_date': datetime.now() - timedelta(days=1),
-        'status': 'overdue',
-        'priority': 'high',
-        'progress': 90,
-        'subject_code': '6',
-        'level': 'SL'
-    },
-    {
-        'id': 6,
-        'title': 'TOK Essay: Knowledge and Technology',
-        'subject': 'TOK',
-        'assessment_type': 'Essay',
-        'description': 'Explore the relationship between knowledge and technological development in the 21st century.',
-        'due_date': datetime.now() + timedelta(days=7),
-        'status': 'not_started',
-        'progress': 0,
-        'subject_code': 'TOK',
-        'level': ''
-    }
-]
-
-SAMPLE_ACTIVITIES = [
-    {
-        'id': 1,
-        'title': 'CAS Service Project: Community Garden',
-        'date': '2026-11-15',
-        'type': 'service',
-        'description': 'Weekly maintenance of the school community garden as part of CAS Service.',
-        'hours': 2,
-        'status': 'in_progress'
-    },
-    {
-        'id': 2,
-        'title': 'IB Mock Exams',
-        'date': '2026-05-15',
-        'type': 'exam',
-        'description': 'Practice examinations for all subjects. Study intensively during this period.',
-        'hours': 0,
-        'status': 'upcoming'
-    },
-    {
-        'id': 3,
-        'title': 'Creativity: School Play Auditions',
-        'date': '2026-03-01',
-        'type': 'eading',
-        'description': 'Audition preparations for the annual school play production.',
-        'hours': 0,
-        'status': 'completed'
-    },
-    {
-        'id': 4,
-        'title': 'Group 4 Project: Renewable Energy',
-        'date': '2026-04-20',
-        'type': 'collaborative',
-        'description': 'Cross-curricular science project on sustainable energy solutions.',
-        'hours': 0,
-        'status': 'in_progress'
-    }
-]
-
-SAMPLE_QUESTIONS = [
-    {
-        'id': 1,
-        'title': 'Understanding Einstein Field Equations in Physics HL',
-        'subject': 'Physics',
-        'excerpt': 'I am struggling to comprehend the mathematical formulation of general relativity...',
-        'date': '2026-12-20',
-        'answers': 3,
-        'upvotes': 12
-    },
-    {
-        'id': 2,
-        'title': 'TOK Claim: Technology Creates Knowledge',
-        'subject': 'TOK',
-        'excerpt': 'I need help developing my argument about how technology influences knowledge creation...',
-        'date': '2026-12-18',
-        'answers': 5,
-        'upvotes': 21
-    },
-    {
-        'id': 3,
-        'title': 'History IA Source Critique: Cold War Archives',
-        'subject': 'History',
-        'excerpt': 'How do I properly critique Soviet-era archival sources for my IA on the Cold War?',
-        'date': '2026-12-15',
-        'answers': 2,
-        'upvotes': 8
-    }
-]
-
-CORE_SUBJECTS = [
-    {
-        'name': 'Mathematics Analysis and Approaches HL',
-        'icon': '🔢',
-        'resources': [
-            {'title': 'Formula Booklet', 'url': '#', 'type': 'PDF'},
-            {'title': 'Past Papers 2020-2025', 'url': '#', 'type': 'Archive'},
-            {'title': 'Topic Revision Guides', 'url': '#', 'type': 'Notes'},
-            {'title': 'Problem Solving Videos', 'url': '#', 'type': 'Video'},
-        ]
-    },
-    {
-        'name': 'Sciences (Physics, Chemistry, Biology)',
-        'icon': '🔬',
-        'resources': [
-            {'title': 'Subject Guides', 'url': '#', 'type': 'PDF'},
-            {'title': 'Lab Reports Templates', 'url': '#', 'type': 'Template'},
-            {'title': 'Data-Based Inquiry Questions', 'url': '#', 'type': 'Practice'},
-            {'title': 'AA/TS Exploration Materials', 'url': '#', 'type': 'Resources'},
-        ]
-    },
-    {
-        'name': 'History HL/SL',
-        'icon': '📜',
-        'resources': [
-            {'title': 'Essay Planning Templates', 'url': '#', 'type': 'Template'},
-            {'title': 'Paper 1 Practice Questions', 'url': '#', 'type': 'Practice'},
-            {'title': 'Source Analysis Guides', 'url': '#', 'type': 'Guide'},
-            {'title': 'Topic Commentaries Archive', 'url': '#', 'type': 'Archive'},
-        ]
-    },
-    {
-        'name': 'Language A: Literature',
-        'icon': '📖',
-        'resources': [
-            {'title': 'Comparative Commentaries', 'url': '#', 'type': 'Guide'},
-            {'title': 'Poetry Analysis Tools', 'url': '#', 'type': 'Template'},
-            {'title': 'Textbook Study Notes', 'url': '#', 'type': 'Notes'},
-            {'title': 'Oral HL Preparation', 'url': '#', 'type': 'Guide'},
-        ]
-    }
-]
-
-
-# ── API: Homework (CRUD) ───────────────────────────────────────────────────
-@app.route('/api/homework', methods=['GET', 'POST'])
-def api_homework():
-    conn = get_db()
-    cur = conn.cursor()
-    if request.method == 'GET':
-        # Query params: ?subject=Economics&status=pending&limit=10
-        subject = request.args.get('subject')
-        status = request.args.get('status')
-        limit = request.args.get('limit', type=int, default=50)
-
-        q = "SELECT * FROM homework WHERE 1=1"
-        params = []
-
-        if subject:
-            q += " AND subject = ?"
-            params.append(subject)
-        if status:
-            q += " AND status = ?"
-            params.append(status)
-
-        q += " ORDER BY due_date ASC LIMIT ?"
-        params.append(limit)
-
-        cur.execute(q, params)
-        rows = cur.fetchall()
-        homework = [dict(r) for r in rows]
-        conn.close()
-        return jsonify(homework)
-
-    elif request.method == 'POST':
-        data = request.get_json() or {}
-        task_name = data.get('task_name', '').strip()
-        subject = data.get('subject', '').strip()
-        ib_topic = data.get('ib_topic', '').strip()
-        ib_level = data.get('ib_level', '').strip()
-        due_date = data.get('due_date', '')
-        priority = data.get('priority', 'medium')
-        description = data.get('description', '').strip()
-        source = data.get('source', 'manual')
-        status = data.get('status', 'not_started')
-
-        if not task_name or not subject:
-            conn.close()
-            return jsonify({'error': 'task_name and subject are required'}), 400
-
-        # Parse due_date
-        try:
-            due = datetime.strptime(due_date, '%Y-%m-%d').date() if due_date else datetime.now().date()
-        except (ValueError, TypeError):
-            due = datetime.now().date()
-
-        cur.execute(
-            """INSERT INTO homework
-               (task_name, subject, ib_topic, ib_level, due_date, priority, description, source, status)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-            (task_name, subject, ib_topic, ib_level, due.isoformat(),
-             priority, description, source, status)
-        )
-        conn.commit()
-
-        # Return the new record
-        cur.execute("SELECT * FROM homework WHERE id = ?", (cur.lastrowid,))
-        new_hw = dict(cur.fetchone())
-        conn.close()
-        return jsonify(new_hw), 201
-
-
-@app.route('/api/homework/<int:hw_id>', methods=['PATCH', 'DELETE'])
-def api_homework_item(hw_id):
-    conn = get_db()
-    cur = conn.cursor()
-
-    if request.method == 'PATCH':
-        data = request.get_json() or {}
-        updates = []
-        params = []
-
-        field_map = {
-            'status': 'status',
-            'priority': 'priority',
-            'description': 'description',
-        }
-        for key, db_col in field_map.items():
-            if key in data:
-                updates.append(f"{db_col} = ?")
-                params.append(data[key])
-
-        if not updates:
-            conn.close()
-            return jsonify({'error': 'No valid fields to update'}), 400
-
-        updates.append("updated_at = CURRENT_TIMESTAMP")
-        params.append(hw_id)
-
-        q = f"UPDATE homework SET {', '.join(updates)} WHERE id = ?"
-        cur.execute(q, params)
-        conn.commit()
-
-        cur.execute("SELECT * FROM homework WHERE id = ?", (hw_id,))
-        row = cur.fetchone()
-        conn.close()
-        if row:
-            return jsonify(dict(row))
-        return jsonify({'error': 'Not found'}), 404
-
-    elif request.method == 'DELETE':
-        cur.execute("DELETE FROM homework WHERE id = ?", (hw_id,))
-        conn.commit()
-        conn.close()
-        return jsonify({'result': 'deleted'})
 
 
 # ── API: Gmail / Sheets integration ────────────────────────────────────────
-@app.route('/api/gmail/status', methods=['GET'])
-def api_gmail_status():
+@app.route(API_PREFIX + "/gmail/status", methods=["GET"])
+def 
+
+# ── API: Progress & Stats ──────────────────────────────────────────────────
+@app.route(API_PREFIX + "/progress", methods=["GET"])
+def api_progress():
+    """Get detailed progress statistics for the current user."""
+    user = get_current_user()
+    if user is None:
+        return api_response(data={
+            "homework_completed": 0,
+            "homework_total": 0,
+            "activities_completed": 0,
+            "activities_total": 0,
+            "study_hours": 0,
+            "subjects_breakdown": [],
+        }, message="Not authenticated")
+
+    conn = get_db()
+    cur = conn.execute(
+        """SELECT total_homework, completed_homework, total_activities, completed_activities, study_hours
+           FROM user_progress WHERE user_id = ?""",
+        (user["id"],)
+    )
+    row = cur.fetchone()
+    conn.close()
+
+    if row:
+        # Get subjects breakdown from homework table
+        conn2 = get_db()
+        cur2 = conn2.execute(
+            """SELECT ib_subject as subject, ib_level as level, COUNT(*) as assignments
+               FROM homework
+               WHERE user_id = ?
+               GROUP BY ib_subject, ib_level""",
+            (user["id"],)
+        )
+        subjects = [dict(r) for r in cur2.fetchall()]
+        conn2.close()
+
+        # Get practice questions stats
+        conn3 = get_db()
+        cur3 = conn3.execute(
+            """SELECT subject, ib_level, COUNT(*) as total,
+                   SUM(CASE WHEN answer IS NOT NULL AND answer != '' THEN 1 ELSE 0 END) as answered
+               FROM practice_questions
+               GROUP BY subject, ib_level"""
+        )
+        practice_stats = [dict(r) for r in cur3.fetchall()]
+        conn3.close()
+
+        # Format subjects breakdown
+        subjects_breakdown = []
+        group_map = {
+            '1': 'Language & Literature',
+            '2': 'Language Acquisition',
+            '3': 'Individuals & Societies',
+            '4': 'Sciences',
+            '5': 'Mathematics',
+            '6': 'The Arts',
+            'core': 'Core Components',
+        }
+        group_counts = {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "core": 0}
+
+        for subj in subjects:
+            name = subj["subject"] or 'Unknown'
+            level = subj["level"] or 'SL'
+            # Determine IB group
+            group = 'core'
+            if any(kw in name.lower() for kw in ['math', 'mathematics']):
+                group = '5'
+            elif any(kw in name.lower() for kw in ['physics', 'chemistry', 'biology', 'science', 'ess']):
+                group = '4'
+            elif any(kw in name.lower() for kw in ['history', 'geography', 'economics', 'business']):
+                group = '3'
+            elif any(kw in name.lower() for kw in ['spanish', 'french', 'german', 'english b', 'language acquisition']):
+                group = '2'
+            else:
+                group = '1'
+
+            # Calculate practice progress
+            practice_total = 0
+            practice_answered = 0
+            for ps in practice_stats:
+                if ps["subject"] == name and ps["ib_level"] == level:
+                    practice_total = ps["total"] or 0
+                    practice_answered = ps["answered"] or 0
+
+            progress = 0
+            if practice_total > 0:
+                progress = min(100, int((practice_answered / practice_total) * 100))
+
+            group_name = group_map.get(group, 'Unknown')
+            subjects_breakdown.append({
+                'name': name,
+                'level': level,
+                'assignments': subj["assignments"] or 0,
+                'progress': progress,
+                'group': group_name,
+            })
+            group_counts[group] = group_counts.get(group, 0) + 1
+
+        return api_response(data={
+            "homework_completed": row["completed_homework"] or 0,
+            "homework_total": row["total_homework"] or 0,
+            "activities_completed": row["completed_activities"] or 0,
+            "activities_total": row["total_activities"] or 0,
+            "study_hours": row["study_hours"] or 0,
+            "subjects_breakdown": subjects_breakdown,
+            "group_counts": group_counts,
+        }, message="Progress retrieved successfully")
+
+    # No progress row yet - return defaults with empty subjects
+    return api_response(data={
+        "homework_completed": 0,
+        "homework_total": 0,
+        "activities_completed": 0,
+        "activities_total": 0,
+        "study_hours": 0,
+        "subjects_breakdown": [],
+        "group_counts": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 0, "6": 0, "core": 0},
+    }, message="No progress data yet")
+
+
+# ── API: Data Export ──────────────────────────────────────────────────────
+@app.route(API_PREFIX + "/export", methods=["GET"])
+def api_export():
+    """Export user data as JSON/CSV for backup or external use."""
+    user = get_current_user()
+    if user is None:
+        return api_error("Not authenticated", status=401, error_code="NOT_AUTHENTICATED")
+
+    conn = get_db()
+    cur = conn.cursor()
+
+    # Export homework
+    cur.execute("SELECT * FROM homework WHERE user_id = ?", (user["id"],))
+    homework_rows = cur.fetchall()
+    homework = [dict(r) for r in homework_rows]
+
+    # Export activities
+    cur.execute("SELECT * FROM activities")
+    activities_rows = cur.fetchall()
+    activities = [dict(r) for r in activities_rows]
+
+    # Export practice questions
+    cur.execute("SELECT * FROM practice_questions")
+    questions_rows = cur.fetchall()
+    questions = [dict(r) for r in questions_rows]
+
+    # Export synced sheets
+    cur.execute("SELECT * FROM synced_sheets WHERE user_id = ?", (user["id"],))
+    sheets_rows = cur.fetchall()
+    sheets = [dict(r) for r in sheets_rows]
+
+    conn.close()
+
+    # Build export package
+    export_data = {
+        "export_info": {
+            "generated_at": datetime.utcnow().isoformat() + "Z",
+            "user_id": user["id"],
+            "username": user["username"],
+        },
+        "homework": homework,
+        "activities": activities,
+        "practice_questions": questions,
+        "synced_sheets": sheets,
+    }
+
+    return api_response(data=export_data, message="Data export generated successfully")
+
+
+api_gmail_status():
     """Return Gmail sync state for the current user."""
     user = get_current_user()
     if user is None:
-        return jsonify({'connected': False, 'needs_oauth': True})
+        return api_response(data={"connected": False, "needs_oauth": True}, message="Not authenticated")
 
     conn = get_db()
     cur = conn.execute(
         "SELECT connected, last_sync, emails_scanned, sheets_discovered, last_error "
         "FROM gmail_state WHERE user_id = ?",
-        (user['id'],)
+        (user["id"],)
     )
     row = cur.fetchone()
     conn.close()
 
     if row:
         result = {
-            'connected': bool(row['connected']),
-            'last_sync': row['last_sync'] or 'Never',
-            'emails_scanned': row['emails_scanned'] or 0,
-            'sheets_discovered': row['sheets_discovered'] or 0,
-            'last_error': row['last_error'] or None,
+            "connected": bool(row["connected"]),
+            "last_sync": row["last_sync"] or "Never",
+            "emails_scanned": row["emails_scanned"] or 0,
+            "sheets_discovered": row["sheets_discovered"] or 0,
+            "last_error": row["last_error"] or None,
         }
         # If not connected and no error, needs oauth
-        if not result['connected'] and not result['last_error']:
-            result['needs_oauth'] = True
+        if not result["connected"] and not result["last_error"]:
+            result["needs_oauth"] = True
         else:
-            result['needs_oauth'] = False
-        return jsonify(result)
+            result["needs_oauth"] = False
+        return api_response(data=result, message="Gmail status retrieved successfully")
     else:
         # No row yet — first-time user
         conn = get_db()
         cur.execute(
             """INSERT INTO gmail_state (user_id) VALUES (?)""",
-            (user['id'],)
+            (user["id"],)
         )
         conn.commit()
         conn.close()
-        return jsonify({
-            'connected': False,
-            'needs_oauth': True,
-            'last_sync': 'Never',
-            'emails_scanned': 0,
-            'sheets_discovered': 0,
-            'last_error': None
-        })
+        return api_response(data={
+            "connected": False,
+            "needs_oauth": True,
+            "last_sync": "Never",
+            "emails_scanned": 0,
+            "sheets_discovered": 0,
+            "last_error": None,
+        }, message="Gmail status retrieved successfully")
 
 
-@app.route('/api/gmail/sync', methods=['POST'])
+@app.route(API_PREFIX + "/gmail/sync", methods=["POST"])
 def api_gmail_sync():
     """Trigger Gmail → Google Sheets sync pipeline."""
     user = get_current_user()
     if user is None:
-        return jsonify({'error': 'Unauthenticated'}), 401
+        return api_error("Unauthenticated", status=401, error_code="UNAUTHENTICATED")
 
     # Mark as syncing
     conn = get_db()
     cur = conn.execute(
         """UPDATE gmail_state SET last_error = NULL WHERE user_id = ?""",
-        (user['id'],)
+        (user["id"],)
     )
     conn.commit()
 
     # In a real app, this would call the Gmail/Composio pipeline.
     # For now, simulate discovery of sheets from sample data.
     try:
-        # Simulate finding sheets from recent emails
         sample_sheets = [
-            {'title': 'Physics IA Samples', 'sheet_id': 'physics-ia-2024'},
-            {'title': 'Math AA Revision Notes', 'sheet_id': 'math-aa-2024'},
-            {'title': 'History IA Criteria', 'sheet_id': 'history-criteria'},
+            {"title": "Physics IA Samples", "sheet_id": "physics-ia-2024"},
+            {"title": "Math AA Revision Notes", "sheet_id": "math-aa-2024"},
+            {"title": "History IA Criteria", "sheet_id": "history-criteria"},
         ]
 
         total = len(sample_sheets)
-        last_sync = datetime.utcnow().strftime('%Y-%m-%d %H:%M UTC')
+        last_sync = datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")
 
         cur.execute(
             """UPDATE gmail_state
                SET connected = 1, last_sync = ?, emails_scanned = 50, sheets_discovered = ?
                WHERE user_id = ?""",
-            (last_sync, total, user['id'])
+            (last_sync, total, user["id"])
         )
 
         # Insert synced sheet records
@@ -577,49 +262,43 @@ def api_gmail_sync():
             cur.execute(
                 """INSERT INTO synced_sheets (user_id, sheet_title, sheet_id)
                    VALUES (?, ?, ?) ON CONFLICT(sheet_id) DO NOTHING""",
-                (user['id'], s['title'], s['sheet_id'])
+                (user["id"], s["title"], s["sheet_id"])
             )
 
         conn.commit()
         conn.close()
 
-        return jsonify({
-            'success': True,
-            'message': f'Sync complete! Discovered {total} Google Sheets.',
-            'last_sync': last_sync,
-            'emails_scanned': 50,
-            'sheets_discovered': total,
-        })
+        return api_response(data={
+            "last_sync": last_sync,
+            "emails_scanned": 50,
+            "sheets_discovered": total,
+        }, message=f"Sync complete! Discovered {total} Google Sheets.")
 
     except Exception as e:
         conn.close()
-        # Mark error state
         try:
             conn = get_db()
             conn.execute(
                 """UPDATE gmail_state SET last_error = ? WHERE user_id = ?""",
-                (str(e), user['id'])
+                (str(e), user["id"])
             )
             conn.commit()
             conn.close()
         except Exception:
             pass
-        return jsonify({
-            'success': False,
-            'message': f'Sync failed: {str(e)}',
-        }), 500
+        return api_error(f"Sync failed: {str(e)}", status=500, error_code="SYNC_FAILED")
 
 
 # ── API: Practice questions ────────────────────────────────────────────────
-@app.route('/api/practice/questions', methods=['GET'])
+@app.route(API_PREFIX + "/practice/questions", methods=["GET"])
 def api_practice_questions():
     """Get practice questions, optionally filtered by subject/level."""
     conn = get_db()
     cur = conn.cursor()
 
-    subject = request.args.get('subject')
-    ib_level = request.args.get('ib_level')
-    limit = request.args.get('limit', type=int, default=10)
+    subject = request.args.get("subject")
+    ib_level = request.args.get("ib_level")
+    page, per_page, offset = parse_pagination(request)
 
     q = "SELECT * FROM practice_questions WHERE 1=1"
     params = []
@@ -631,89 +310,681 @@ def api_practice_questions():
         q += " AND ib_level = ?"
         params.append(ib_level)
 
-    q += " ORDER BY RANDOM() LIMIT ?"
-    params.append(limit)
+    # Count total for pagination
+    count_q = q.replace("SELECT *", "SELECT COUNT(*) as cnt")
+    cur.execute(count_q, params)
+    total = cur.fetchone()["cnt"]
+
+    q += " ORDER BY RANDOM() LIMIT ? OFFSET ?"
+    params.extend([per_page, offset])
 
     cur.execute(q, params)
     rows = cur.fetchall()
     questions = [dict(r) for r in rows]
     conn.close()
-    return jsonify(questions)
+
+    meta = {
+        "pagination": {
+            "page": page,
+            "per_page": per_page,
+            "total": total,
+            "total_pages": (total + per_page - 1) // per_page if total else 0,
+            "has_next": page * per_page < total,
+            "has_prev": page > 1,
+        },
+        "filters": {
+            "subject": subject,
+            "ib_level": ib_level,
+        },
+    }
+    return api_response(data=questions, message="Practice questions retrieved successfully", meta=meta)
 
 
-@app.route('/api/practice/questions', methods=['POST'])
+@app.route(API_PREFIX + "/practice/questions", methods=["POST"])
 def api_practice_questions_create():
     """Create a new practice question."""
     user = get_current_user()
     if user is None:
-        return jsonify({'error': 'Unauthenticated'}), 401
+        return api_error("Unauthenticated", status=401, error_code="UNAUTHENTICATED")
 
     data = request.get_json() or {}
-    subject = data.get('subject', '').strip()
-    ib_topic = data.get('ib_topic', '').strip()
-    ib_level = data.get('ib_level', 'medium').strip()
-    question_text = data.get('question_text', '').strip()
-    answer = data.get('answer', '').strip()
-    hint = data.get('hint', '').strip()
+    subject = data.get("subject", "").strip()
+    ib_topic = data.get("ib_topic", "").strip()
+    ib_level = data.get("ib_level", "medium").strip()
+    question_text = data.get("question_text", "").strip()
+    answer = data.get("answer", "").strip()
+    hint = data.get("hint", "").strip()
 
     if not subject or not question_text:
-        return jsonify({'error': 'subject and question_text are required'}), 400
+        return api_error("subject and question_text are required", status=400, error_code="MISSING_REQUIRED_FIELDS")
 
     conn = get_db()
     cur = conn.execute(
         """INSERT INTO practice_questions
            (subject, ib_topic, ib_level, question_text, answer, hint, created_by)
            VALUES (?, ?, ?, ?, ?, ?, ?)""",
-        (subject, ib_topic, ib_level, question_text, answer, hint, user['username'])
+        (subject, ib_topic, ib_level, question_text, answer, hint, user["username"])
     )
     conn.commit()
 
     cur.execute("SELECT * FROM practice_questions WHERE id = ?", (cur.lastrowid,))
     new_q = dict(cur.fetchone())
     conn.close()
-    return jsonify(new_q), 201
+    return api_response(data=new_q, message="Practice question created successfully", status=201)
 
 
 # ── API: Stats ────────────────────────────────────────────────────────────
-@app.route('/api/stats', methods=['GET'])
+@app.route(API_PREFIX + "/stats", methods=["GET"])
 def api_stats():
     """Get current user statistics."""
     user = get_current_user()
     if user is None:
         # Return defaults for unauthenticated
-        return jsonify({
-            'homework_completed': 0,
-            'homework_total': 0,
-            'activities_completed': 0,
-            'activities_total': 0,
-            'study_hours': 0,
-        })
+        return api_response(data={
+            "homework_completed": 0,
+            "homework_total": 0,
+            "activities_completed": 0,
+            "activities_total": 0,
+            "study_hours": 0,
+        }, message="Statistics retrieved successfully")
 
     conn = get_db()
     cur = conn.execute(
         """SELECT total_homework, completed_homework, total_activities, completed_activities, study_hours
            FROM user_progress WHERE user_id = ?""",
-        (user['id'],)
+        (user["id"],)
     )
     row = cur.fetchone()
     conn.close()
 
     if row:
-        return jsonify({
-            'homework_completed': row['completed_homework'] or 0,
-            'homework_total': row['total_homework'] or 0,
-            'activities_completed': row['completed_activities'] or 0,
-            'activities_total': row['total_activities'] or 0,
-            'study_hours': row['study_hours'] or 0,
-        })
+        return api_response(data={
+            "homework_completed": row["completed_homework"] or 0,
+            "homework_total": row["total_homework"] or 0,
+            "activities_completed": row["completed_activities"] or 0,
+            "activities_total": row["total_activities"] or 0,
+            "study_hours": row["study_hours"] or 0,
+        }, message="Statistics retrieved successfully")
     else:
-        return jsonify({
-            'homework_completed': 0,
-            'homework_total': 0,
-            'activities_completed': 0,
-            'activities_total': 0,
-            'study_hours': 0,
-        })
+        return api_response(data={
+            "homework_completed": 0,
+            "homework_total": 0,
+            "activities_completed": 0,
+            "activities_total": 0,
+            "study_hours": 0,
+        }, message="Statistics retrieved successfully")
+
+
+# ── API: Progress Tracking (Detailed) ──────────────────────────────────────
+@app.route(API_PREFIX + "/progress/detailed", methods=["GET"])
+def api_progress_detailed():
+    """Get detailed progress tracking for the current user.
+
+    Returns homework breakdown by status, subject progress,
+    activities summary, and recent progress snapshots.
+    """
+    user = get_current_user()
+    if user is None:
+        return api_error("Unauthenticated", status=401, error_code="UNAUTHENTICATED")
+
+    conn = get_db()
+    cur = conn.cursor()
+
+    # Homework counts by status
+    cur.execute(
+        """SELECT status, COUNT(*) as count FROM homework
+           GROUP BY status"""
+    )
+    status_breakdown = {row["status"]: row["count"] for row in cur.fetchall()}
+
+    # Homework counts by subject
+    cur.execute(
+        """SELECT subject, COUNT(*) as total,
+                  SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) as completed
+           FROM homework GROUP BY subject ORDER BY total DESC"""
+    )
+    subject_breakdown = [
+        {
+            "subject": row["subject"],
+            "total": row["total"],
+            "completed": row["completed"] or 0,
+            "completion_rate": round((row["completed"] or 0) / row["total"] * 100, 1) if row["total"] else 0,
+        }
+        for row in cur.fetchall()
+    ]
+
+    # Homework by priority
+    cur.execute(
+        """SELECT priority, COUNT(*) as count FROM homework
+           GROUP BY priority"""
+    )
+    priority_breakdown = {row["priority"]: row["count"] for row in cur.fetchall()}
+
+    # Overdue and due soon counts
+    today = datetime.now().date()
+    cur.execute("SELECT COUNT(*) as cnt FROM homework WHERE status = 'overdue'")
+    overdue_count = cur.fetchone()["cnt"]
+
+    cur.execute("""SELECT COUNT(*) as cnt FROM homework
+                   WHERE status != 'completed'
+                   AND due_date >= date(?) AND due_date <= date(?)""",
+                (today.isoformat(), (today + timedelta(days=7)).isoformat()))
+    due_soon_count = cur.fetchone()["cnt"]
+
+    # Activities summary
+    cur.execute(
+        """SELECT status, COUNT(*) as count FROM activities
+           GROUP BY status"""
+    )
+    activity_status_breakdown = {row["status"]: row["count"] for row in cur.fetchall()}
+
+    cur.execute(
+        """SELECT type, COUNT(*) as count FROM activities
+           GROUP BY type"""
+    )
+    activity_type_breakdown = {row["type"]: row["count"] for row in cur.fetchall()}
+
+    # Total study hours
+    cur.execute("SELECT SUM(hours) as total_hours FROM activities")
+    total_study_hours = cur.fetchone()["total_hours"] or 0
+
+    # User progress row
+    cur.execute(
+        """SELECT total_homework, completed_homework, total_activities, completed_activities, study_hours
+           FROM user_progress WHERE user_id = ?""",
+        (user["id"],)
+    )
+    progress_row = cur.fetchone()
+
+    # Recent progress snapshots (last 7 days)
+    cur.execute(
+        """SELECT * FROM progress_snapshots
+           WHERE user_id = ?
+           ORDER BY date DESC LIMIT 7""",
+        (user["id"],)
+    )
+    snapshots = [dict(r) for r in cur.fetchall()]
+
+    conn.close()
+
+    data = {
+        "user_id": user["id"],
+        "homework": {
+            "by_status": status_breakdown,
+            "by_subject": subject_breakdown,
+            "by_priority": priority_breakdown,
+            "overdue_count": overdue_count,
+            "due_soon_count": due_soon_count,
+        },
+        "activities": {
+            "by_status": activity_status_breakdown,
+            "by_type": activity_type_breakdown,
+            "total_study_hours": total_study_hours,
+        },
+        "progress": {
+            "total_homework": progress_row["total_homework"] if progress_row else 0,
+            "completed_homework": progress_row["completed_homework"] if progress_row else 0,
+            "total_activities": progress_row["total_activities"] if progress_row else 0,
+            "completed_activities": progress_row["completed_activities"] if progress_row else 0,
+            "study_hours": progress_row["study_hours"] if progress_row else 0,
+        },
+        "snapshots": snapshots,
+    }
+
+    return api_response(data=data, message="Detailed progress retrieved successfully")
+
+
+# ── API: Activities (CRUD) ────────────────────────────────────────────────
+@app.route(API_PREFIX + "/activities", methods=["GET", "POST"])
+def api_activities():
+    """List or create activities/CAS entries."""
+    user = get_current_user()
+    if user is None:
+        return api_error("Unauthenticated", status=401, error_code="UNAUTHENTICATED")
+
+    conn = get_db()
+    cur = conn.cursor()
+
+    if request.method == "GET":
+        activity_type = request.args.get("type")
+        status = request.args.get("status")
+        page, per_page, offset = parse_pagination(request)
+
+        q = "SELECT * FROM activities WHERE user_id = ?"
+        params = [user["id"]]
+
+        if activity_type:
+            q += " AND type = ?"
+            params.append(activity_type)
+        if status:
+            q += " AND status = ?"
+            params.append(status)
+
+        # Count total
+        count_q = q.replace("SELECT *", "SELECT COUNT(*) as cnt")
+        cur.execute(count_q, params)
+        total = cur.fetchone()["cnt"]
+
+        q += " ORDER BY date ASC LIMIT ? OFFSET ?"
+        params.extend([per_page, offset])
+
+        cur.execute(q, params)
+        rows = cur.fetchall()
+        activities = [dict(r) for r in rows]
+        conn.close()
+
+        meta = {
+            "pagination": {
+                "page": page,
+                "per_page": per_page,
+                "total": total,
+                "total_pages": (total + per_page - 1) // per_page if total else 0,
+                "has_next": page * per_page < total,
+                "has_prev": page > 1,
+            },
+            "filters": {
+                "type": activity_type,
+                "status": status,
+            },
+        }
+        return api_response(data=activities, message="Activities retrieved successfully", meta=meta)
+
+    elif request.method == "POST":
+        data = request.get_json() or {}
+        title = data.get("title", "").strip()
+        activity_type = data.get("type", "service").strip()
+        date_val = data.get("date", "")
+        description = data.get("description", "").strip()
+        hours = data.get("hours", 0)
+        activity_status = data.get("status", "not_started")
+
+        if not title:
+            conn.close()
+            return api_error("title is required", status=400, error_code="MISSING_REQUIRED_FIELDS")
+
+        valid_statuses = {"not_started", "in_progress", "completed", "upcoming"}
+        if activity_status not in valid_statuses:
+            conn.close()
+            return api_error(f"Invalid status. Must be one of: {', '.join(sorted(valid_statuses))}", status=400, error_code="INVALID_STATUS")
+
+        try:
+            hours = int(hours)
+        except (ValueError, TypeError):
+            hours = 0
+
+        cur.execute(
+            """INSERT INTO activities
+               (user_id, title, type, date, description, hours, status)
+               VALUES (?, ?, ?, ?, ?, ?, ?)""",
+            (user["id"], title, activity_type, date_val, description, hours, activity_status)
+        )
+        conn.commit()
+
+        cur.execute("SELECT * FROM activities WHERE id = ?", (cur.lastrowid,))
+        new_activity = dict(cur.fetchone())
+        conn.close()
+        return api_response(data=new_activity, message="Activity created successfully", status=201)
+
+
+@app.route(API_PREFIX + "/activities/<int:activity_id>", methods=["GET", "PATCH", "DELETE"])
+def api_activity_item(activity_id):
+    """Get, update, or delete a single activity."""
+    user = get_current_user()
+    if user is None:
+        return api_error("Unauthenticated", status=401, error_code="UNAUTHENTICATED")
+
+    conn = get_db()
+    cur = conn.cursor()
+
+    if request.method == "GET":
+        cur.execute("SELECT * FROM activities WHERE id = ? AND user_id = ?", (activity_id, user["id"]))
+        row = cur.fetchone()
+        conn.close()
+        if row:
+            return api_response(data=dict(row), message="Activity retrieved successfully")
+        return api_error("Activity not found", status=404, error_code="NOT_FOUND")
+
+    elif request.method == "PATCH":
+        data = request.get_json() or {}
+        updates = []
+        params = []
+
+        field_map = {
+            "title": "title",
+            "type": "type",
+            "date": "date",
+            "description": "description",
+            "hours": "hours",
+            "status": "status",
+        }
+        for key, db_col in field_map.items():
+            if key in data:
+                updates.append(f"{db_col} = ?")
+                params.append(data[key])
+
+        if not updates:
+            conn.close()
+            return api_error("No valid fields to update", status=400, error_code="NO_UPDATE_FIELDS")
+
+        if "status" in data:
+            valid_statuses = {"not_started", "in_progress", "completed", "upcoming"}
+            if data["status"] not in valid_statuses:
+                conn.close()
+                return api_error(f"Invalid status. Must be one of: {', '.join(sorted(valid_statuses))}", status=400, error_code="INVALID_STATUS")
+
+        updates.append("updated_at = CURRENT_TIMESTAMP")
+        params.extend([activity_id, user["id"]])
+
+        q = f"UPDATE activities SET {', '.join(updates)} WHERE id = ? AND user_id = ?"
+        cur.execute(q, params)
+        conn.commit()
+
+        cur.execute("SELECT * FROM activities WHERE id = ? AND user_id = ?", (activity_id, user["id"]))
+        row = cur.fetchone()
+        conn.close()
+        if row:
+            return api_response(data=dict(row), message="Activity updated successfully")
+        return api_error("Activity not found", status=404, error_code="NOT_FOUND")
+
+    elif request.method == "DELETE":
+        cur.execute("SELECT id FROM activities WHERE id = ? AND user_id = ?", (activity_id, user["id"]))
+        if not cur.fetchone():
+            conn.close()
+            return api_error("Activity not found", status=404, error_code="NOT_FOUND")
+
+        cur.execute("DELETE FROM activities WHERE id = ? AND user_id = ?", (activity_id, user["id"]))
+        conn.commit()
+        conn.close()
+        return api_response(data={"id": activity_id}, message="Activity deleted successfully")
+
+
+# ── API: Data Export ──────────────────────────────────────────────────────
+@app.route(API_PREFIX + "/export", methods=["GET"])
+def api_export():
+    """Export homework and/or activities data as CSV or JSON.
+
+    Query params:
+      - type: 'homework' | 'activities' | 'all' (default: 'all')
+      - format: 'csv' | 'json' (default: 'json')
+    """
+    user = get_current_user()
+    if user is None:
+        return api_error("Unauthenticated", status=401, error_code="UNAUTHENTICATED")
+
+    export_type = request.args.get("type", "all")
+    export_format = request.args.get("format", "json")
+
+    valid_types = {"homework", "activities", "all"}
+    if export_type not in valid_types:
+        return api_error(f"Invalid type. Must be one of: {', '.join(sorted(valid_types))}", status=400, error_code="INVALID_TYPE")
+
+    valid_formats = {"csv", "json"}
+    if export_format not in valid_formats:
+        return api_error(f"Invalid format. Must be one of: {', '.join(sorted(valid_formats))}", status=400, error_code="INVALID_FORMAT")
+
+    conn = get_db()
+    cur = conn.cursor()
+
+    data = {}
+
+    if export_type in ("homework", "all"):
+        cur.execute("SELECT * FROM homework ORDER BY due_date ASC")
+        data["homework"] = [dict(r) for r in cur.fetchall()]
+
+    if export_type in ("activities", "all"):
+        cur.execute("SELECT * FROM activities WHERE user_id = ? ORDER BY date ASC", (user["id"],))
+        data["activities"] = [dict(r) for r in cur.fetchall()]
+
+    conn.close()
+
+    if export_format == "csv":
+        output = io.StringIO()
+        if export_type == "all":
+            # Write homework first, then activities
+            if data.get("homework"):
+                writer = csv.DictWriter(output, fieldnames=data["homework"][0].keys())
+                writer.writeheader()
+                writer.writerows(data["homework"])
+                output.write("\n\n")
+            if data.get("activities"):
+                output.write("---ACTIVITIES---\n")
+                writer = csv.DictWriter(output, fieldnames=data["activities"][0].keys() if data["activities"] else [])
+                if data["activities"]:
+                    writer.writeheader()
+                    writer.writerows(data["activities"])
+        elif export_type == "homework" and data.get("homework"):
+            writer = csv.DictWriter(output, fieldnames=data["homework"][0].keys())
+            writer.writeheader()
+            writer.writerows(data["homework"])
+        elif export_type == "activities" and data.get("activities"):
+            writer = csv.DictWriter(output, fieldnames=data["activities"][0].keys())
+            writer.writeheader()
+            writer.writerows(data["activities"])
+
+        csv_content = output.getvalue()
+        output.close()
+
+        return flask.Response(
+            csv_content,
+            mimetype="text/csv",
+            headers={"Content-Disposition": f"attachment; filename=studyhub-export-{export_type}.csv"},
+        )
+
+    # JSON format
+    return api_response(data=data, message="Export completed successfully")
+
+
+# ── API: Documentation ────────────────────────────────────────────────────
+@app.route(API_PREFIX + "/docs", methods=["GET"])
+def api_docs():
+    """Return API documentation listing all available endpoints."""
+    docs = {
+        "version": API_VERSION,
+        "base_url": API_PREFIX,
+        "response_format": {
+            "success": "boolean",
+            "message": "string | null",
+            "data": "any | null",
+            "meta": "object | null (pagination, filters, etc.)"
+        },
+        "endpoints": [
+            {
+                "method": "GET",
+                "path": f"{API_PREFIX}/homework",
+                "description": "List homework with pagination and filtering",
+                "query_params": ["subject", "status", "priority", "ib_level", "sort", "order", "page", "per_page"],
+                "auth_required": False,
+            },
+            {
+                "method": "POST",
+                "path": f"{API_PREFIX}/homework",
+                "description": "Create a new homework item",
+                "body_params": ["task_name", "subject", "ib_topic", "ib_level", "due_date", "priority", "description", "source", "status", "progress"],
+                "auth_required": False,
+            },
+            {
+                "method": "GET",
+                "path": f"{API_PREFIX}/homework/{{id}}",
+                "description": "Get a single homework item",
+                "auth_required": False,
+            },
+            {
+                "method": "PATCH",
+                "path": f"{API_PREFIX}/homework/{{id}}",
+                "description": "Update a homework item",
+                "body_params": ["task_name", "subject", "ib_topic", "ib_level", "due_date", "status", "priority", "description", "source", "progress"],
+                "auth_required": False,
+            },
+            {
+                "method": "DELETE",
+                "path": f"{API_PREFIX}/homework/{{id}}",
+                "description": "Delete a homework item",
+                "auth_required": False,
+            },
+            {
+                "method": "POST",
+                "path": f"{API_PREFIX}/homework/bulk-update",
+                "description": "Bulk update multiple homework items",
+                "body_params": ["hw_ids (list)", "action (mark_complete|set_priority|set_status)", "value"],
+                "auth_required": False,
+            },
+            {
+                "method": "GET",
+                "path": f"{API_PREFIX}/progress/detailed",
+                "description": "Get detailed progress tracking for the user",
+                "auth_required": True,
+            },
+            {
+                "method": "GET",
+                "path": f"{API_PREFIX}/activities",
+                "description": "List activities with pagination and filtering",
+                "query_params": ["type", "status", "page", "per_page"],
+                "auth_required": True,
+            },
+            {
+                "method": "POST",
+                "path": f"{API_PREFIX}/activities",
+                "description": "Create a new activity",
+                "body_params": ["title", "type", "date", "description", "hours", "status"],
+                "auth_required": True,
+            },
+            {
+                "method": "GET",
+                "path": f"{API_PREFIX}/activities/{{id}}",
+                "description": "Get a single activity",
+                "auth_required": True,
+            },
+            {
+                "method": "PATCH",
+                "path": f"{API_PREFIX}/activities/{{id}}",
+                "description": "Update an activity",
+                "body_params": ["title", "type", "date", "description", "hours", "status"],
+                "auth_required": True,
+            },
+            {
+                "method": "DELETE",
+                "path": f"{API_PREFIX}/activities/{{id}}",
+                "description": "Delete an activity",
+                "auth_required": True,
+            },
+            {
+                "method": "GET",
+                "path": f"{API_PREFIX}/export",
+                "description": "Export homework/activities data (CSV or JSON)",
+                "query_params": ["type (homework|activities|all)", "format (csv|json)"],
+                "auth_required": True,
+            },
+            {
+                "method": "GET",
+                "path": f"{API_PREFIX}/stats",
+                "description": "Get user statistics",
+                "auth_required": False,
+            },
+            {
+                "method": "GET",
+                "path": f"{API_PREFIX}/practice/questions",
+                "description": "List practice questions with pagination",
+                "query_params": ["subject", "ib_level", "page", "per_page"],
+                "auth_required": False,
+            },
+            {
+                "method": "POST",
+                "path": f"{API_PREFIX}/practice/questions",
+                "description": "Create a practice question",
+                "body_params": ["subject", "ib_topic", "ib_level", "question_text", "answer", "hint"],
+                "auth_required": True,
+            },
+            {
+                "method": "GET",
+                "path": f"{API_PREFIX}/gmail/status",
+                "description": "Get Gmail sync status",
+                "auth_required": True,
+            },
+            {
+                "method": "POST",
+                "path": f"{API_PREFIX}/gmail/sync",
+                "description": "Trigger Gmail sync",
+                "auth_required": True,
+            },
+        ],
+        "rate_limits": {
+            "default_requests_per_minute": RATE_LIMIT_DEFAULT,
+            "window_seconds": 60,
+            "scope": "per IP per endpoint",
+        },
+        "error_format": {
+            "success": False,
+            "message": "string",
+            "data": None,
+            "meta": {"error_code": "string | null", "details": "object | null"},
+        },
+    }
+    return api_response(data=docs, message="API documentation retrieved successfully")
+
+
+@app.route(API_PREFIX + "/docs/openapi", methods=["GET"])
+def api_openapi():
+    """Return OpenAPI 3.0 spec for the API."""
+    openapi_spec = {
+        "openapi": "3.0.1",
+        "info": {
+            "title": "IB Study Hub API",
+            "version": API_VERSION,
+            "description": "API for the IB Study Hub - study management system for International Baccalaureate students.",
+        },
+        "servers": [
+            {"url": API_PREFIX, "description": "Study Hub API server"}
+        ],
+        "paths": {
+            "/homework": {
+                "get": {
+                    "summary": "List homework",
+                    "parameters": [
+                        {"name": "subject", "in": "query", "schema": {"type": "string"}},
+                        {"name": "status", "in": "query", "schema": {"type": "string"}},
+                        {"name": "priority", "in": "query", "schema": {"type": "string"}},
+                        {"name": "ib_level", "in": "query", "schema": {"type": "string"}},
+                        {"name": "page", "in": "query", "schema": {"type": "integer", "default": 1}},
+                        {"name": "per_page", "in": "query", "schema": {"type": "integer", "default": 20}},
+                    ],
+                },
+                "post": {
+                    "summary": "Create homework",
+                    "requestBody": {
+                        "required": True,
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": ["task_name", "subject"],
+                                    "properties": {
+                                        "task_name": {"type": "string"},
+                                        "subject": {"type": "string"},
+                                        "due_date": {"type": "string"},
+                                        "priority": {"type": "string"},
+                                        "status": {"type": "string"},
+                                    },
+                                }
+                            }
+                        },
+                    },
+                },
+            },
+            "/progress/detailed": {
+                "get": {"summary": "Get detailed progress tracking"}
+            },
+            "/export": {
+                "get": {
+                    "summary": "Export data",
+                    "parameters": [
+                        {"name": "type", "in": "query", "schema": {"type": "string", "default": "all"}},
+                        {"name": "format", "in": "query", "schema": {"type": "string", "default": "json"}},
+                    ],
+                },
+            },
+        },
+    }
+    return api_response(data=openapi_spec, message="OpenAPI spec retrieved successfully")
 
 
 # ── Auth routes ────────────────────────────────────────────────────────────
@@ -741,7 +1012,7 @@ def login():
             flash_error = "Invalid credentials"
             return render_template('auth/login.html', flash_error=flash_error)
 
-    return render_template('auth/login.html')
+    return render_template('login.html')
 
 
 @app.route('/logout')
@@ -764,7 +1035,7 @@ def register():
         email = request.form.get('email', '').strip()
 
         if not username or not password:
-            return render_template('auth/register.html', error="Username and password required")
+            return render_template('login.html', error="Username and password required")
 
         password_hash = hash_password(password)
 
@@ -785,9 +1056,9 @@ def register():
             return redirect(url_for('dashboard'))
         except sqlite3.IntegrityError:
             conn.close()
-            return render_template('auth/register.html', error="Username already exists")
+            return render_template('login.html', error="Username already exists")
 
-    return render_template('auth/register.html')
+    return render_template('login.html')
 
 
 # ── Existing routes (adapted for auth) ─────────────────────────────────────
@@ -983,6 +1254,7 @@ def profile():
         ns_counts[group] = ns_counts.get(group, 0) + 1
 
         # Calculate progress from practice questions
+
         q_conn = get_db()
         q_cur = q_conn.execute(
             "SELECT COUNT(*) as count FROM practice_questions WHERE subject = ?",
@@ -1054,10 +1326,34 @@ def homework_sample():
 # ── Error handlers ──────────────────────────────────────────────────────────
 @app.errorhandler(404)
 def not_found(e):
+    if request.path.startswith("/api/"):
+        return api_error("Resource not found", status=404, error_code="NOT_FOUND")
     return render_template('errors/404.html'), 404
+
+@app.errorhandler(405)
+def method_not_allowed(e):
+    if request.path.startswith("/api/"):
+        return api_error("Method not allowed", status=405, error_code="METHOD_NOT_ALLOWED")
+    return render_template('errors/404.html'), 405
+
+@app.errorhandler(429)
+def rate_limit_error(e):
+    if request.path.startswith("/api/"):
+        return api_error("Rate limit exceeded", status=429, error_code="RATE_LIMIT_EXCEEDED")
+    return render_template('errors/404.html'), 429
 
 @app.errorhandler(500)
 def server_error(e):
+    if request.path.startswith("/api/"):
+        return api_error("Internal server error", status=500, error_code="INTERNAL_SERVER_ERROR", details={"message": str(e)})
+    return render_template('errors/500.html'), 500
+
+
+@app.errorhandler(Exception)
+def unhandled_exception(e):
+    """Catch-all for unhandled exceptions on API routes."""
+    if request.path.startswith("/api/"):
+        return api_error(f"Internal server error: {str(e)}", status=500, error_code="INTERNAL_SERVER_ERROR")
     return render_template('errors/500.html'), 500
 
 
