@@ -254,10 +254,11 @@ def create_app():
     # Register all blueprints
     register_blueprints(app)
 
-    # Set CORE_SUBJECTS as app context for template access
+    # Set CORE_SUBJECTS and resources_data as app context for template access
     app.CORE_SUBJECTS = CORE_SUBJECTS
+    app.resources_data = resources_data
 
-    # Context processor to make CORE_SUBJECTS and user info available in all templates
+    # Context processor to make CORE_SUBJECTS, resources_data and user info available in all templates
     @app.context_processor
     def inject_context():
         # Determine if user is "logged in" for template purposes
@@ -266,11 +267,19 @@ def create_app():
         user_email = session.get('user_email', 'student@example.com')
         user_initials = user_name[:2].upper() if user_name else 'U'
 
+        # Resources summary for template
+        resources_summary = {}
+        if hasattr(app, 'resources_data'):
+            rd = app.resources_data
+            if 'class_summary' in rd:
+                resources_summary = rd['class_summary']
+
         return dict(
             user_id=user_id,
             user_name=user_name,
             user_email=user_email,
             user_initials=user_initials,
+            resources_summary=resources_summary,
         )
 
     # Basic route: login page (the main entry point)
