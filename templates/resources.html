@@ -32,27 +32,31 @@
     <p class="ib-text-muted">Curated materials for IB Diploma Programme success</p>
 </div>
 
-<!-- Core Subject Resources -->
+<!-- Resources from data module -->
+{% set resources = resources_data.resources %}
+{% set resources_by_class = resources_data.resources_by_class %}
+
 <div class="ib-section-header">
-    <h3 class="ib-section-title">📚 Core Subject Resources</h3>
-    <span class="ib-tag">Group 1-5 Subjects</span>
+    <h3 class="ib-section-title">📚 All Resources</h3>
+    <span class="ib-tag">{{ resources|length }} resources across {{ resources_by_class|length }} subject classes</span>
 </div>
 
-<div class="ib-grid ib-grid-2 ib-resources-grid">
-    {% for subject in core_subjects %}
-    <div class="ib-card ib-resource-card core">
+<div class="ib-grid ib-resources-grid">
+    {% for class_name, class_resources in resources_by_class.items() %}
+    {% set is_core = class_name not in ['Buisiness Management', 'Economics', 'Geography', 'Global Politics (GloPo)'] %}
+    <div class="ib-card ib-resource-card {% if is_core %}core{% endif %}">
         <div class="ib-card-header">
-            <div class="ib-resource-icon">{{ subject.icon }}</div>
-            <h4 class="ib-card-title">{{ subject.name }}</h4>
+            <div class="ib-resource-icon">{{ class_name|replace(' ', '')|replace('(', '')|replace(')', '')|replace('-', '')|capitalize }}</div>
+            <h4 class="ib-card-title">{{ class_name }}</h4>
         </div>
         <div class="ib-card-body">
             <ul style="padding-left: 20px; font-size: 0.9rem;">
-                {% for resource in subject.resources %}
+                {% for resource in class_resources %}
                 <li style="margin-bottom: 5px;">
-                    <a href="{{ resource.url }}" class="ib-text-primary" style="text-decoration: none;">
-                        {{ resource.title }}
+                    <a href="{{ resource.link }}" class="ib-text-primary" style="text-decoration: none; word-break: break-all;">
+                        {{ resource.link | default('No link') | truncate(60, end='...') }}
                     </a>
-                    <span style="font-size: 0.8rem; color: var(--ib-gray-500);">{{ resource.type }}</span>
+                    <span style="font-size: 0.8rem; color: var(--ib-gray-500);">{{ resource.type | default('Resource') }}</span>
                 </li>
                 {% endfor %}
             </ul>
@@ -60,6 +64,188 @@
     </div>
     {% endfor %}
 </div>
+
+<!-- Special sections for key resource categories -->
+<div style="margin-top: 40px;">
+
+    {% set ib_resources = resources_by_class.get('All IB', []) %}
+    {% if ib_resources %}
+    <div class="ib-section-header">
+        <h3 class="ib-section-title">🌍 All IB Cross-Subject Resources</h3>
+        <span class="ib-tag">{{ ib_resources|length }} resources</span>
+    </div>
+    <div class="ib-grid ib-resources-grid">
+        {% for resource in ib_resources %}
+        <div class="ib-resource-card external">
+            <div class="ib-card-header">
+                <h4 class="ib-card-title" style="font-size: 0.95rem;">{{ resource.link | truncate(50, end='...') }}</h4>
+            </div>
+            <div class="ib-card-body">
+                <p style="font-size: 0.8rem; color: var(--ib-gray-500);">{{ resource.type | default('Resource') }}</p>
+                <a href="{{ resource.link }}" class="ib-btn ib-btn-small" target="_blank">Open</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% set science_classes = ['Biology', 'Chemistry', 'Physics', 'ESS', 'Psychology'] %}
+    {% set science_resources = [r for cls in science_classes for r in resources_by_class.get(cls, [])] %}
+    {% if science_resources %}
+    <div class="ib-section-header" style="margin-top: 40px;">
+        <h3 class="ib-section-title">🔬 Group 4 Sciences Resources</h3>
+        <span class="ib-tag">{{ science_resources|length }} resources</span>
+    </div>
+    <div class="ib-grid ib-resources-grid">
+        {% for resource in science_resources %}
+        <div class="ib-resource-card support">
+            <div class="ib-card-header">
+                <h4 class="ib-card-title" style="font-size: 0.95rem;">{{ resource.link | truncate(50, end='...') }}</h4>
+            </div>
+            <div class="ib-card-body">
+                <p style="font-size: 0.8rem; color: var(--ib-gray-500);">{{ resource.type | default('Resource') }}</p>
+                <a href="{{ resource.link }}" class="ib-btn ib-btn-small" target="_blank">Open</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% set math_classes = ['Mathematics Analysis and Approaches', 'Mathematics Applications and Interpretation'] %}
+    {% set math_resources = [r for cls in math_classes for r in resources_by_class.get(cls, [])] %}
+    {% if math_resources %}
+    <div class="ib-section-header" style="margin-top: 40px;">
+        <h3 class="ib-section-title">📐 Mathematics Resources</h3>
+        <span class="ib-tag">{{ math_resources|length }} resources</span>
+    </div>
+    <div class="ib-grid ib-resources-grid">
+        {% for resource in math_resources %}
+        <div class="ib-resource-card core">
+            <div class="ib-card-header">
+                <h4 class="ib-card-title" style="font-size: 0.95rem;">{{ resource.link | truncate(50, end='...') }}</h4>
+            </div>
+            <div class="ib-card-body">
+                <p style="font-size: 0.8rem; color: var(--ib-gray-500);">{{ resource.type | default('Resource') }}</p>
+                <a href="{{ resource.link }}" class="ib-btn ib-btn-small" target="_blank">Open</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% set english_classes = ['English A: Literature', 'English A: Language and Literature'] %}
+    {% set english_resources = [r for cls in english_classes for r in resources_by_class.get(cls, [])] %}
+    {% if english_resources %}
+    <div class="ib-section-header" style="margin-top: 40px;">
+        <h3 class="ib-section-title">📖 Group 1 English Resources</h3>
+        <span class="ib-tag">{{ english_resources|length }} resources</span>
+    </div>
+    <div class="ib-grid ib-resources-grid">
+        {% for resource in english_resources %}
+        <div class="ib-resource-card core">
+            <div class="ib-card-header">
+                <h4 class="ib-card-title" style="font-size: 0.95rem;">{{ resource.link | truncate(50, end='...') }}</h4>
+            </div>
+            <div class="ib-card-body">
+                <p style="font-size: 0.8rem; color: var(--ib-gray-500);">{{ resource.type | default('Resource') }}</p>
+                <a href="{{ resource.link }}" class="ib-btn ib-btn-small" target="_blank">Open</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% set group2_classes = ['Spanish B', 'French B'] %}
+    {% set group2_resources = [r for cls in group2_classes for r in resources_by_class.get(cls, [])] %}
+    {% if group2_resources %}
+    <div class="ib-section-header" style="margin-top: 40px;">
+        <h3 class="ib-section-title">🇪🇸🇫🇷 Group 2 Language B Resources</h3>
+        <span class="ib-tag">{{ group2_resources|length }} resources</span>
+    </div>
+    <div class="ib-grid ib-resources-grid">
+        {% for resource in group2_resources %}
+        <div class="ib-resource-card support">
+            <div class="ib-card-header">
+                <h4 class="ib-card-title" style="font-size: 0.95rem;">{{ resource.link | truncate(50, end='...') }}</h4>
+            </div>
+            <div class="ib-card-body">
+                <p style="font-size: 0.8rem; color: var(--ib-gray-500);">{{ resource.type | default('Resource') }}</p>
+                <a href="{{ resource.link }}" class="ib-btn ib-btn-small" target="_blank">Open</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% set history_classes = ['History', 'History Route 20th Century'] %}
+    {% set history_resources = [r for cls in history_classes for r in resources_by_class.get(cls, [])] %}
+    {% if history_resources %}
+    <div class="ib-section-header" style="margin-top: 40px;">
+        <h3 class="ib-section-title">📜 Group 3 Humanities Resources</h3>
+        <span class="ib-tag">{{ history_resources|length }} resources</span>
+    </div>
+    <div class="ib-grid ib-resources-grid">
+        {% for resource in history_resources %}
+        <div class="ib-resource-card core">
+            <div class="ib-card-header">
+                <h4 class="ib-card-title" style="font-size: 0.95rem;">{{ resource.link | truncate(50, end='...') }}</h4>
+            </div>
+            <div class="ib-card-body">
+                <p style="font-size: 0.8rem; color: var(--ib-gray-500);">{{ resource.type | default('Resource') }}</p>
+                <a href="{{ resource.link }}" class="ib-btn ib-btn-small" target="_blank">Open</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% set group3_classes = ['Buisiness Management', 'Economics'] %}
+    {% set group3_resources = [r for cls in group3_classes for r in resources_by_class.get(cls, [])] %}
+    {% if group3_resources %}
+    <div class="ib-section-header" style="margin-top: 40px;">
+        <h3 class="ib-section-title">💼 Group 3 & 4 Social Sciences</h3>
+        <span class="ib-tag">{{ group3_resources|length }} resources</span>
+    </div>
+    <div class="ib-grid ib-resources-grid">
+        {% for resource in group3_resources %}
+        <div class="ib-resource-card external">
+            <div class="ib-card-header">
+                <h4 class="ib-card-title" style="font-size: 0.95rem;">{{ resource.link | truncate(50, end='...') }}</h4>
+            </div>
+            <div class="ib-card-body">
+                <p style="font-size: 0.8rem; color: var(--ib-gray-500);">{{ resource.type | default('Resource') }}</p>
+                <a href="{{ resource.link }}" class="ib-btn ib-btn-small" target="_blank">Open</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% set lang_b_classes = ['Global Politics (GloPo)'] %}
+    {% set lang_b_resources = [r for cls in lang_b_classes for r in resources_by_class.get(cls, [])] %}
+    {% if lang_b_resources %}
+    <div class="ib-section-header" style="margin-top: 40px;">
+        <h3 class="ib-section-title">🌍 Global Politics Resources</h3>
+        <span class="ib-tag">{{ lang_b_resources|length }} resources</span>
+    </div>
+    <div class="ib-grid ib-resources-grid">
+        {% for resource in lang_b_resources %}
+        <div class="ib-resource-card external">
+            <div class="ib-card-header">
+                <h4 class="ib-card-title" style="font-size: 0.95rem;">{{ resource.link | truncate(50, end='...') }}</h4>
+            </div>
+            <div class="ib-card-body">
+                <p style="font-size: 0.8rem; color: var(--ib-gray-500);">{{ resource.type | default('Resource') }}</p>
+                <a href="{{ resource.link }}" class="ib-btn ib-btn-small" target="_blank">Open</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
 
 <!-- Extended Essay & TOK Resources -->
 <div class="ib-section-header">
