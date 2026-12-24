@@ -5,6 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IB Study Hub - Study Management System</title>
     <link rel="stylesheet" href="/static/css/ib-theming.css">
+    <!-- Theme applied before first paint to avoid a flash of the wrong theme -->
+    <script>
+    (function () {
+        var html = document.documentElement;
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = saved === 'dark' || (saved === null && prefersDark);
+        if (isDark) {
+            html.setAttribute('data-theme', 'dark');
+        } else {
+            html.removeAttribute('data-theme');
+        }
+    })();
+    </script>
     <style>
         /* Landing page specific styles */
         .landing-page {
