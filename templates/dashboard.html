@@ -322,5 +322,86 @@
         </div>
     </section>
 
+    <!-- Study Streak Tracker -->
+    <section class="sheet-section subject-science">
+        <div class="sheet-section-header">
+            <div>
+                <h3 class="sheet-section-title">Study Streak Tracker</h3>
+                <p class="sheet-section-subtitle">Maintain your learning momentum</p>
+            </div>
+        </div>
+
+        <div class="ib-grid ib-grid-2">
+            <div class="ib-overview-card ib-card-dark">
+                <div style="font-size: 2rem; color: var(--ib-success); margin-bottom: 10px;">🔥</div>
+                <div style="font-size: 3rem; font-weight: 700; color: var(--ib-gray-100);">7</div>
+                <div style="font-size: 0.9rem; color: var(--ib-gray-300);">Day Streak</div>
+            </div>
+            <div class="ib-overview-card ib-card-dark">
+                <div style="font-size: 2rem; color: var(--ib-info); margin-bottom: 10px;">📅</div>
+                <div style="font-size: 3rem; font-weight: 700; color: var(--ib-gray-100);">12</div>
+                <div style="font-size: 0.9rem; color: var(--ib-gray-300);">Study Days</div>
+            </div>
+        </div>
+
+        <div class="ib-card ib-card-dark" style="margin-top: 20px;">
+            <div class="ib-card-header">
+                <h4 class="ib-card-title">Streak Rules</h4>
+            </div>
+            <div class="ib-card-body">
+                <ul style="margin-left: 20px;">
+                    <li>Study at least 15 minutes daily to maintain your streak</li>
+                    <li>Missing a day resets your consecutive streak but keeps your total study days</li>
+                    <li>Current session: {{ current_session|default('Active') }}</li>
+                </ul>
+                <p style="margin-top: 15px; font-size: 0.85rem; color: var(--ib-gray-500);">
+                    Keep going! Each day you study adds to your momentum.
+                </p>
+            </div>
+            <div class="ib-card-footer">
+                <button class="ib-btn ib-btn-success ib-btn-block" style="width: 100%; padding: 10px;">Mark Study Session</button>
+            </div>
+        </div>
+        
+        <!-- Radial Progress Visualization -->
+        <div class="ib-radial-progress" id="streak-progress">
+            <svg viewBox="0 0 100 100">
+                <circle class="ib-radial-progress-bg" cx="50" cy="50" r="40" />
+                <circle class="ib-radial-progress-fill ib-animate" cx="50" cy="50" r="40" 
+                    stroke-dasharray="219.91" stroke-dashoffset="219.91" />
+                <text class="ib-radial-progress-text" x="50" y="55">70%</text>
+                <text class="ib-radial-progress-label" x="50" y="75">Complete</text>
+            </svg>
+        </div>
+    </section>
+
 </div>
+
+<script>
+    // Study streak tracker
+    document.addEventListener('DOMContentLoaded', function() {
+        const markStudyBtn = document.querySelector('.ib-card-footer button.ib-btn-success');
+        if (markStudyBtn) {
+            markStudyBtn.addEventListener('click', function() {
+                // Simple streak tracking - in a real app, this would call an API
+                alert('Study session marked! Your streak will be updated.');
+                // Reset button text temporarily
+                const originalText = markStudyBtn.textContent;
+                markStudyBtn.textContent = '✅ Updated!';
+                setTimeout(() => {
+                    markStudyBtn.textContent = originalText;
+                }, 2000);
+            });
+        }
+        
+        // Radial progress animation
+        const progressFill = document.querySelector('.ib-radial-progress-fill');
+        if (progressFill) {
+            // Animate on load
+            setTimeout(() => {
+                progressFill.classList.add('ib-animate');
+            }, 500);
+        }
+    });
+</script>
 {% endblock %}

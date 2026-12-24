@@ -21,7 +21,7 @@
     --ib-gray-600: #495057;
     --ib-gray-700: #343a40;
     --ib-gray-800: #212529;
-    --ib-gray-900: #212529;
+    --ib-gray-900: #111827;
     
     /* Status Colors */
     --ib-success: #28a745;
@@ -40,6 +40,93 @@
     --ib-font-size-base: 16px;
 }
 
+/* Dark Mode - prefers-color-scheme */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: var(--ib-gray-900);
+        color: var(--ib-gray-100);
+    }
+    .ib-container {
+        background-color: var(--ib-gray-800);
+    }
+    .ib-card {
+        background-color: var(--ib-gray-800);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    .ib-card:hover {
+        box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+    }
+    .ib-nav-link:hover {
+        background-color: rgba(255,255,255,0.08);
+    }
+    .ib-section-title {
+        color: var(--ib-light-blue);
+    }
+    .ib-text-muted {
+        color: var(--ib-gray-400);
+    }
+    .ib-progress {
+        background-color: var(--ib-gray-700);
+    }
+    .ib-progress-bar {
+        background-color: var(--ib-light-blue);
+    }
+    .ib-status-not-started {
+        background-color: var(--ib-gray-700);
+        color: var(--ib-gray-400);
+    }
+    .ib-status-in-progress {
+        background-color: #5a9fd6;
+        color: #2c5f8a;
+    }
+    .ib-status-completed {
+        background-color: #38a169;
+        color: white;
+    }
+    .ib-status-submitted {
+        background-color: #3178c6;
+        color: white;
+    }
+}
+
+/* [data-theme="dark"] override */
+[data-theme="dark"] {
+    background-color: var(--ib-gray-900);
+    color: var(--ib-gray-100);
+}
+[data-theme="dark"] .ib-container {
+    background-color: var(--ib-gray-800);
+}
+[data-theme="dark"] .ib-card {
+    background-color: var(--ib-gray-800);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+[data-theme="dark"] .ib-nav-link {
+    color: var(--ib-gray-100);
+}
+[data-theme="dark"] .ib-nav-link:hover {
+    background-color: rgba(255,255,255,0.08);
+}
+[data-theme="dark"] .ib-footer {
+    background-color: var(--ib-gray-700);
+}
+[data-theme="dark"] .ib-status-not-started {
+    background-color: var(--ib-gray-700);
+    color: var(--ib-gray-400);
+}
+[data-theme="dark"] .ib-status-in-progress {
+    background-color: #5a9fd6;
+    color: #2c5f8a;
+}
+[data-theme="dark"] .ib-status-completed {
+    background-color: #38a169;
+    color: white;
+}
+[data-theme="dark"] .ib-status-submitted {
+    background-color: #3178c6;
+    color: white;
+}
+
 /* Reset and Base Styles */
 * {
     margin: 0;
@@ -53,6 +140,7 @@ body {
     line-height: 1.6;
     color: var(--ib-gray-800);
     background-color: var(--ib-gray-100);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 a {
@@ -70,6 +158,7 @@ a:hover {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
+    transition: padding 0.3s ease;
 }
 
 /* Header Styles */
@@ -81,18 +170,30 @@ a:hover {
     position: sticky;
     top: 0;
     z-index: 100;
+    transition: background 0.3s ease;
+}
+
+.ib-header-dark {
+    background: linear-gradient(135deg, #1a1f2e 0%, #0d1117 100%);
 }
 
 .ib-header-brand h1 {
     font-size: 1.8rem;
     font-weight: 700;
     margin-bottom: 5px;
+    color: white;
+    transition: color 0.3s ease;
+}
+
+.ib-header-dark h1 {
+    color: #f1f5f9;
 }
 
 .ib-tagline {
     font-size: 0.9rem;
     opacity: 0.9;
     font-style: italic;
+    color: rgba(255,255,255,0.7);
 }
 
 .ib-navigation {
@@ -110,12 +211,13 @@ a:hover {
     color: white;
     padding: 8px 16px;
     border-radius: 20px;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
     font-weight: 500;
 }
 
 .ib-nav-link:hover {
     background-color: rgba(255, 255, 255, 0.15);
+    color: rgba(255,255,255,0.9);
 }
 
 .ib-nav-link-active {
@@ -136,6 +238,11 @@ a:hover {
     padding: 15px 0;
     text-align: center;
     margin-top: 30px;
+    transition: background-color 0.3s ease;
+}
+
+.ib-footer-dark {
+    background-color: #0d1117;
 }
 
 .ib-footer p {
@@ -153,14 +260,29 @@ a:hover {
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.ib-card-dark {
+    background: var(--ib-gray-800);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
 .ib-card:hover {
     transform: translateY(-2px);
     box-shadow: var(--ib-shadow-md);
 }
 
+.ib-card-dark:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+}
+
 .ib-card-header {
     padding: 15px 20px;
     border-bottom: 1px solid var(--ib-gray-200);
+    transition: background 0.2s ease;
+}
+
+.ib-card-header-dark {
+    background: var(--ib-gray-700);
+    border-color: var(--ib-gray-600);
 }
 
 .ib-card-title {
@@ -168,6 +290,11 @@ a:hover {
     font-weight: 600;
     color: var(--ib-gray-800);
     margin-bottom: 5px;
+    transition: color 0.3s ease;
+}
+
+.ib-card-dark .ib-card-title {
+    color: var(--ib-gray-100);
 }
 
 .ib-card-subtitle {
@@ -183,6 +310,12 @@ a:hover {
     padding: 15px 20px;
     border-top: 1px solid var(--ib-gray-200);
     background-color: var(--ib-gray-50);
+    transition: background 0.2s ease;
+}
+
+.ib-card-footer-dark {
+    background: var(--ib-gray-700);
+    border-color: var(--ib-gray-600);
 }
 
 /* Homework Section Styles */
@@ -196,6 +329,7 @@ a:hover {
     margin-bottom: 10px;
     position: relative;
     display: inline-block;
+    transition: color 0.3s ease;
 }
 
 .ib-section-title::after {
@@ -206,11 +340,35 @@ a:hover {
     width: 40px;
     height: 3px;
     background-color: var(--ib-yellow);
+    transition: background 0.3s ease;
+}
+
+/* Dark mode section title */
+[data-theme="dark"] .ib-section-title {
+    color: var(--ib-light-blue);
+}
+[data-theme="dark"] .ib-section-title::after {
+    background-color: var(--ib-light-blue);
 }
 
 /* Homework Cards */
 .ib-homework-card {
     border-left: 4px solid var(--ib-blue);
+    background: white;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.ib-homework-card-dark {
+    border-left: 4px solid var(--ib-light-blue);
+    background: var(--ib-gray-800);
+}
+
+.ib-homework-card:hover {
+    transform: translateY(-3px);
+}
+
+.ib-homework-card-dark:hover {
+    transform: translateY(-3px);
 }
 
 .ib-homework-card.due-today {
@@ -228,12 +386,32 @@ a:hover {
     background-color: #fffef0;
 }
 
+.ib-homework-card-dark.due-today {
+    border-left-color: var(--ib-danger);
+    background-color: #3f1f1f;
+}
+
+.ib-homework-card-dark.overdue {
+    border-left-color: var(--ib-danger);
+    background-color: #3f1f1f;
+}
+
+.ib-homework-card-dark.due-soon {
+    border-left-color: var(--ib-warning);
+    background-color: #3a300c;
+}
+
 .ib-homework-meta {
     display: flex;
     justify-content: space-between;
     margin-top: 10px;
     font-size: 0.9rem;
     color: var(--ib-gray-600);
+    transition: color 0.3s ease;
+}
+
+.ib-homework-card-dark .ib-homework-meta {
+    color: var(--ib-gray-400);
 }
 
 .ib-status-badge {
@@ -273,6 +451,23 @@ a:hover {
 
 .ib-activity-card {
     border-left: 4px solid var(--ib-light-blue);
+    background: white;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.ib-activity-card-dark {
+    border-left: 4px solid var(--ib-light-blue);
+    background: var(--ib-gray-800);
+}
+
+.ib-activity-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ib-shadow-lg);
+}
+
+.ib-activity-card-dark:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
 
 .ib-activity-card.collaborative {
@@ -294,6 +489,11 @@ a:hover {
     margin-top: 15px;
     padding-top: 15px;
     border-top: 1px solid var(--ib-gray-200);
+    transition: border-color 0.3s ease;
+}
+
+.ib-activity-card-dark .ib-activity-meta {
+    border-color: var(--ib-gray-600);
 }
 
 .ib-activity-type {
@@ -329,6 +529,11 @@ a:hover {
 
 .ib-btn-primary:hover {
     background-color: var(--ib-light-blue);
+    transform: translateY(-1px);
+}
+
+.ib-btn-primary:active {
+    transform: translateY(0);
 }
 
 .ib-btn-success {
@@ -362,6 +567,11 @@ a:hover {
     align-items: flex-start;
     padding: 12px 0;
     border-bottom: 1px solid var(--ib-gray-200);
+    transition: background 0.2s ease;
+}
+
+.ib-list-item:hover {
+    background-color: var(--ib-gray-50);
 }
 
 .ib-list-item:last-child {
@@ -485,11 +695,153 @@ a:hover {
     background-color: var(--ib-success);
 }
 
-/* Tooltip */
+/* Radial Progress Visualization */
+.ib-radial-progress {
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+.ib-radial-progress svg {
+    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+}
+
+.ib-radial-progress-bg {
+    fill: none;
+    stroke: var(--ib-gray-200);
+    stroke-width: 10;
+    stroke-linecap: round;
+}
+
+.ib-radial-progress-fill {
+    fill: none;
+    stroke: var(--ib-blue);
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-dasharray: 219.91; /* π * 70 ≈ 219.91 */
+    stroke-dashoffset: 219.91; /* Start fully hidden */
+    transition: stroke-dashoffset 0.5s ease-in-out;
+}
+
+/* Subject-specific radial colors */
+.ib-radial-progress-fill.math { stroke: #0066cc; }
+.ib-radial-progress-fill.science { stroke: #28a745; }
+.ib-radial-progress-fill.humanities { stroke: #8b5cf6; }
+.ib-radial-progress-fill.language { stroke: #d97706; }
+.ib-radial-progress-fill.arts { stroke: #dc2626; }
+
+/* Percentage text */
+.ib-radial-progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-anchor: middle;
+    dominant-baseline: middle;
+    font-size: 2rem;
+    font-weight: 700;
+    fill: var(--ib-gray-800);
+}
+
+.ib-radial-progress-label {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+    color: var(--ib-gray-500);
+    text-anchor: middle;
+}
+
+/* Responsive radial progress */
+@media (max-width: 768px) {
+    .ib-radial-progress {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .ib-radial-progress-text {
+        font-size: 1.2rem;
+    }
+}
+
+/* Animation on load */
+.ib-radial-progress-fill.ib-animate {
+    stroke-dashoffset: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .ib-radial-progress-fill {
+        transition: none;
+        stroke-dashoffset: 0;
+    }
+}
 .ib-tooltip {
     position: relative;
     cursor: help;
 }
+
+/* Subject Chip Component */
+.subject-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.subject-chip-math { background: #e8f4fc; color: #0066cc; }
+.subject-chip-science { background: #e9f7e9; color: #28a745; }
+.subject-chip-humanities { background: #f0e6ff; color: #8b5cf6; }
+.subject-chip-language { background: #fff8e1; color: #d97706; }
+.subject-chip-arts { background: #fed7d7; color: #dc2626; }
+
+.subject-chip.math { background: #e8f4fc; color: #0066cc; }
+.subject-chip.science { background: #e9f7e9; color: #28a745; }
+.subject-chip.humanities { background: #f0e6ff; color: #8b5cf6; }
+.subject-chip.language { background: #fff8e1; color: #d97706; }
+.subject-chip.arts { background: #fed7d7; color: #dc2626; }
+
+.subject-chip:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Subject Chip sizes */
+.subject-chip-sm {
+    padding: 3px 8px;
+    font-size: 0.65rem;
+    border-radius: 12px;
+}
+
+.subject-chip-lg {
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    border-radius: 24px;
+}
+
+/* Active/selected state */
+.subject-chip-active {
+    background: var(--ib-blue);
+    color: white;
+    box-shadow: 0 2px 6px rgba(0,30,60,0.3);
+}
+
+/* IB Subject Color Mapping */
+.ib-subject-math { color: #0066cc; }
+.ib-subject-science { color: #28a745; }
+.ib-subject-humanities { color: #8b5cf6; }
+.ib-subject-language { color: #d97706; }
+.ib-subject-arts { color: #dc2626; }
 
 .ib-tooltip::after {
     content: attr(data-tooltip);
@@ -512,4 +864,143 @@ a:hover {
 .ib-tooltip:hover::after {
     opacity: 1;
     visibility: visible;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.ib-animate-in {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.ib-animate-in-delay-1 { animation-delay: 0.1s; }
+.ib-animate-in-delay-2 { animation-delay: 0.2s; }
+.ib-animate-in-delay-3 { animation-delay: 0.3s; }
+.ib-animate-in-delay-4 { animation-delay: 0.4s; }
+.ib-animate-in-delay-5 { animation-delay: 0.5s; }
+
+.ib-card {
+    animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.ib-card-delay-1 { animation-delay: 0.1s; }
+.ib-card-delay-2 { animation-delay: 0.2s; }
+.ib-card-delay-3 { animation-delay: 0.3s; }
+.ib-card-delay-4 { animation-delay: 0.4s; }
+.ib-card-delay-5 { animation-delay: 0.5s; }
+
+.ib-card:hover {
+    animation: lift 0.3s ease;
+}
+
+@keyframes lift {
+    from { transform: translateY(0); }
+    to { transform: translateY(-4px); }
+}
+
+.ib-btn {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Subject Chip Animations */
+.subject-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+    cursor: default;
+}
+
+.subject-chip:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Status badge pulse animation */
+.ib-status-badge.ib-status-in-progress {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Progress bar width animation */
+.ib-progress-bar {
+    transition: width 0.5s ease;
+}
+
+/* Focus-visible for better accessibility */
+.ib-btn:focus-visible,
+.ib-nav-link:focus-visible {
+    outline: 2px solid var(--ib-blue);
+    outline-offset: 2px;
+}
+
+/* Theme Toggle Button */
+.ib-theme-toggle {
+    background: transparent;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ib-theme-toggle:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.ib-theme-toggle:focus-visible {
+    outline: 2px solid var(--ib-blue);
+    outline-offset: 2px;
+}
+
+.ib-theme-sun, .ib-theme-moon {
+    font-size: 1rem;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0s !important;
+        transition-duration: 0s !important;
+    }
 }

@@ -35,6 +35,203 @@
     .ib-cas-card {
         border-left: 4px solid #28a745;
     }
+    
+    /* Activity Card Styles */
+    .ib-activity-card {
+        border-left: 4px solid var(--ib-light-blue);
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        animation: fadeInUp 0.4s ease-out forwards;
+    }
+    
+    .ib-activity-card.collaborative {
+        border-left-color: #2ecc71;
+    }
+    
+    .ib-activity-card.eading {
+        border-left-color: #f1c40f;
+    }
+    
+    .ib-activity-card.extra-curricular {
+        border-left-color: #9b59b6;
+    }
+    
+    .ib-activity-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--ib-shadow-lg);
+    }
+    
+    .ib-activity-card-dark {
+        background: var(--ib-gray-800);
+        border-left-color: var(--ib-light-blue);
+    }
+    
+    .ib-activity-card-dark:hover {
+        box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    
+    /* Staggered animation delays */
+    .ib-activity-card-delay-1 { animation-delay: 0.1s; }
+    .ib-activity-card-delay-2 { animation-delay: 0.2s; }
+    .ib-activity-card-delay-3 { animation-delay: 0.3s; }
+    .ib-activity-card-delay-4 { animation-delay: 0.4s; }
+    .ib-activity-card-delay-5 { animation-delay: 0.5s; }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    /* CAS Progress Cards */
+    .ib-cas-progress-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        text-align: center;
+        box-shadow: var(--ib-shadow-sm);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .ib-cas-progress-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--ib-shadow-md);
+    }
+    
+    .ib-cas-progress-card-dark {
+        background: var(--ib-gray-800);
+        border-radius: 12px;
+        padding: 24px;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    
+    .ib-cas-progress-card-dark:hover {
+        box-shadow: 0 4px 20px rgba(0,0,0,0.7);
+    }
+    
+    .ib-cas-hours {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--ib-blue);
+    }
+    
+    .ib-cas-goal {
+        color: var(--ib-gray-500);
+        font-size: 0.9rem;
+    }
+    
+    /* CAS Category Cards */
+    .ib-cas-category {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: var(--ib-shadow-sm);
+        transition: all 0.2s ease;
+    }
+    
+    .ib-cas-category:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--ib-shadow-md);
+    }
+    
+    .ib-cas-category-dark {
+        background: var(--ib-gray-800);
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    
+    .ib-cas-category-icon {
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 15px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+    }
+    
+    .ib-cas-math-icon { background: #e8f4fc; color: #0066cc; }
+    .ib-cas-science-icon { background: #e9f7e9; color: #28a745; }
+    .ib-cas-humanities-icon { background: #f0e6ff; color: #8b5cf6; }
+    .ib-cas-language-icon { background: #fff8e1; color: #d97706; }
+    .ib-cas-arts-icon { background: #fed7d7; color: #dc2626; }
+    
+    .ib-cas-category-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+    
+    .ib-cas-category-progress {
+        font-size: 0.85rem;
+        color: var(--ib-gray-600);
+    }
+    
+    /* Exam Cards */
+    .ib-exam-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: var(--ib-shadow-sm);
+        border-top: 4px solid var(--ib-blue);
+        transition: all 0.2s ease;
+    }
+    
+    .ib-exam-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--ib-shadow-md);
+    }
+    
+    .ib-exam-card-dark {
+        background: var(--ib-gray-800);
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    }
+    
+    .ib-exam-date {
+        font-size: 0.85rem;
+        color: var(--ib-gray-500);
+        margin-top: 10px;
+    }
+    
+    .ib-exam-subject {
+        font-weight: 600;
+        color: var(--ib-blue);
+        font-size: 1.1rem;
+    }
+    
+    .ib-exam-badge {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 10px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-left: 10px;
+    }
+    
+    .ib-exam-badge-exam { background: #fed7d7; color: #dc2626; }
+    .ib-exam-badge-test { background: #f8f9fa; color: #495057; }
+    
+    /* Timetable colors */
+    .ib-day-monday { background: #e8f4fc; }
+    .ib-day-tuesday { background: #e9f7e9; }
+    .ib-day-wednesday { background: #f0e6ff; }
+    .ib-day-thursday { background: #fff8e1; }
+    .ib-day-friday { background: #fed7d7; }
+    .ib-day-saturday { background: #e5e7eb; }
+    .ib-day-sunday { background: #f3f4f6; }
 </style>
 {% endblock %}
 
@@ -46,40 +243,22 @@
 
 <!-- CAS Categories -->
 <div class="ib-grid ib-grid-3" style="margin-bottom: 30px;">
-    <div class="ib-card" style="border-left: 4px solid #6f42c1;">
-        <div class="ib-card-header">
-            <h3 class="ib-card-title">🎨 Creativity</h3>
-        </div>
-        <div class="ib-card-body">
-            <p style="font-size: 1.5rem; font-weight: 700; color: var(--ib-blue);">15/30 hrs</p>
-            <div class="ib-progress">
-                <div class="ib-progress-bar" style="width: 50%"></div>
-            </div>
-        </div>
+    <div class="ib-cas-progress-card ib-cas-category ib-cas-category-dark ib-cas-math-icon">
+        <div class="ib-cas-category-title">🎨 Creativity</div>
+        <div class="ib-cas-hours">15/30 hrs</div>
+        <div class="ib-cas-goal">15 hours completed</div>
     </div>
     
-    <div class="ib-card" style="border-left: 4px solid #17a2b8;">
-        <div class="ib-card-header">
-            <h3 class="ib-card-title">🚴 Activity</h3>
-        </div>
-        <div class="ib-card-body">
-            <p style="font-size: 1.5rem; font-weight: 700; color: var(--ib-blue);">22/50 hrs</p>
-            <div class="ib-progress">
-                <div class="ib-progress-bar success" style="width: 44%"></div>
-            </div>
-        </div>
+    <div class="ib-cas-progress-card ib-cas-category ib-cas-category-dark ib-cas-science-icon">
+        <div class="ib-cas-category-title">🚴 Activity</div>
+        <div class="ib-cas-hours">22/50 hrs</div>
+        <div class="ib-cas-goal">44% complete</div>
     </div>
     
-    <div class="ib-card" style="border-left: 4px solid #28a745;">
-        <div class="ib-card-header">
-            <h3 class="ib-card-title">🙋 Service</h3>
-        </div>
-        <div class="ib-card-body">
-            <p style="font-size: 1.5rem; font-weight: 700; color: var(--ib-blue);">18/50 hrs</p>
-            <div class="ib-progress">
-                <div class="ib-progress-bar warning" style="width: 36%"></div>
-            </div>
-        </div>
+    <div class="ib-cas-progress-card ib-cas-category ib-cas-category-dark ib-cas-humanities-icon">
+        <div class="ib-cas-category-title">🙋 Service</div>
+        <div class="ib-cas-hours">18/50 hrs</div>
+        <div class="ib-cas-goal">36% complete</div>
     </div>
 </div>
 
@@ -91,21 +270,23 @@
 
 <div class="ib-grid">
     {% for activity in activities %}
-    <div class="ib-card ib-activity-card {% if activity.type == 'exam' %}eading{% elif activity.type == 'cse' %}collaborative{% else %}extra-curricular{% endif %}">
+    <div class="ib-exam-card {% if activity.type == 'exam' %}ib-exam-card{% else %}ib-exam-card{% endif %}" style="border-top-color: {% if activity.type == 'exam' %}#dc2626{% elif activity.type == 'test' %}#3b82f6{% else %}#10b981{% endif %};">
         <div class="ib-card-header">
             <h4 class="ib-card-title">{{ activity.title }}</h4>
         </div>
         <div class="ib-card-body">
             <p class="ib-text-muted">{{ activity.description }}</p>
             <div class="ib-activity-meta">
-                <span class="ib-activity-type">{{ activity.type|upper }}</span>
-                <span class="ib-activity-time">{{ activity.date }}</span>
+                <span class="ib-activity-type {{ activity.type|lower }}">{{ activity.type|upper }}</span>
+                <span class="ib-exam-date">{{ activity.date }}</span>
                 {% if activity.hours > 0 %}
-                <span>Expected Hours: {{ activity.hours }}</span>
+                <span class="ib-exam-badge ib-exam-badge-{{ activity.type|lower }}">{{ activity.hours|default('') }} hrs</span>
                 {% endif %}
             </div>
         </div>
     </div>
+    {% empty %}
+    <p class="ib-text-muted" style="text-align: center; padding: 20px;">No upcoming exams or activities scheduled.</p>
     {% endfor %}
 </div>
 
@@ -115,43 +296,22 @@
 </div>
 
 <div class="ib-cas-grid">
-    <div class="ib-card ib-cas-card">
-        <div class="ib-card-header">
-            <h4 class="ib-card-title">Community Garden Project</h4>
-        </div>
-        <div class="ib-card-body">
-            <p class="ib-text-muted">Weekly maintenance and improvement of our school's community garden.</p>
-            <div class="ib-activity-meta">
-                <span>Status: <strong>In Progress</strong></span>
-                <span>Hours: 12/25</span>
-            </div>
-        </div>
+    <div class="ib-cas-category ib-cas-category-dark ib-cas-math-icon">
+        <div class="ib-cas-category-title">Community Garden Project</div>
+        <div class="ib-cas-category-progress">Weekly maintenance and improvement of our school's community garden.</div>
+        <div>Hours: 12/25</div>
     </div>
     
-    <div class="ib-card ib-cas-card">
-        <div class="ib-card-header">
-            <h4 class="ib-card-title">School Drama Production</h4>
-        </div>
-        <div class="ib-card-body">
-            <p class="ib-text-muted">Participating in costume design and stage crew for the annual play.</p>
-            <div class="ib-activity-meta">
-                <span>Status: <strong>Completed</strong></span>
-                <span>Hours: 8/8</span>
-            </div>
-        </div>
+    <div class="ib-cas-category ib-cas-category-dark ib-cas-science-icon">
+        <div class="ib-cas-category-title">School Drama Production</div>
+        <div class="ib-cas-category-progress">Participating in costume design and stage crew for the annual play.</div>
+        <div>Hours: 8/8</div>
     </div>
     
-    <div class="ib-card ib-cas-card">
-        <div class="ib-card-header">
-            <h4 class="ib-card-title">Environmental Club</h4>
-        </div>
-        <div class="ib-card-body">
-            <p class="ib-text-muted">Organizing waste reduction campaigns and recycling drives.</p>
-            <div class="ib-activity-meta">
-                <span>Status: <strong>In Progress</strong></span>
-                <span>Hours: 5/20</span>
-            </div>
-        </div>
+    <div class="ib-cas-category ib-cas-category-dark ib-cas-humanities-icon">
+        <div class="ib-cas-category-title">Environmental Club</div>
+        <div class="ib-cas-category-progress">Organizing waste reduction campaigns and recycling drives.</div>
+        <div>Hours: 5/20</div>
     </div>
 </div>
 

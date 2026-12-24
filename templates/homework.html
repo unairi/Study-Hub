@@ -135,6 +135,56 @@
             grid-template-columns: 1fr;
         }
     }
+    
+    /* Progressive Disclosure Styles */
+    .ib-homework-details {
+        overflow: hidden;
+        transition: max-height 0.3s ease-out, opacity 0.3s ease;
+        max-height: 0;
+        opacity: 0;
+    }
+    
+    .ib-homework-details.expanded {
+        max-height: 500px;
+        opacity: 1;
+    }
+    
+    .ib-details-toggle {
+        width: 100%;
+        padding: 8px 12px;
+        border: none;
+        background: var(--ib-gray-50);
+        color: var(--ib-gray-600);
+        font-size: 0.85rem;
+        cursor: pointer;
+        text-align: left;
+        border-radius: 6px;
+        margin-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.2s ease;
+    }
+    
+    .ib-details-toggle:hover {
+        background: var(--ib-gray-100);
+        color: var(--ib-gray-800);
+    }
+    
+    .ib-details-toggle.ib-expanded {
+        background: var(--ib-blue);
+        color: white;
+    }
+    
+    .ib-details-toggle.ib-expanded::after {
+        transform: rotate(180deg);
+    }
+    
+    .ib-details-toggle::after {
+        content: '▼';
+        font-size: 0.6rem;
+        transition: transform 0.2s ease;
+    }
 </style>
 {% endblock %}
 
@@ -156,7 +206,7 @@
 <!-- Homework Cards -->
 <div class="ib-homework-list">
     {% for homework in all_homework %}
-    <div class="ib-card ib-homework-card {% if homework.status == 'overdue' %}overdue{% elif homework.status == 'due_today' %}due-today{% elif homework.status == 'due_soon' %}due-soon{% endif %}">
+    <div class="ib-card ib-homework-card {% if homework.status == 'overdue' %}overdue{% elif homework.status == 'due_today' %}due-today{% elif homework.status == 'due_soon' %}due-soon{% endif %}" id="hw-{{ homework.id }}">
         <div class="ib-card-header">
             <div class="ib-grid ib-grid-2" style="align-items: center;">
                 <div>
@@ -186,6 +236,19 @@
                     <strong>Assessment Type</strong>
                     <span>{{ homework.assessment_type }}</span>
                 </div>
+            </div>
+            
+            <!-- Progressive Disclosure -->
+            <button class="ib-details-toggle" onclick="toggleDetails('{{ homework.id }}')">
+                Show Details ▼
+                <span class="ib-details-icon">▼</span>
+            </button>
+            
+            <div class="ib-homework-details" id="details-{{ homework.id }}">
+                <p><strong>Subject:</strong> {{ homework.subject }}</p>
+                <p><strong>Type:</strong> {{ homework.assessment_type }}</p>
+                <p><strong>Progress:</strong> {{ homework.progress }}%</p>
+                <p><strong>Priority:</strong> {{ homework.priority|default('Normal') }}</p>
             </div>
         </div>
         <div class="ib-card-footer">
@@ -226,3 +289,21 @@
 </div>
 
 {% endblock %}
+
+<script>
+function toggleDetails(homeworkId) {
+    const detailsDiv = document.getElementById('details-' + homeworkId);
+    const toggleBtn = document.querySelector(`[onclick*="toggleDetails('${homeworkId}')"]`);
+    const icon = toggleBtn.querySelector('.ib-details-icon');
+    
+    if (detailsDiv.classList.contains('expanded')) {
+        detailsDiv.classList.remove('expanded');
+        if (icon) icon.textContent = '▼';
+        if (toggleBtn) toggleBtn.textContent = 'Show Details ▼';
+    } else {
+        detailsDiv.classList.add('expanded');
+        if (icon) icon.textContent = '▲';
+        if (toggleBtn) toggleBtn.textContent = 'Hide Details ▲';
+    }
+}
+</script>

@@ -46,6 +46,12 @@
                 {% else %}
                 <a href="/login" class="ib-btn ib-btn-primary">Sign In</a>
                 {% endif %}
+                
+                <!-- Theme Toggle Button -->
+                <button class="ib-theme-toggle" onclick="toggleTheme()" title="Toggle dark mode" aria-label="Toggle dark mode">
+                    <span id="theme-sun" class="ib-theme-sun">☀️</span>
+                    <span id="theme-moon" class="ib-theme-moon" style="display:none;">🌙</span>
+                </button>
             </div>
         </div>
     </header>
@@ -64,6 +70,49 @@
 
     {% block extra_js %}{% endblock %}
     <script>
+    // Theme toggle functionality
+    function toggleTheme() {
+        const html = document.documentElement;
+        const isDark = html.getAttribute('data-theme') === 'dark';
+        
+        if (isDark) {
+            html.removeAttribute('data-theme');
+            document.getElementById('theme-sun').style.display = 'inline';
+            document.getElementById('theme-moon').style.display = 'none';
+        } else {
+            html.setAttribute('data-theme', 'dark');
+            document.getElementById('theme-sun').style.display = 'none';
+            document.getElementById('theme-moon').style.display = 'inline';
+        }
+    }
+    
+    // Check for preferred color scheme on load
+    document.addEventListener('DOMContentLoaded', function() {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const savedTheme = localStorage.getItem('theme');
+        
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('theme-sun').style.display = 'none';
+            document.getElementById('theme-moon').style.display = 'inline';
+        }
+        
+        // Listen for changes
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+            if (!localStorage.getItem('theme')) {
+                if (e.matches) {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    document.getElementById('theme-sun').style.display = 'none';
+                    document.getElementById('theme-moon').style.display = 'inline';
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                    document.getElementById('theme-sun').style.display = 'inline';
+                    document.getElementById('theme-moon').style.display = 'none';
+                }
+            }
+        });
+    });
+    
     // User dropdown toggle
     function toggleUserMenu() {
         const dropdown = document.getElementById('user-dropdown');
