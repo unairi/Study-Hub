@@ -41,7 +41,7 @@
         padding: 10px 20px;
         border-radius: 999px;
         border: 2px solid var(--ib-gray-200);
-        background: white;
+        background: var(--surface);
         color: var(--ib-gray-700);
         font-weight: 500;
         cursor: pointer;
@@ -60,8 +60,8 @@
     }
 
     .question-card {
-        background: white;
-        border-radius: 14px;
+        background: var(--surface);
+        border-radius: var(--radius-lg);
         box-shadow: var(--ib-shadow-md);
         border: 1px solid var(--ib-gray-200);
         padding: 28px;
@@ -80,12 +80,12 @@
         background: var(--ib-blue);
     }
 
-    .question-card.math::before { background: #0066cc; }
-    .question-card.science::before { background: #28a745; }
-    .question-card.humanities::before { background: #8b5cf6; }
-    .question-card.language::before { background: #ffc107; }
-    .question-card.arts::before { background: #dc3545; }
-    .question-card.core::before { background: #b8860b; }
+    .question-card.math::before { background: var(--subject-math); }
+    .question-card.science::before { background: var(--subject-science); }
+    .question-card.humanities::before { background: var(--subject-humanities); }
+    .question-card.language::before { background: var(--subject-language); }
+    .question-card.arts::before { background: var(--subject-arts); }
+    .question-card.core::before { background: var(--subject-core); }
 
     .question-header {
         display: flex;
@@ -112,13 +112,12 @@
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
-
-    .question-badge.math { background: #e0f0ff; color: #0066cc; }
-    .question-badge.science { background: #e8f5e9; color: #28a745; }
-    .question-badge.humanities { background: #f3e8ff; color: #8b5cf6; }
-    .question-badge.language { background: #fff8e1; color: #b8860b; }
-    .question-badge.arts { background: #ffebee; color: #dc3545; }
-    .question-badge.core { background: #fff8e1; color: #b8860b; }
+    .question-badge.math { background: var(--subject-math-bg); color: var(--subject-math); }
+    .question-badge.science { background: var(--subject-science-bg); color: var(--subject-science); }
+    .question-badge.humanities { background: var(--subject-humanities-bg); color: var(--subject-humanities); }
+    .question-badge.language { background: var(--subject-language-bg); color: var(--subject-language); }
+    .question-badge.arts { background: var(--subject-arts-bg); color: var(--subject-arts); }
+    .question-badge.core { background: var(--subject-core-bg); color: var(--subject-core); }
 
     .question-difficulty {
         padding: 5px 12px;
@@ -127,9 +126,9 @@
         font-weight: 600;
         text-transform: capitalize;
     }
-    .difficulty-easy { background: #e6f4ea; color: #1e7e34; }
-    .difficulty-medium { background: #fff4e5; color: #9a6700; }
-    .difficulty-hard { background: #fdecea; color: #b02a37; }
+    .difficulty-easy { background: var(--success-bg); color: var(--success-text); }
+    .difficulty-medium { background: var(--warning-bg); color: var(--warning-text); }
+    .difficulty-hard { background: var(--danger-bg); color: var(--danger-text); }
 
     .question-text {
         font-size: 1.15rem;
@@ -182,9 +181,9 @@
     .hint-section {
         margin-top: 12px;
         padding: 14px;
-        background: #fff8e1;
-        border-radius: 8px;
-        border-left: 4px solid var(--ib-warning);
+        background: var(--warning-bg);
+        border-radius: var(--radius-sm);
+        border-left: 4px solid var(--warning);
     }
 
     .hint-label {
@@ -199,8 +198,8 @@
     .generate-section {
         text-align: center;
         padding: 40px 20px;
-        background: linear-gradient(135deg, #f5f7ff 0%, #eef1ff 100%);
-        border-radius: 16px;
+        background: linear-gradient(135deg, var(--surface-secondary) 0%, var(--muted) 100%);
+        border-radius: var(--radius-lg);
         border: 2px dashed var(--ib-light-blue);
         margin-top: 30px;
     }

@@ -11,8 +11,8 @@
     }
 
     .sheet-section {
-        background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
-        border-radius: 14px;
+        background: linear-gradient(180deg, var(--surface) 0%, var(--surface-secondary) 100%);
+        border-radius: var(--radius-lg);
         box-shadow: var(--ib-shadow-md);
         border: 1px solid var(--ib-gray-200);
         padding: 24px 28px;
@@ -30,11 +30,11 @@
         background: var(--ib-blue);
     }
 
-    .sheet-section.subject-math::before { background: #0066cc; }
-    .sheet-section.subject-science::before { background: #28a745; }
-    .sheet-section.subject-humanities::before { background: #8b5cf6; }
-    .sheet-section.subject-language::before { background: #ffc107; }
-    .sheet-section.subject-arts::before { background: #dc3545; }
+    .sheet-section.subject-math::before { background: var(--subject-math); }
+    .sheet-section.subject-science::before { background: var(--subject-science); }
+    .sheet-section.subject-humanities::before { background: var(--subject-humanities); }
+    .sheet-section.subject-language::before { background: var(--subject-language); }
+    .sheet-section.subject-arts::before { background: var(--subject-arts); }
 
     .sheet-section-header {
         display: flex;
@@ -67,9 +67,10 @@
     .ib-overview-card {
         text-align: center;
         padding: 20px;
-        background: white;
-        border-radius: 12px;
+        background: var(--surface);
+        border-radius: var(--radius-md);
         box-shadow: var(--ib-shadow-sm);
+        border: 1px solid var(--ib-gray-200);
         transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -92,24 +93,6 @@
         font-weight: 500;
     }
 
-    .subject-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 12px;
-        border-radius: 16px;
-        font-size: 0.75rem;
-        font-weight: 600;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .subject-chip.math { background: #e0f0ff; color: #0066cc; }
-    .subject-chip.science { background: #e8f5e9; color: #28a745; }
-    .subject-chip.humanities { background: #f3e8ff; color: #8b5cf6; }
-    .subject-chip.language { background: #fff8e1; color: #b8860b; }
-    .subject-chip.arts { background: #ffebee; color: #dc3545; }
-
     .homework-list {
         display: grid;
         gap: 16px;
@@ -121,8 +104,8 @@
         gap: 16px;
         align-items: center;
         padding: 16px;
-        background: white;
-        border-radius: 10px;
+        background: var(--surface);
+        border-radius: var(--radius-md);
         border: 1px solid var(--ib-gray-200);
         transition: all 0.2s ease;
     }
@@ -167,9 +150,9 @@
     .quick-action-card {
         text-align: center;
         padding: 32px 20px;
-        background: linear-gradient(135deg, #ffffff 0%, #f5f7ff 100%);
+        background: linear-gradient(135deg, var(--surface) 0%, var(--surface-secondary) 100%);
         border: 1px solid var(--ib-gray-200);
-        border-radius: 14px;
+        border-radius: var(--radius-lg);
         transition: all 0.25s ease;
     }
 
@@ -332,19 +315,19 @@
         </div>
 
         <div class="ib-grid ib-grid-2">
-            <div class="ib-overview-card ib-card-dark">
+            <div class="ib-overview-card">
                 <div style="font-size: 2rem; color: var(--ib-success); margin-bottom: 10px;">🔥</div>
-                <div style="font-size: 3rem; font-weight: 700; color: var(--ib-gray-100);">7</div>
-                <div style="font-size: 0.9rem; color: var(--ib-gray-300);">Day Streak</div>
+                <div style="font-size: 3rem; font-weight: 700; color: var(--text);">7</div>
+                <div style="font-size: 0.9rem; color: var(--text-muted);">Day Streak</div>
             </div>
-            <div class="ib-overview-card ib-card-dark">
+            <div class="ib-overview-card">
                 <div style="font-size: 2rem; color: var(--ib-info); margin-bottom: 10px;">📅</div>
-                <div style="font-size: 3rem; font-weight: 700; color: var(--ib-gray-100);">12</div>
-                <div style="font-size: 0.9rem; color: var(--ib-gray-300);">Study Days</div>
+                <div style="font-size: 3rem; font-weight: 700; color: var(--text);">12</div>
+                <div style="font-size: 0.9rem; color: var(--text-muted);">Study Days</div>
             </div>
         </div>
 
-        <div class="ib-card ib-card-dark" style="margin-top: 20px;">
+        <div class="ib-card" style="margin-top: 20px;">
             <div class="ib-card-header">
                 <h4 class="ib-card-title">Streak Rules</h4>
             </div>
@@ -354,7 +337,7 @@
                     <li>Missing a day resets your consecutive streak but keeps your total study days</li>
                     <li>Current session: {{ current_session|default('Active') }}</li>
                 </ul>
-                <p style="margin-top: 15px; font-size: 0.85rem; color: var(--ib-gray-500);">
+                <p style="margin-top: 15px; font-size: 0.85rem; color: var(--text-muted);">
                     Keep going! Each day you study adds to your momentum.
                 </p>
             </div>

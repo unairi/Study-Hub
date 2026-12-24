@@ -6,6 +6,23 @@
     <title>{% block title %}Study Hub{% endblock %} | IB Study Center</title>
     <link rel="stylesheet" href="/static/css/ib-theming.css">
     {% block extra_css %}{% endblock %}
+    <!-- Theme applied before first paint to avoid a flash of the wrong theme.
+         Reads persisted preference (localStorage), falls back to
+         prefers-color-scheme only as the default, then sets data-theme. -->
+    <script>
+    (function () {
+        var html = document.documentElement;
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = saved === 'dark' || (saved === null && prefersDark);
+        if (isDark) {
+            html.setAttribute('data-theme', 'dark');
+        } else {
+            html.removeAttribute('data-theme');
+        }
+    })();
+    </script>
 </head>
 <body>
     <header class="ib-header">
@@ -74,49 +91,51 @@
 
     {% block extra_js %}{% endblock %}
     <script>
-    // Theme toggle functionality
+    // Theme toggle functionality — persists per device via localStorage.
     function toggleTheme() {
         const html = document.documentElement;
         const isDark = html.getAttribute('data-theme') === 'dark';
-        
+        const sun = document.getElementById('theme-sun');
+        const moon = document.getElementById('theme-moon');
+
         if (isDark) {
             html.removeAttribute('data-theme');
-            document.getElementById('theme-sun').style.display = 'inline';
-            document.getElementById('theme-moon').style.display = 'none';
+            localStorage.setItem('theme', 'light');
+            if (sun) sun.style.display = 'inline';
+            if (moon) moon.style.display = 'none';
         } else {
             html.setAttribute('data-theme', 'dark');
-            document.getElementById('theme-sun').style.display = 'none';
-            document.getElementById('theme-moon').style.display = 'inline';
+            localStorage.setItem('theme', 'dark');
+            if (sun) sun.style.display = 'none';
+            if (moon) moon.style.display = 'inline';
         }
     }
-    
-    // Check for preferred color scheme on load
-    document.addEventListener('DOMContentLoaded', function() {
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const savedTheme = localStorage.getItem('theme');
-        
-        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            document.getElementById('theme-sun').style.display = 'none';
-            document.getElementById('theme-moon').style.display = 'inline';
-        }
-        
-        // Listen for changes
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+
+    // Sync theme-toggle icons to the current data-theme (head script already
+    // applied data-theme before first paint; this just sets the icons).
+    function syncThemeIcons() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const sun = document.getElementById('theme-sun');
+        const moon = document.getElementById('theme-moon');
+        if (sun) sun.style.display = isDark ? 'none' : 'inline';
+        if (moon) moon.style.display = isDark ? 'inline' : 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        syncThemeIcons();
+
+        // Respect prefers-color-scheme only when no preference is saved.
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
             if (!localStorage.getItem('theme')) {
                 if (e.matches) {
                     document.documentElement.setAttribute('data-theme', 'dark');
-                    document.getElementById('theme-sun').style.display = 'none';
-                    document.getElementById('theme-moon').style.display = 'inline';
                 } else {
                     document.documentElement.removeAttribute('data-theme');
-                    document.getElementById('theme-sun').style.display = 'inline';
-                    document.getElementById('theme-moon').style.display = 'none';
                 }
+                syncThemeIcons();
             }
         });
     });
-    
     // User dropdown toggle
     function toggleUserMenu() {
         const dropdown = document.getElementById('user-dropdown');

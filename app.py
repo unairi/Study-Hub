@@ -259,8 +259,13 @@ def create_app():
     register_blueprints(app)
 
     # --- Database (Flask-SQLAlchemy) ---
-    db_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'study_hub.db')
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + db_path
+    # On Vercel serverless the deployment filesystem is read-only except /tmp,
+    # so a file-based SQLite DB must live in /tmp (or a DATABASE_URL override).
+    app_dir = os.path.dirname(os.path.abspath(__file__))
+    default_db_uri = 'sqlite:///' + os.path.join(app_dir, 'study_hub.db')
+    if os.environ.get('VERCEL') == '1':
+        default_db_uri = 'sqlite:////tmp/study_hub.db'
+    app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', default_db_uri)
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
     db.init_app(app)
     with app.app_context():
