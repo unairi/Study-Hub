@@ -745,8 +745,8 @@
             <div class="sync-detail">
                 <div class="sync-detail-label">Status</div>
                 <div class="sync-detail-value">
-                    {% if connected %}<span style="color:#1e7e34;">● Operational</span>
-                    {% elif gmail.needs_oauth|default(false) %}<span style="color:#9a6700;">● Awaiting OAuth</span>
+                    {% if connected %}<span style="color:var(--success-text);">● Operational</span>
+                    {% elif gmail.needs_oauth|default(false) %}<span style="color:var(--warning-text);">● Awaiting OAuth</span>
                     {% else %}<span style="color:var(--ib-gray-500);">● Offline</span>{% endif %}
                 </div>
             </div>
