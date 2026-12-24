@@ -332,11 +332,6 @@ a:hover {
   background: rgba(255, 255, 255, 0.15);
 }
 
-[data-theme="light"] .ib-theme-toggle,
-body:not([data-theme="dark"]) .ib-theme-toggle {
-  color: var(--text);
-}
-
 .ib-theme-toggle:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
