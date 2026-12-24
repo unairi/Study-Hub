@@ -75,3 +75,48 @@
 - [x] **Git history preserved** — 28 commits showing iterative development from initial setup to enhanced subjects
 - [x] **CORE_SUBJECTS data** — 20+ IB subjects across all groups with resource categories (PDF, Archive, Notes, Video, Exam, Guide)
 - [x] **CSS design system** — Complete theming with CSS variables, subject chips, progress bars, status badges, and responsive grids
+---
+
+## Auth & UX fixes (see `PLAN_FIXES.md`)
+
+Detailed plan for access control, the `/` landing page, the homework/resources
+functionality, and a design-system/dark-mode pass. Workstreams WS1–WS6 with
+acceptance criteria and an execution order. Planning only — no code changed yet.
+
+### Decisions & Ordered Execution Plan
+
+**Decisions made:**
+- **Login:** Google OAuth only (`/auth/callback`); no email/password, no separate signup form. Keep `templates/login.html` as-is and point it at `/auth/callback`.
+- **Homework storage:** SQLite backend via Flask‑SQLAlchemy (`Homework` table: id, title, subject, level, due_date, status, created_at). This replaces the empty `homeworks=[]` arrays and gives per‑user ownership.
+- **Resources:** Pull from the published Google Sheet/CSV of resources (≈ one row per class × subject). Requires connecting the `composio-googlesheets` plugin first (OAuth). After connection, extract rows into `resources_data.resources_by_class[group]` and render them aesthetically (card grid, subject chip, colour‑coded links). A public “browse” view shows every class; when logged in, the user’s selected classes filter the list automatically.
+
+---
+
+#### Ordered execution (copy‑paste ready)
+
+1. **Stop the dev server** – kill any leftover `python3 app.py` processes (done).
+2. **Install deps & connect Google Sheets**
+   ```bash
+   pip install flask-sqlalchemy gspread google-auth-oauthlib  # adjust if needed
+   openclaw mcp doctor composio-googlesheets   # or run `composio-googlesheets__connect` in chat
+   ```
+   Run `composio-googlesheets__connect` once (or ask user to paste callback URL). Store the returned token/session.
+3. **Add auth scaffolding (WS1)** – `app.py`: `before_request` guard, `@login_required` helper, real `/login` (Google), `/signup`, `/auth/callback`, logout clearing session. Protect `/dashboard`, `/homework`, `/activities`, `/questions`, `/resources`, `/practice`, `/profile`, `/api/*` (401 JSON). Delete duplicate `templates/auth/login.html`.
+4. **Fix Jinja crashes (WS2)** – in `templates/activities.html` line ~288 replace `{% empty %}` with proper loop/else; in `templates/resources.html` line 93 fix `[r for cls ... for r in ...]`. Pass precomputed lists from views so templates stay simple.
+5. **Landing page (WS3)** – add `templates/landing.html` (public, about + CTAs, no dashboard nav). Redirect `/` → `login`; make post‑login flow land on `/dashboard`. Move nav to appear after login.
+6. **Homework CRUD (WS4)** – model `Homework` in SQLite; routes:
+   - `GET /api/homework` → list (with pagination),
+   - `POST /api/homework` → create,
+   - `PUT/PATCH /api/homework/<id>` → update,
+   - `DELETE /api/homework/<id>` → remove,
+   - `/homework` page → list + new form (`/homework/new`).
+   Wire forms to DB. Seed rows from `CORE_SUBJECTS` (default) and optionally from the Google Sheet.
+7. **Resources aesthetically (WS5 part a)** – once Google Sheets data loaded, build `resources.html` card grid grouped by Group/Subject, each card with `.ib-card` theme, subject chip, type label, link button. Public view = all classes; personalised view = filtered by user’s chosen classes (from Profile dropdown).
+8. **Dark mode & tokens (WS5 part b)** – restructure CSS into token variables (`--surface`, `--text`, `--border`, `--brand`, `--radius`, `--space-*`), delete duplicated `.ib-card`/`.ib-btn`/`.subject-chip` rules, ensure every component uses tokens. Theme script applied before first paint, persists per device via localStorage, respects `prefers-color-scheme` as default. Verify contrast.
+9. **Gmail/Sheets sync (WS6 backlog)** – leave stub; revisit after auth works.
+10. **QA / verification (WS6)** – smoke tests covering logged‑in/out, light/dark, mobile, keyboard, all URLs. Report remaining failures.
+
+---
+
+## Non‑goals for this pass
+

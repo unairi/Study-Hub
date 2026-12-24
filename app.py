@@ -10,6 +10,7 @@ from flask import Flask, render_template, jsonify, request, session, redirect, u
 
 from blueprints import register_blueprints
 from resources_data import resources_data
+from security import login_required, api_unauthorized, optionally_login_required
 
 # CORE_SUBJECTS data (kept from original app.py) - for backward compatibility
 CORE_SUBJECTS = [
@@ -282,48 +283,69 @@ def create_app():
             resources_summary=resources_summary,
         )
 
-    # Basic route: login page (the main entry point)
+    # Landing page route
     @app.route('/')
     def index():
-        return redirect(url_for('login'))
+        # If logged in, redirect to dashboard
+        if session.get('user_id'):
+            return redirect(url_for('dashboard'))
+        # Show landing page for logged-out users
+        return render_template('landing.html')
 
-    # Dashboard route
+    # Protected routes with @login_required
     @app.route('/dashboard')
+    @login_required
     def dashboard():
-        return render_template('dashboard.html', homeworks=[], activities=[])
+        # Get user info for template
+        user_id = session.get('user_id')
+        user_name = session.get('user_name', 'Student')
+        user_email = session.get('user_email', 'student@example.com')
+        user_initials = user_name[:2].upper() if user_name else 'U'
 
-    # Homework routes
+        return render_template('dashboard.html', 
+            active_page='dashboard',
+            user_id=user_id,
+            user_name=user_name,
+            user_email=user_email,
+            user_initials=user_initials,
+            homeworks=[],
+            activities=[],
+            upcoming_activities=[]
+        )
+
     @app.route('/homework')
+    @login_required
     def homework():
         return render_template('homework.html')
 
-    # Activities routes
     @app.route('/activities')
+    @login_required
     def activities():
         return render_template('activities.html')
 
-    # Questions routes
     @app.route('/questions')
+    @login_required
     def questions():
         return render_template('questions.html')
 
-    # Resources routes
     @app.route('/resources')
+    @login_required
     def resources():
-        return render_template('resources.html', subjects=CORE_SUBJECTS)
+        return render_template('resources.html', subjects=CORE_SUBJECTS, resources_data=resources_data)
 
-    # Practice routes
     @app.route('/practice')
+    @login_required
     def practice():
         return render_template('practice.html')
 
-    # Profile routes
     @app.route('/profile')
+    @login_required
     def profile():
         return render_template('profile.html')
 
-    # API routes for homework
+    # API routes with @api_unauthorized
     @app.route('/api/homework', methods=['GET', 'POST'])
+    @api_unauthorized
     def api_homework():
         if request.method == 'GET':
             return jsonify({'homeworks': [], 'count': 0})
@@ -340,8 +362,8 @@ def create_app():
                 }
             })
 
-    # API routes for practice questions
     @app.route('/api/practice/questions', methods=['GET'])
+    @api_unauthorized
     def api_practice_questions():
         subject = request.args.get('subject', '')
         return jsonify({
@@ -350,15 +372,17 @@ def create_app():
             'subject': subject,
         })
 
-    # Gmail connection route
+    # Gmail connection route with @optionally_login_required
     @app.route('/gmail/connect')
+    @optionally_login_required
     def gmail_connect():
         return render_template('gmail_connect.html')
 
     # Auth routes (simple placeholder)
     @app.route('/login')
     def login():
-        return render_template('login.html')
+        next_url = request.args.get('next') or url_for('index')
+        return render_template('login.html', next_url=next_url)
 
     @app.route('/logout')
     def logout():
