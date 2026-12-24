@@ -23,6 +23,132 @@
         font-size: 2rem;
         margin-bottom: 10px;
     }
+
+    /* IB group colors */
+    .ib-group-color-1 { border-left-color: #0d6efd; } /* Language & Literature */
+    .ib-group-color-2 { border-left-color: #198754; } /* Language Acquisition */
+    .ib-group-color-3 { border-left-color: #dc3545; } /* Individuals & Societies */
+    .ib-group-color-4 { border-left-color: #fd7e14; } /* Sciences */
+    .ib-group-color-5 { border-left-color: #6f42c1; } /* Mathematics */
+    .ib-group-color-6 { border-left-color: #20c997; } /* The Arts */
+    .ib-group-color-core { border-left-color: #b8860b; } /* Core: TOK · EE · CAS */
+
+    .ib-resource-card.group-1 { border-left-color: #0d6efd; }
+    .ib-resource-card.group-2 { border-left-color: #198754; }
+    .ib-resource-card.group-3 { border-left-color: #dc3545; }
+    .ib-resource-card.group-4 { border-left-color: #fd7e14; }
+    .ib-resource-card.group-5 { border-left-color: #6f42c1; }
+    .ib-resource-card.group-6 { border-left-color: #20c997; }
+    .ib-resource-card.group-core { border-left-color: #b8860b; }
+
+    /* Search bar */
+    .resources-search {
+        position: relative;
+        margin-bottom: 24px;
+        max-width: 480px;
+    }
+    .resources-search input {
+        width: 100%;
+        padding: 12px 16px 12px 40px;
+        border: 1px solid var(--ib-gray-200);
+        border-radius: 10px;
+        font-size: 0.95rem;
+        background: var(--ib-gray-50);
+    }
+    .resources-search input:focus {
+        outline: none;
+        border-color: var(--ib-blue);
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+    }
+    .resources-search .search-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--ib-gray-500);
+        font-size: 1rem;
+    }
+    .resources-search .clear-search {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--ib-gray-500);
+        font-size: 1rem;
+        padding: 4px;
+        display: none;
+    }
+
+    /* IB Group sections */
+    .ib-group-section {
+        margin-bottom: 36px;
+    }
+    .ib-group-section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--ib-gray-100);
+    }
+    .ib-group-badge {
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        color: white;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+    }
+    .ib-group-badge-1 { background: #0d6efd; }
+    .ib-group-badge-2 { background: #198754; }
+    .ib-group-badge-3 { background: #dc3545; }
+    .ib-group-badge-4 { background: #fd7e14; }
+    .ib-group-badge-5 { background: #6f42c1; }
+    .ib-group-badge-6 { background: #20c997; }
+    .ib-group-badge-core { background: #b8860b; }
+    .ib-group-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--ib-gray-800);
+        margin: 0;
+    }
+    .ib-group-description {
+        font-size: 0.85rem;
+        color: var(--ib-gray-600);
+        margin: 2px 0 0 0;
+    }
+    .ib-group-resource-count {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: var(--ib-gray-500);
+        background: var(--ib-gray-100);
+        padding: 3px 8px;
+        border-radius: 6px;
+    }
+
+    /* Empty state */
+    .resources-empty {
+        text-align: center;
+        padding: 48px 20px;
+        color: var(--ib-gray-500);
+        background: white;
+        border: 1px dashed var(--ib-gray-300);
+        border-radius: 12px;
+    }
+    .resources-empty .empty-icon {
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+    }
+
+    /* External links enhancements */
+    .ib-card-body .ib-btn {
+        margin-top: 10px;
+        display: inline-block;
+    }
 </style>
 {% endblock %}
 
@@ -32,116 +158,164 @@
     <p class="ib-text-muted">Curated materials for IB Diploma Programme success</p>
 </div>
 
-<!-- Core Subject Resources -->
-<div class="ib-section-header">
-    <h3 class="ib-section-title">📚 Core Subject Resources</h3>
-    <span class="ib-tag">Group 1-5 Subjects</span>
+<!-- Search bar -->
+<div class="resources-search">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="resource-search" placeholder="Search subjects, resources, topics…" autocomplete="off">
+    <button type="button" class="clear-search" id="clear-search" title="Clear search">×</button>
 </div>
 
-<div class="ib-grid ib-grid-2 ib-resources-grid">
-    {% for subject in core_subjects %}
-    <div class="ib-card ib-resource-card core">
-        <div class="ib-card-header">
-            <div class="ib-resource-icon">{{ subject.icon }}</div>
-            <h4 class="ib-card-title">{{ subject.name }}</h4>
+<!-- Group subjects by IB group -->
+{% set subjects_by_group = namespace(
+    '1'=[], '2'=[], '3'=[], '4'=[], '5'=[], '6'=[], core=[]
+) %}
+{% for subject in core_subjects %}
+    {% set g = subject.group|default('core')|string %}
+    {% if g in subjects_by_group.__dict__ %}
+        {% set _ = subjects_by_group.__dict__[g].append(subject) %}
+    {% else %}
+        {% set _ = subjects_by_group.__dict__['core'].append(subject) %}
+    {% endif %}
+{% endfor %}
+
+{% set group_order = ['1', '2', '3', '4', '5', '6', 'core'] %}
+{% set group_names = {
+    '1': ('Language & Literature', 'Studies in language and literature'),
+    '2': ('Language Acquisition', 'Second language acquisition'),
+    '3': ('Individuals & Societies', 'Humanities and social sciences'),
+    '4': ('Sciences', 'Experimental and natural sciences'),
+    '5': ('Mathematics', 'Mathematics and computer science'),
+    '6': ('The Arts', 'Visual and performing arts'),
+    'core': ('Core Components', 'TOK · Extended Essay · CAS'),
+} %}
+
+<!-- IB Group Sections -->
+{% for g in group_order %}
+    {% set subj_list = subjects_by_group.__dict__[g] %}
+    {% if subj_list|length > 0 %}
+    <div class="ib-group-section" id="group-{{ g }}">
+        <div class="ib-group-section-header">
+            <span class="ib-group-badge ib-group-badge-{{ g }}">IB Group {{ g }}</span>
+            <h3 class="ib-group-title">{{ group_names[g][0] }}</h3>
+            <span class="ib-group-resource-count">{{ subj_list|length }} subject(s)</span>
         </div>
-        <div class="ib-card-body">
-            <ul style="padding-left: 20px; font-size: 0.9rem;">
-                {% for resource in subject.resources %}
-                <li style="margin-bottom: 5px;">
-                    <a href="{{ resource.url }}" class="ib-text-primary" style="text-decoration: none;">
-                        {{ resource.title }}
-                    </a>
-                    <span style="font-size: 0.8rem; color: var(--ib-gray-500);">{{ resource.type }}</span>
-                </li>
-                {% endfor %}
-            </ul>
+        <p class="ib-group-description">{{ group_names[g][1] }}</p>
+
+        <div class="ib-grid ib-grid-2 ib-resources-grid">
+            {% for subject in subj_list %}
+            <div class="ib-card ib-resource-card group-{{ g }}">
+                <div class="ib-card-header">
+                    <div class="ib-resource-icon">{{ subject.icon }}</div>
+                    <h4 class="ib-card-title">{{ subject.name }}</h4>
+                </div>
+                <div class="ib-card-body">
+                    <ul style="padding-left: 20px; font-size: 0.9rem;">
+                        {% for resource in subject.resources %}
+                        <li style="margin-bottom: 5px;">
+                            <a href="{{ resource.url }}" class="ib-text-primary" style="text-decoration: none;">
+                                {{ resource.title }}
+                            </a>
+                            <span style="font-size: 0.8rem; color: var(--ib-gray-500);">{{ resource.type }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            {% endfor %}
         </div>
     </div>
-    {% endfor %}
-</div>
+    {% endif %}
+{% endfor %}
 
 <!-- Extended Essay & TOK Resources -->
-<div class="ib-section-header">
-    <h3 class="ib-section-title">🎓 Extended Essay & TOK</h3>
-    <span class="ib-tag">Core Components</span>
-</div>
-
-<div class="ib-grid ib-grid-2" style="margin-bottom: 30px;">
-    <div class="ib-card ib-resource-card">
-        <div class="ib-card-header">
-            <h4 class="ib-card-title">Extended Essay</h4>
-        </div>
-        <div class="ib-card-body">
-            <ul style="padding-left: 20px;">
-                <li><a href="#" class="ib-text-primary">EE Topic Selection Guide</a></li>
-                <li><a href="#" class="ib-text-primary">IB Criteria & Assessment Grid</a></li>
-                <li><a href="#" class="ib-text-primary">EE Sample Papers (2020-2025)</a></li>
-                <li><a href="#" class="ib-text-primary">Citation & Referencing (IB format)</a></li>
-                <li><a href="#" class="ib-text-primary">EE Supervisor Meeting Log</a></li>
-            </ul>
-        </div>
+<div class="ib-group-section" id="group-core-ee-tok">
+    <div class="ib-group-section-header">
+        <span class="ib-group-badge ib-group-badge-core">Core</span>
+        <h3 class="ib-group-title">Extended Essay & TOK</h3>
+        <span class="ib-group-resource-count">2 components</span>
     </div>
-    
-    <div class="ib-card ib-resource-card">
-        <div class="ib-card-header">
-            <h4 class="ib-card-title">Theory of Knowledge</h4>
+    <p class="ib-group-description">Core IB Diploma Programme requirements</p>
+
+    <div class="ib-grid ib-grid-2" style="margin-bottom: 30px;">
+        <div class="ib-card ib-resource-card group-core">
+            <div class="ib-card-header">
+                <h4 class="ib-card-title">Extended Essay</h4>
+            </div>
+            <div class="ib-card-body">
+                <ul style="padding-left: 20px;">
+                    <li><a href="#" class="ib-text-primary">EE Topic Selection Guide</a></li>
+                    <li><a href="#" class="ib-text-primary">IB Criteria & Assessment Grid</a></li>
+                    <li><a href="#" class="ib-text-primary">EE Sample Papers (2020-2025)</a></li>
+                    <li><a href="#" class="ib-text-primary">Citation & Referencing (IB format)</a></li>
+                    <li><a href="#" class="ib-text-primary">EE Supervisor Meeting Log</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="ib-card-body">
-            <ul style="padding-left: 20px;">
-                <li><a href="#" class="ib-text-primary">TOK Essay Planning</a></li>
-                <li><a href="#" class="ib-text-primary">Exhibition Guide & Examples</a></li>
-                <li><a href="#" class="ib-text-primary">Knowledge Questions Database</a></li>
-                <li><a href="#" class="ib-text-primary">AO1 & AO2 Assessment Breakdown</a></li>
-                <li><a href="#" class="ib-text-primary">Real World Conditions Explained</a></li>
-            </ul>
+
+        <div class="ib-card ib-resource-card group-core">
+            <div class="ib-card-header">
+                <h4 class="ib-card-title">Theory of Knowledge</h4>
+            </div>
+            <div class="ib-card-body">
+                <ul style="padding-left: 20px;">
+                    <li><a href="#" class="ib-text-primary">TOK Essay Planning</a></li>
+                    <li><a href="#" class="ib-text-primary">Exhibition Guide & Examples</a></li>
+                    <li><a href="#" class="ib-text-primary">Knowledge Questions Database</a></li>
+                    <li><a href="#" class="ib-text-primary">AO1 & AO2 Assessment Breakdown</a></li>
+                    <li><a href="#" class="ib-text-primary">Real World Conditions Explained</a></li>
+                </ul>
+            </div>
         </div>
     </div>
 </div>
 
 <!-- CAS Resources -->
-<div class="ib-section-header">
-    <h3 class="ib-section-title">🌱 CAS (Creativity, Activity, Service)</h3>
-    <span class="ib-tag">Community & Wellbeing</span>
-</div>
-
-<div class="ib-card">
-    <div class="ib-card-header">
-        <h4 class="ib-card-title">CAS Project Ideas & Templates</h4>
+<div class="ib-group-section" id="group-core-cas">
+    <div class="ib-group-section-header">
+        <span class="ib-group-badge ib-group-badge-core">Core</span>
+        <h3 class="ib-group-title">CAS (Creativity, Activity, Service)</h3>
+        <span class="ib-group-resource-count">3 strands</span>
     </div>
-    <div class="ib-card-body">
-        <div class="ib-grid ib-grid-3">
-            <div class="ib-card" style="border: none; box-shadow: none;">
-                <div class="ib-card-body">
-                    <h5>Creativity</h5>
-                    <ul style="font-size: 0.9rem; padding-left: 20px;">
-                        <li>Arts & Performance</li>
-                        <li>Writing & Publishing</li>
-                        <li>Digital Media Projects</li>
-                        <li>Community Events</li>
-                    </ul>
+    <p class="ib-group-description">Community, wellbeing, and experiential learning</p>
+
+    <div class="ib-card">
+        <div class="ib-card-header">
+            <h4 class="ib-card-title">CAS Project Ideas & Templates</h4>
+        </div>
+        <div class="ib-card-body">
+            <div class="ib-grid ib-grid-3">
+                <div class="ib-card" style="border: none; box-shadow: none;">
+                    <div class="ib-card-body">
+                        <h5>Creativity</h5>
+                        <ul style="font-size: 0.9rem; padding-left: 20px;">
+                            <li>Arts & Performance</li>
+                            <li>Writing & Publishing</li>
+                            <li>Digital Media Projects</li>
+                            <li>Community Events</li>
+                        </ul>
+                    </div>
                 </div>
-            </div>
-            <div class="ib-card" style="border: none; box-shadow: none;">
-                <div class="ib-card-body">
-                    <h5>Activity</h5>
-                    <ul style="font-size: 0.9rem; padding-left: 20px;">
-                        <li>Sports & Fitness</li>
-                        <li>Adventure Activities</li>
-                        <li>Health & Wellness</li>
-                        <li>Learning New Skills</li>
-                    </ul>
+                <div class="ib-card" style="border: none; box-shadow: none;">
+                    <div class="ib-card-body">
+                        <h5>Activity</h5>
+                        <ul style="font-size: 0.9rem; padding-left: 20px;">
+                            <li>Sports & Fitness</li>
+                            <li>Adventure Activities</li>
+                            <li>Health & Wellness</li>
+                            <li>Learning New Skills</li>
+                        </ul>
+                    </div>
                 </div>
-            </div>
-            <div class="ib-card" style="border: none; box-shadow: none;">
-                <div class="ib-card-body">
-                    <h5>Service</h5>
-                    <ul style="font-size: 0.9rem; padding-left: 20px;">
-                        <li>Community Service</li>
-                        <li>Environmental Projects</li>
-                        <li>Global Issues</li>
-                        <li>Social Impact Initiatives</li>
-                    </ul>
+                <div class="ib-card" style="border: none; box-shadow: none;">
+                    <div class="ib-card-body">
+                        <h5>Service</h5>
+                        <ul style="font-size: 0.9rem; padding-left: 20px;">
+                            <li>Community Service</li>
+                            <li>Environmental Projects</li>
+                            <li>Global Issues</li>
+                            <li>Social Impact Initiatives</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </div>
@@ -149,63 +323,148 @@
 </div>
 
 <!-- IB Exams & Revision -->
-<div class="ib-section-header">
-    <h3 class="ib-section-title">📝 IB Exams & Revision</h3>
-    <span class="ib-tag">Practice & Preparation</span>
-</div>
-
-<div class="ib-card">
-    <div class="ib-card-header">
-        <h4 class="ib-card-title">Past Papers & Revision Resources</h4>
+<div class="ib-group-section">
+    <div class="ib-group-section-header">
+        <h3 class="ib-group-title">IB Exams & Revision</h3>
+        <span class="ib-group-resource-count">Past papers & guides</span>
     </div>
-    <div class="ib-card-body">
-        <p class="ib-text-muted">Access official IB materials and curated revision guides:</p>
-        <ul style="margin-top: 15px; padding-left: 20px;">
-            <li><strong>Official IB Publications:</strong> Mathematics, Sciences, and LA guides</li>
-            <li><strong>Past Papers:</strong> November and May sessions (10-year archive)</li>
-            <li><strong>Revision Timetables:</strong> Subject-specific study schedules</li>
-            <li><strong>Mind Maps & Cheatsheets:</strong> Student-created learning materials</li>
-            <li><strong>Exam Technique:</strong> Time management and marking scheme guides</li>
-        </ul>
+    <p class="ib-group-description">Access official IB materials and curated revision guides</p>
+
+    <div class="ib-card">
+        <div class="ib-card-header">
+            <h4 class="ib-card-title">Past Papers & Revision Resources</h4>
+        </div>
+        <div class="ib-card-body">
+            <p class="ib-text-muted">Access official IB materials and curated revision guides:</p>
+            <ul style="margin-top: 15px; padding-left: 20px;">
+                <li><strong>Official IB Publications:</strong> Mathematics, Sciences, and LA guides</li>
+                <li><strong>Past Papers:</strong> November and May sessions (10-year archive)</li>
+                <li><strong>Revision Timetables:</strong> Subject-specific study schedules</li>
+                <li><strong>Mind Maps & Cheatsheets:</strong> Student-created learning materials</li>
+                <li><strong>Exam Technique:</strong> Time management and marking scheme guides</li>
+            </ul>
+        </div>
     </div>
 </div>
 
 <!-- External Links Section -->
-<div class="ib-section-header">
-    <h3 class="ib-section-title">🔗 External Resources</h3>
-    <span class="ib-tag">Verified Links</span>
+<div class="ib-group-section">
+    <div class="ib-group-section-header">
+        <h3 class="ib-group-title">External Resources</h3>
+        <span class="ib-group-resource-count">Verified links</span>
+    </div>
+    <p class="ib-group-description">Trusted third-party IB study platforms</p>
+
+    <div class="ib-grid ib-grid-3">
+        <div class="ib-card ib-resource-card external">
+            <div class="ib-card-header">
+                <h4 class="ib-card-title">IBO Website</h4>
+            </div>
+            <div class="ib-card-body">
+                <p style="font-size: 0.9rem;">Official International Baccalaureate Organisation resources</p>
+                <a href="https://ibo.org" class="ib-btn ib-btn-outline" target="_blank">Visit ibo.org</a>
+            </div>
+        </div>
+
+        <div class="ib-card ib-resource-card external">
+            <div class="ib-card-header">
+                <h4 class="ib-card-title">Revision Village</h4>
+            </div>
+            <div class="ib-card-body">
+                <p style="font-size: 0.9rem;">Math-specific exam-style questions and analytics</p>
+                <a href="https://revisionvillage.com" class="ib-btn ib-btn-outline" target="_blank">Visit Revision Village</a>
+            </div>
+        </div>
+
+        <div class="ib-card ib-resource-card external">
+            <div class="ib-card-header">
+                <h4 class="ib-card-title">Khan Academy</h4>
+            </div>
+            <div class="ib-card-body">
+                <p style="font-size: 0.9rem;">Free video lessons for Math, Science, and Economics</p>
+                <a href="https://khanacademy.org" class="ib-btn ib-btn-outline" target="_blank">Visit Khan Academy</a>
+            </div>
+        </div>
+    </div>
 </div>
 
-<div class="ib-grid ib-grid-3">
-    <div class="ib-card ib-resource-card external">
-        <div class="ib-card-header">
-            <h4 class="ib-card-title">IBO Website</h4>
-        </div>
-        <div class="ib-card-body">
-            <p style="font-size: 0.9rem;">Official International Baccalaureate Organisation resources</p>
-            <a href="https://ibo.org" class="ib-btn ib-btn-outline" target="_blank">Visit ibo.org</a>
-        </div>
-    </div>
-    
-    <div class="ib-card ib-resource-card external">
-        <div class="ib-card-header">
-            <h4 class="ib-card-title">Revision Village</h4>
-        </div>
-        <div class="ib-card-body">
-            <p style="font-size: 0.9rem;">Math-specific exam-style questions and analytics</p>
-            <a href="https://revisionvillage.com" class="ib-btn ib-btn-outline" target="_blank">Visit Revision Village</a>
-        </div>
-    </div>
-    
-    <div class="ib-card ib-resource-card external">
-        <div class="ib-card-header">
-            <h4 class="ib-card-title">Khan Academy</h4>
-        </div>
-        <div class="ib-card-body">
-            <p style="font-size: 0.9rem;">Free video lessons for Math, Science, and Economics</p>
-            <a href="https://khanacademy.org" class="ib-btn ib-btn-outline" target="_blank">Visit Khan Academy</a>
-        </div>
-    </div>
+<!-- Empty state (shown when no results match search) -->
+<div class="resources-empty" id="resources-empty" style="display: none;">
+    <div class="empty-icon">🔍</div>
+    <h3>No matching resources</h3>
+    <p>Try adjusting your search terms or browse the IB groups above.</p>
+    <button type="button" class="ib-btn ib-btn-primary" id="reset-search" style="margin-top: 12px;">Clear search</button>
 </div>
+
+<script>
+(function () {
+    const searchInput = document.getElementById('resource-search');
+    const clearBtn = document.getElementById('clear-search');
+    const emptyState = document.getElementById('resources-empty');
+    const resetBtn = document.getElementById('reset-search');
+    const groupSections = document.querySelectorAll('.ib-group-section');
+    const subjectCards = document.querySelectorAll('.ib-resource-card');
+
+    function filterResources(query) {
+        const q = query.toLowerCase().trim();
+        let anyMatch = false;
+
+        // Filter subject cards by name or resource title
+        subjectCards.forEach(function (card) {
+            const title = card.querySelector('.ib-card-title');
+            const links = card.querySelectorAll('a');
+            let cardMatch = false;
+
+            if (title && title.textContent.toLowerCase().includes(q)) {
+                cardMatch = true;
+            }
+            links.forEach(function (link) {
+                if (link.textContent.toLowerCase().includes(q)) {
+                    cardMatch = true;
+                }
+            });
+
+            card.style.display = cardMatch || q === '' ? '' : 'none';
+            if (cardMatch || q === '') anyMatch = true;
+        });
+
+        // Filter group sections: show if at least one card matches
+        groupSections.forEach(function (section) {
+            const cards = section.querySelectorAll('.ib-resource-card');
+            let sectionHasMatch = false;
+            cards.forEach(function (card) {
+                if (card.style.display !== 'none') sectionHasMatch = true;
+            });
+            // Also match section title/description
+            const title = section.querySelector('.ib-group-title');
+            const desc = section.querySelector('.ib-group-description');
+            const sectionText = ((title ? title.textContent : '') + ' ' + (desc ? desc.textContent : '')).toLowerCase();
+            if (q !== '' && sectionText.includes(q)) sectionHasMatch = true;
+
+            section.style.display = sectionHasMatch || q === '' ? '' : 'none';
+        });
+
+        // Toggle empty state
+        emptyState.style.display = (q !== '' && !anyMatch) ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', function () {
+        filterResources(searchInput.value);
+        clearBtn.style.display = searchInput.value.trim() ? 'inline-block' : 'none';
+    });
+
+    clearBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        clearBtn.style.display = 'none';
+        filterResources('');
+    });
+
+    resetBtn.addEventListener('click', function () {
+        searchInput.value = '';
+        clearBtn.style.display = 'none';
+        filterResources('');
+    });
+})();
+</script>
 
 {% endblock %}
