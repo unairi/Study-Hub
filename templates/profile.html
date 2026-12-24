@@ -379,8 +379,8 @@
     }
 
     .subject-card {
-        background: white;
-        border-radius: 12px;
+        background: var(--surface);
+        border-radius: var(--radius-lg);
         border: 1px solid var(--ib-gray-200);
         border-top: 4px solid var(--ib-blue);
         overflow: hidden;
@@ -447,9 +447,9 @@
         border-radius: 999px;
     }
 
-    .subject-level.hl { background: #e0f0ff; color: #0066cc; }
-    .subject-level.sl { background: #f3e8ff; color: #8b5cf6; }
-    .subject-level.core-level { background: #fff8e1; color: #b8860b; }
+    .subject-level.hl { background: var(--subject-math-bg); color: var(--subject-math); }
+    .subject-level.sl { background: var(--subject-humanities-bg); color: var(--subject-humanities); }
+    .subject-level.core-level { background: var(--subject-language-bg); color: var(--subject-language); }
 
     .subject-group-tag {
         font-size: 0.72rem;
@@ -525,9 +525,9 @@
         text-align: center;
         padding: 32px 20px;
         color: var(--ib-gray-500);
-        background: white;
+        background: var(--surface);
         border: 1px dashed var(--ib-gray-300);
-        border-radius: 12px;
+        border-radius: var(--radius-md);
     }
 
     /* ---------- IB groups summary strip ---------- */
@@ -540,8 +540,8 @@
 
     .group-chip {
         padding: 14px;
-        background: white;
-        border-radius: 10px;
+        background: var(--surface);
+        border-radius: var(--radius-md);
         border: 1px solid var(--ib-gray-200);
         border-left: 4px solid var(--ib-blue);
         text-align: center;
@@ -799,7 +799,7 @@
         </div>
         <div class="subject-grid" style="max-width: 700px;">
             {% for class_name in all_classes %}
-            <label style="display:flex; align-items:center; gap:10px; padding:10px 14px; border:1px solid var(--ib-gray-200); border-radius:10px; margin-bottom:8px; cursor:pointer; background:white; transition:all 0.2s;">
+            <label style="display:flex; align-items:center; gap:10px; padding:10px 14px; border:1px solid var(--ib-gray-200); border-radius:var(--radius-md); margin-bottom:8px; cursor:pointer; background:var(--surface); transition:all 0.2s;">
                 <input type="checkbox" name="classes" value="{{ class_name }}" style="width:18px; height:18px; cursor:pointer;" {% if class_name in chosen_classes %}checked{% endif %} onchange="updateClasses()">
                 <span style="flex:1; font-weight:500; color:var(--ib-gray-800);">{{ class_name }}</span>
             </label>
