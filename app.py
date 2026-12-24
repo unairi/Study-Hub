@@ -9,8 +9,9 @@ import os
 from flask import Flask, render_template, jsonify, request, session, redirect, url_for
 
 from blueprints import register_blueprints
+from resources_data import resources_data
 
-# CORE_SUBJECTS data (kept from original app.py)
+# CORE_SUBJECTS data (kept from original app.py) - for backward compatibility
 CORE_SUBJECTS = [
     {
         'name': 'Mathematics Analysis and Approaches HL',
