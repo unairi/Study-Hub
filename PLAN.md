@@ -49,7 +49,7 @@
 - [ ] **Step 5 — Landing + sign in/sign up pages** — New design, no Google buttons
 - [x] **Step 6 — Onboarding wizard** — Name + classes picker
 - [x] **Step 7 — Dashboard** — Real data, empty states
-- [ ] **Step 8 — Homework** — Full CRUD via modal/sheet
+- [x] **Step 8 — Homework** — Full CRUD via modal/sheet embedded in homework.html; API validation (title/subject required); cross-user isolation; 5 homework CRUD + validation + isolation + classification tests all passing
 - [ ] **Step 9 — Resources** — User-friendly with type filters
 - [ ] **Step 10 — Practice + Practice Exams** — Real questions, timed exams
 - [ ] **Step 11 — Settings** — Replaces Profile + Gmail

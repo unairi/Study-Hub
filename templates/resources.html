@@ -1,143 +1,204 @@
 {% extends "base.html" %}
 {% block title %}Resources{% endblock %}
-{% block extra_css %}
-<style>
-    .ib-resources-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-        gap: 20px;
-    }
-    .ib-resource-card {
-        border-left: 4px solid var(--ib-blue);
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-    }
-    .ib-resource-card.group-filtered {
-        border-left-color: var(--ib-blue);
-    }
-    .ib-resource-meta {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin: 6px 0 4px;
-    }
-    .ib-resource-type {
-        padding: 2px 8px;
-        border-radius: 999px;
-        background: var(--ib-gray-100);
-        color: var(--ib-gray-700);
-        font-size: 0.72rem;
-        font-weight: 600;
-    }
-    .ib-resource-link-unavailable {
-        color: var(--ib-gray-500);
-        font-style: italic;
-        text-decoration: line-through;
-        cursor: not-allowed;
-    }
-    .ib-filter-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 14px;
-        border-radius: 999px;
-        border: 1px solid var(--ib-gray-300);
-        background: var(--surface);
-        cursor: pointer;
-        font-size: 0.9rem;
-        font-weight: 500;
-        color: var(--ib-gray-700);
-    }
-    .ib-filter-pill.active {
-        background: var(--ib-blue);
-        color: white;
-        border-color: var(--ib-blue);
-    }
-    .ib-empty-state {
-        text-align: center;
-        padding: 40px 20px;
-        color: var(--ib-gray-500);
-    }
-    .ib-resource-body ul {
-        padding-left: 0;
-        list-style: none;
-        margin: 0;
-    }
-    .ib-resource-body li {
-        margin-bottom: 10px;
-        padding-bottom: 10px;
-        border-bottom: 1px solid var(--ib-gray-100);
-    }
-    .ib-resource-body li:last-child {
-        border-bottom: none;
-        margin-bottom: 0;
-        padding-bottom: 0;
-    }
-</style>
-{% endblock %}
-
 {% block content %}
-<div class="ib-section-header">
-    <h2 class="ib-section-title">Study Resources</h2>
-    <p class="ib-text-muted">Curated materials for IB Diploma Programme success</p>
-</div>
 
-<!-- View toggle + summary -->
-<div class="ib-section-header" style="margin-bottom: 20px;">
-    <span class="ib-tag">{{ subjects|length }} subject class(es) &middot; {{ total_resources }} resource(s) total</span>
-    <div style="display: inline-flex; gap: 8px; margin-top: 8px; flex-wrap: wrap;">
-        <button class="ib-filter-pill {% if show_all %}active{% endif %}" onclick="location.href='/resources?view=all'">All classes</button>
-        <button class="ib-filter-pill {% if not show_all %}active{% endif %}" onclick="location.href='/resources?view=mine'">My classes</button>
+<!-- Header -->
+<section class="sh-section">
+  <div class="sh-container">
+    <div class="sh-section-head">
+      <div>
+        <h2 class="sh-heading-2">Resources</h2>
+        <p class="sh-mono sh-text-muted">Curated study materials for IB Diploma Programme success</p>
+      </div>
+      <div class="sh-view-toggle" role="group" aria-label="Resource scope">
+        <button class="sh-btn sh-btn--ghost sh-btn--sm {% if not show_all %}sh-btn--primary{% endif %}"
+                onclick="setView('mine')">
+          {{ icon('user', size=14) }} My classes
+        </button>
+        <button class="sh-btn sh-btn--ghost sh-btn--sm {% if show_all %}sh-btn--primary{% endif %}"
+                onclick="setView('all')">
+          {{ icon('book-open', size=14) }} All classes
+        </button>
+      </div>
     </div>
-    {% if chosen_classes|length > 0 and not show_all %}
-    <p class="ib-text-muted" style="margin-top: 8px;">Showing your chosen classes:
-        <strong>{{ chosen_classes|join(', ') }}</strong>.
-        Update them on your <a href="/profile" class="ib-text-primary">Profile</a>.
-    </p>
-    {% endif %}
-</div>
+  </div>
+</section>
 
-<div class="ib-grid ib-resources-grid">
-    {% for subject in subjects %}
-    <div class="ib-card ib-resource-card">
-        <div class="ib-card-header">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <h4 class="ib-card-title">{{ subject.name }}</h4>
-                <span class="ib-resource-type">{{ subject.count }} resource{{ 's' if subject.count != 1 else '' }}</span>
-            </div>
-        </div>
-        <div class="ib-card-body ib-resource-body">
-            {% if subject.resources %}
-            <ul>
-                {% for resource in subject.resources %}
-                <li>
-                    {% if resource.is_url %}
-                    <a href="{{ resource.link }}" target="_blank" rel="noopener" class="ib-text-primary" style="text-decoration: none; font-weight: 500; word-break: break-all;">{{ resource.link }}</a>
-                    {% else %}
-                    <span class="ib-resource-link-unavailable">{{ resource.link|default('Resource') }}</span>
-                    <span class="ib-text-muted" style="font-size: 0.75rem; margin-left: 6px;">(link unavailable)</span>
-                    {% endif %}
-                    <br>
-                    <span class="ib-resource-type">{{ resource.type }}</span>
-                    {% if resource.notes %}
-                    <br><span class="ib-text-muted" style="font-size: 0.8rem;">{{ resource.notes }}</span>
-                    {% endif %}
-                </li>
-                {% endfor %}
-            </ul>
-            {% else %}
-            <p class="ib-text-muted" style="font-size: 0.9rem;">No resources listed for this class.</p>
-            {% endif %}
-        </div>
+{% if not chosen_classes and not show_all %}
+<section class="sh-section">
+  <div class="sh-container">
+    <div class="sh-empty">
+      {{ icon('user', size=48) }}
+      <h3 class="sh-empty-title">No classes chosen yet</h3>
+      <p>Pick your IB classes to see their resources here, or browse all classes.</p>
+      <div class="sh-empty-actions">
+        <a href="/settings" class="sh-btn sh-btn--primary">{{ icon('settings', size=16) }} Choose your classes</a>
+        <a href="?view=all" class="sh-btn sh-btn--secondary">{{ icon('compass', size=16) }} Browse all classes</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- Filters: subject chips, type tabs, search -->
+<section class="sh-section">
+  <div class="sh-container">
+    <div class="sh-filter-bar">
+      <!-- Search -->
+      <div class="sh-search">
+        {{ icon('search', size=16) }}
+        <input type="search" id="rs-search" placeholder="Search resources…"
+               value="{{ search }}"
+               oninput="filterResources()">
+      </div>
+
+      <!-- Subject filter -->
+      <div class="sh-chip-group" id="rs-subject-chips">
+        <button class="sh-chip sh-chip--selected" onclick="setSubjectFilter('all', this)">All subjects</button>
+        {% for s in all_subjects %}
+        <button class="sh-chip{% if subject_filter == s.slug %} sh-chip--selected{% endif %}"
+                onclick="setSubjectFilter('{{ s.slug }}', this)">{{ s.name }}</button>
+        {% endfor %}
+      </div>
+
+      <!-- Type tabs -->
+      <div class="sh-tabs" id="rs-type-tabs">
+        <button class="sh-tab{% if not type_filter %} sh-tab--active{% endif %}"
+                onclick="setTypeFilter('', this)">All types</button>
+        {% for rt in resource_types %}
+        <button class="sh-tab{% if type_filter == rt.slug %} sh-tab--active{% endif %}"
+                onclick="setTypeFilter('{{ rt.slug }}', this)">{{ rt.label }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <p class="sh-text-muted sh-text-small">
+      Filter by subject, type, or search. Deep-link to a subject’s past papers:
+      <code>/resources?subject=<slug>#past-papers</code>
+    </p>
+  </div>
+</section>
+
+<!-- Subject sections -->
+<section class="sh-section" aria-labelledby="resources-heading">
+  <div class="sh-container">
+    <h3 class="sh-heading-3" id="resources-heading">Resources by subject</h3>
+
+    {% if subject_sections|length == 0 %}
+    <div class="sh-empty">
+      {{ icon('search', size=48) }}
+      <h3 class="sh-empty-title">No resources found</h3>
+      <p>Try adjusting your filters or switching to “All classes”.</p>
+      <a href="?view=all" class="sh-btn sh-btn--primary">{{ icon('compass', size=16) }} Browse all classes</a>
     </div>
     {% else %}
-    <div class="ib-empty-state" style="grid-column: 1 / -1;">
-        <p>No resources found.</p>
-        {% if chosen_classes|length > 0 %}
-        <p class="ib-text-muted">Try choosing different classes on your Profile, or switch to "All classes".</p>
+
+    {% for section in subject_sections %}
+    <div class="sh-card" id="{{ section.slug }}">
+      <div class="sh-card-head">
+        <div class="sh-section-head">
+          <h4 class="sh-heading-4">
+            {{ section.name }}
+            {% if section.level %}<span class="sh-badge">{{ section.level }}</span>{% endif %}
+          </h4>
+          <span class="sh-resource-count">{{ section.resource_count }} resource{{ 's' if section.resource_count != 1 else '' }}</span>
+        </div>
+      </div>
+      <div class="sh-card-body">
+
+        {% for rt in resource_types %}
+        {% set type_resources = section.by_type.get(rt.slug, []) %}
+        {% if type_resources|length > 0 %}
+        <div class="sh-type-group" id="{{ section.slug }}-{{ rt.slug }}">
+          <h5 class="sh-type-title">{{ icon(rt.icon, size=14) }} {{ rt.label }}</h5>
+          <ul class="sh-resource-list">
+            {% for r in type_resources %}
+            <li class="sh-resource-item">
+              <a href="{{ r.url }}"
+                 class="sh-resource-link{% if not r.url.startswith('http') %} sh-resource-link--unavailable{% endif %}"
+                 target="_blank" rel="noopener"
+                 {% if not r.url.startswith('http') %}aria-disabled="true"{% endif %}>
+                <span class="sh-resource-title">{{ r.title }}</span>
+                {% if r.url.startswith('http') %}
+                <span class="sh-resource-external">{{ icon('external-link', size=12) }} Opens in new tab</span>
+                {% endif %}
+              </a>
+              {% if r.notes %}
+              <p class="sh-resource-notes">{{ r.notes }}</p>
+              {% endif %}
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
         {% endif %}
+        {% endfor %}
+
+      </div>
     </div>
     {% endfor %}
-</div>
+
+    {% endif %}
+  </div>
+</section>
+
+<script>
+// Persist view choice in session via a simple full-page redirect.
+function setView(view) {
+  const url = new URL(window.location);
+  url.searchParams.set('view', view);
+  window.location.href = url.toString();
+}
+
+function setSubjectFilter(slug, btn) {
+  // Update chip selection UI
+  document.querySelectorAll('#rs-subject-chips .sh-chip').forEach(c => {
+    c.classList.toggle('sh-chip--selected', c === btn || (slug === 'all' && c.textContent.trim() === 'All subjects'));
+  });
+  const url = new URL(window.location);
+  url.searchParams.set('subject', slug === 'all' ? '' : slug);
+  url.searchParams.delete('type'); // reset type when subject changes
+  window.location.href = url.toString();
+}
+
+function setTypeFilter(slug, btn) {
+  document.querySelectorAll('#rs-type-tabs .sh-tab').forEach(t => {
+    t.classList.toggle('sh-tab--active', t === btn || (slug === '' && t.textContent.trim() === 'All types'));
+  });
+  const url = new URL(window.location);
+  url.searchParams.set('type', slug);
+  window.location.href = url.toString();
+}
+
+function filterResources() {
+  const term = document.getElementById('rs-search').value.toLowerCase().trim();
+  document.querySelectorAll('.sh-resource-item').forEach(item => {
+    const text = item.textContent.toLowerCase();
+    item.style.display = term ? (text.includes(term) ? '' : 'none') : '';
+  });
+  // Show/hide type groups based on matches
+  document.querySelectorAll('.sh-type-group').forEach(group => {
+    const visible = group.querySelectorAll('.sh-resource-item[style="display: none;"], .sh-resource-item:not([style*="display: none"])');
+    const hasVisible = Array.from(group.children).some(li => li.tagName === 'LI' && li.style.display !== 'none');
+    group.style.display = hasVisible ? '' : 'none';
+  });
+  // Show/hide subject sections based on matches
+  document.querySelectorAll('.sh-card').forEach(card => {
+    const hasVisible = card.querySelector('.sh-resource-item:not([style*="display: none"])');
+    card.style.display = hasVisible ? '' : 'none';
+  });
+}
+
+// Highlight the requested subject from URL query param (deep-link support)
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const subject = params.get('subject');
+  if (subject) {
+    const section = document.getElementById(subject);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      section.classList.add('sh-card--highlight');
+      setTimeout(() => section.classList.remove('sh-card--highlight'), 2000);
+    }
+  }
+});
+</script>
 {% endblock %}

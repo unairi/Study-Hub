@@ -26,6 +26,12 @@ def api_homework():
         return jsonify({'homeworks': [h.to_dict() for h in homeworks], 'count': len(homeworks)})
 
     data = request.get_json() or {}
+    title = (data.get('title') or '').strip()
+    if not title:
+        return jsonify({'error': 'title is required'}), 400
+    subject = (data.get('subject') or '').strip()
+    if not subject:
+        return jsonify({'error': 'subject is required'}), 400
     due_date = None
     if data.get('due_date'):
         try:
@@ -34,8 +40,8 @@ def api_homework():
             due_date = None
     hw = Homework(
         user_id=user_id,
-        title=(data.get('title') or '').strip() or 'Untitled Assignment',
-        subject=(data.get('subject') or '').strip(),
+        title=title,
+        subject=subject,
         level=(data.get('level') or None),
         due_date=due_date,
         status=(data.get('status') or 'pending'),

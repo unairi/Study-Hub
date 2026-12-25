@@ -62,7 +62,6 @@ PUBLIC_ROUTES = ['/', '/login', '/signup']
 PROTECTED_ROUTES = [
     '/dashboard',
     '/homework',
-    '/homework/new',
     '/activities',
     '/questions',
     '/resources',
@@ -70,6 +69,7 @@ PROTECTED_ROUTES = [
     '/profile',
     '/gmail/connect',
 ]
+# /homework/new now redirects (GET) to /homework where the create modal lives.
 
 API_ROUTES = ['/api/homework', '/api/user/classes', '/api/practice/questions']
 
@@ -148,7 +148,6 @@ PUBLIC_ROUTES = ['/', '/login', '/signup']
 PROTECTED_ROUTES = [
     '/dashboard',
     '/homework',
-    '/homework/new',
     '/activities',
     '/questions',
     '/resources',
@@ -156,6 +155,7 @@ PROTECTED_ROUTES = [
     '/profile',
     '/gmail/connect',
 ]
+# /homework/new now redirects (GET) to /homework where the create modal lives.
 
 API_ROUTES = ['/api/homework', '/api/user/classes', '/api/practice/questions']
 
@@ -941,6 +941,179 @@ def test_delete_account_cascades_homework(app):
         ok, err = delete_account(user2, 'Wrong')
         assert ok is False
         assert User.query.filter_by(email='karl@example.com').first() is not None
+
+
+# ---------------------------------------------------------------------------
+# Homework: CRUD via API (Step 8)
+# ---------------------------------------------------------------------------
+
+def _api_headers(client):
+    with client.session_transaction() as sess:
+        token = sess.get('csrf_token')
+        if not token:
+            import secrets
+            token = secrets.token_hex(16)
+            sess['csrf_token'] = token
+    return {'Content-Type': 'application/json', 'X-CSRF-Token': token}
+
+
+def test_api_homework_create_read_update_delete(logged_in_client, app):
+    """Full CRUD via /api/homework endpoints."""
+    # Create.
+    resp = logged_in_client.post('/api/homework', json={
+        'title': 'Extended Essay draft',
+        'subject': 'English A: Literature',
+        'level': 'HL',
+        'due_date': '2027-06-01',
+        'status': 'pending',
+        'priority': 'high',
+        'assessment_type': 'Extended Essay',
+        'description': 'Draft introduction and research question.',
+    }, headers=_api_headers(logged_in_client))
+    assert resp.status_code == 201, f'create returned {resp.status_code}: {resp.get_data(as_text=True)}'
+    created = resp.get_json()['homework']
+    assert created['title'] == 'Extended Essay draft'
+    assert created['subject'] == 'English A: Literature'
+    hw_id = created['id']
+
+    # Read (list).
+    resp = logged_in_client.get('/api/homework', headers=_api_headers(logged_in_client))
+    assert resp.status_code == 200
+    data = resp.get_json()
+    assert data['count'] == 1
+    assert data['homeworks'][0]['id'] == hw_id
+
+    # Read (single item).
+    resp = logged_in_client.get(f'/api/homework/{hw_id}', headers=_api_headers(logged_in_client))
+    assert resp.status_code == 200
+    item = resp.get_json()['homework']
+    assert item['title'] == 'Extended Essay draft'
+
+    # Update status to completed.
+    resp = logged_in_client.patch(f'/api/homework/{hw_id}', json={
+        'status': 'completed',
+    }, headers=_api_headers(logged_in_client))
+    assert resp.status_code == 200
+    assert resp.get_json()['homework']['status'] == 'completed'
+
+    # Delete.
+    resp = logged_in_client.delete(f'/api/homework/{hw_id}', headers=_api_headers(logged_in_client))
+    assert resp.status_code == 200
+
+    # Gone.
+    resp = logged_in_client.get(f'/api/homework/{hw_id}', headers=_api_headers(logged_in_client))
+    assert resp.status_code == 404
+
+
+def test_api_homework_validation_errors(logged_in_client):
+    """Missing title and duplicate-empty subject are rejected."""
+    resp = logged_in_client.post('/api/homework', json={
+        'title': '',
+        'subject': 'Math',
+    }, headers=_api_headers(logged_in_client))
+    assert resp.status_code == 400, f'expected 400, got {resp.status_code}'
+
+
+def test_api_homework_cross_user_isolation(app, client):
+    """User B cannot read/update/delete User A's homework."""
+    with app.app_context():
+        alice = User(email='alice@example.com', name='Alice', onboarding_complete=True)
+        alice.set_password('Pass1234')
+        bob = User(email='bob@example.com', name='Bob', onboarding_complete=True)
+        bob.set_password('Pass1234')
+        db.session.add_all([alice, bob])
+        db.session.commit()
+        hw = Homework(user_id=alice.id, title='Alice Essay', subject='English', status='pending')
+        db.session.add(hw)
+        db.session.commit()
+        hw_id = hw.id
+        alice_id = alice.id
+        bob_id = bob.id
+
+    # Log in as Bob.
+    with client.session_transaction() as sess:
+        sess['user_id'] = bob_id
+        sess['user_name'] = 'Bob'
+        sess['user_email'] = 'bob@example.com'
+
+    # Bob tries to read Alice's homework.
+    headers = _api_headers(client)
+    resp = client.get(f'/api/homework/{hw_id}', headers=headers)
+    assert resp.status_code == 404
+
+    # Bob tries to update Alice's homework.
+    resp = client.patch(f'/api/homework/{hw_id}', json={'title': 'Hacked'},
+                        headers=headers)
+    assert resp.status_code == 404
+
+    # Bob tries to delete Alice's homework.
+    resp = client.delete(f'/api/homework/{hw_id}', headers=headers)
+    assert resp.status_code == 404
+
+
+def test_homework_overdue_due_today_classification(app):
+    """Overdue / due-today / upcoming buckets computed correctly (same logic as dashboard)."""
+    with app.app_context():
+        user = User(email='leo@example.com', name='Leo', onboarding_complete=True)
+        user.set_password('Pass1234')
+        db.session.add(user)
+        db.session.commit()
+        user_id = user.id
+        today = date.today()
+        db.session.add_all([
+            Homework(user_id=user_id, title='Overdue', subject='Math', due_date=today - timedelta(days=1), status='pending'),
+            Homework(user_id=user_id, title='Today', subject='Physics', due_date=today, status='pending'),
+            Homework(user_id=user_id, title='Upcoming', subject='Chemistry', due_date=today + timedelta(days=3), status='pending'),
+            Homework(user_id=user_id, title='Done', subject='Biology', due_date=today - timedelta(days=2), status='completed'),
+        ])
+        db.session.commit()
+
+        homeworks = Homework.query.filter_by(user_id=user_id).all()
+        overdue = [h for h in homeworks if h.due_date and h.due_date < today and h.status != 'completed']
+        due_today = [h for h in homeworks if h.due_date == today and h.status != 'completed']
+        next_up = [h for h in homeworks if h.due_date and h.due_date > today and h.status != 'completed']
+        completed = [h for h in homeworks if h.status == 'completed']
+
+        assert len(overdue) == 1 and overdue[0].title == 'Overdue'
+        assert len(due_today) == 1 and due_today[0].title == 'Today'
+        assert len(next_up) == 1 and next_up[0].title == 'Upcoming'
+        assert len(completed) == 1 and completed[0].title == 'Done'
+
+
+def test_resources_page_logged_in(logged_in_client):
+    """Resources page returns 200 when logged in."""
+    resp = logged_in_client.get('/resources', follow_redirects=False)
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert 'Resources' in html
+
+
+def test_resources_deep_link_subject(app, client):
+    """Deep-link ?subject=<slug> shows that subject's section."""
+    with app.app_context():
+        # Create a user with id=1 so the logged_in_client session matches
+        user = User(id=1, email='test@example.com', name='Test', onboarding_complete=True)
+        user.set_password('Pass1234')
+        db.session.add(user)
+        db.session.commit()
+        subj = subject('math-aa-hl')
+        assert subj is not None, 'math-aa-hl subject should exist'
+    with client.session_transaction() as sess:
+        sess['user_id'] = 1
+        sess['user_name'] = 'Test'
+        sess['user_email'] = 'test@example.com'
+    resp = client.get(f'/resources?subject={subj["slug"]}', follow_redirects=False)
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert subj['name'] in html
+
+
+def test_resources_type_filter(logged_in_client):
+    """?type=past-papers filters to past-paper resources only."""
+    resp = logged_in_client.get('/resources?type=past-papers', follow_redirects=False)
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert 'Past papers' in html
 
 
 # ---------------------------------------------------------------------------

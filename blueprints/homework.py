@@ -83,30 +83,37 @@ def homework():
     )
 
 
-@homework_bp.route('/homework/new', methods=['GET', 'POST'], endpoint='new_homework')
+@homework_bp.route('/homework/new', methods=['GET'], endpoint='new_homework')
 @login_required
 def new_homework():
-    if request.method == 'POST':
-        user_id = session.get('user_id')
-        due_date = None
-        raw_due = (request.form.get('due_date') or '').strip()
-        if raw_due:
-            try:
-                due_date = datetime.strptime(raw_due, '%Y-%m-%d').date()
-            except ValueError:
-                due_date = None
-        hw = Homework(
-            user_id=user_id,
-            title=(request.form.get('title') or '').strip() or 'Untitled Assignment',
-            subject=(request.form.get('subject') or '').strip(),
-            level=(request.form.get('level') or None),
-            due_date=due_date,
-            status=(request.form.get('status') or 'pending'),
-            description=(request.form.get('description') or '').strip(),
-            priority=(request.form.get('priority') or 'medium'),
-            assessment_type=(request.form.get('assessment-type') or request.form.get('assessment_type') or '').strip(),
-        )
-        db.session.add(hw)
-        db.session.commit()
-        return redirect(url_for('homework.homework'))
-    return render_template('new_homework.html', active_page='homework')
+    # The create/edit flow now happens via the modal sheet embedded in
+    # /homework. GET just lands there so the "Add homework" button works.
+    return redirect(url_for('homework.homework'))
+
+
+@homework_bp.route('/homework/create', methods=['POST'], endpoint='homework_create')
+@login_required
+def homework_create():
+    """Create a new homework item (called from the modal sheet)."""
+    user_id = session.get('user_id')
+    due_date = None
+    raw_due = (request.form.get('due_date') or '').strip()
+    if raw_due:
+        try:
+            due_date = datetime.strptime(raw_due, '%Y-%m-%d').date()
+        except ValueError:
+            due_date = None
+    hw = Homework(
+        user_id=user_id,
+        title=(request.form.get('title') or '').strip() or 'Untitled Assignment',
+        subject=(request.form.get('subject') or '').strip(),
+        level=(request.form.get('level') or None),
+        due_date=due_date,
+        status=(request.form.get('status') or 'pending'),
+        description=(request.form.get('description') or '').strip(),
+        priority=(request.form.get('priority') or 'medium'),
+        assessment_type=(request.form.get('assessment-type') or request.form.get('assessment_type') or '').strip(),
+    )
+    db.session.add(hw)
+    db.session.commit()
+    return redirect(url_for('homework.homework'))

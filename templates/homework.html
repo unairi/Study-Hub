@@ -1,303 +1,307 @@
 {% extends "base.html" %}
 {% block title %}Homework{% endblock %}
-{% block extra_css %}
-<style>
-    .ib-homework-filters {
-        display: flex;
-        gap: 10px;
-        margin-bottom: 24px;
-        flex-wrap: wrap;
-        align-items: center;
-    }
-    .ib-filter-btn {
-        padding: 9px 18px;
-        border-radius: 999px;
-        border: 1px solid var(--ib-gray-300);
-        background: var(--surface);
-        cursor: pointer;
-        transition: all 0.2s ease;
-        font-size: 0.9rem;
-        font-weight: 500;
-        color: var(--ib-gray-700);
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        box-shadow: var(--ib-shadow-sm);
-    }
-    .ib-filter-btn:hover {
-        border-color: var(--ib-light-blue);
-        color: var(--ib-blue);
-        transform: translateY(-1px);
-    }
-    .ib-filter-btn.active {
-        background: linear-gradient(135deg, var(--ib-blue) 0%, var(--ib-light-blue) 100%);
-        color: white;
-        border-color: var(--ib-blue);
-        box-shadow: var(--ib-shadow-md);
-    }
-    .ib-homework-list {
-        display: flex;
-        flex-direction: column;
-        gap: 18px;
-    }
-    .ib-homework-card {
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .ib-homework-card:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--ib-shadow-md);
-    }
-    .ib-status-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 5px 12px;
-        border-radius: 999px;
-        font-size: 0.78rem;
-        font-weight: 600;
-        text-transform: capitalize;
-        letter-spacing: 0.3px;
-    }
-    .ib-status-badge::before {
-        content: '';
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: currentColor;
-    }
-    .ib-homework-meta-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-        margin-top: 16px;
-        padding: 14px 16px;
-        background: var(--ib-gray-100);
-        border-radius: var(--ib-border-radius);
-    }
-    .ib-homework-meta-grid div {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-    }
-    .ib-homework-meta-grid strong {
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: var(--ib-gray-500);
-        font-weight: 600;
-    }
-    .ib-homework-meta-grid span {
-        font-size: 0.95rem;
-        color: var(--ib-gray-800);
-        font-weight: 500;
-    }
-    .ib-progress-label {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 6px;
-        font-size: 0.85rem;
-        color: var(--ib-gray-600);
-    }
-    .ib-card-footer-actions {
-        display: flex;
-        gap: 10px;
-        justify-content: flex-end;
-        flex-wrap: wrap;
-    }
-    @media (max-width: 768px) {
-        .ib-homework-meta-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-    
-    /* Progressive Disclosure Styles */
-    .ib-homework-details {
-        overflow: hidden;
-        transition: max-height 0.3s ease-out, opacity 0.3s ease;
-        max-height: 0;
-        opacity: 0;
-    }
-    
-    .ib-homework-details.expanded {
-        max-height: 500px;
-        opacity: 1;
-    }
-    
-    .ib-details-toggle {
-        width: 100%;
-        padding: 8px 12px;
-        border: none;
-        background: var(--ib-gray-50);
-        color: var(--ib-gray-600);
-        font-size: 0.85rem;
-        cursor: pointer;
-        text-align: left;
-        border-radius: 6px;
-        margin-top: 10px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        transition: background 0.2s ease;
-    }
-    
-    .ib-details-toggle:hover {
-        background: var(--ib-gray-100);
-        color: var(--ib-gray-800);
-    }
-    
-    .ib-details-toggle.ib-expanded {
-        background: var(--ib-blue);
-        color: white;
-    }
-    
-    .ib-details-toggle.ib-expanded::after {
-        transform: rotate(180deg);
-    }
-    
-    .ib-details-toggle::after {
-        content: '▼';
-        font-size: 0.6rem;
-        transition: transform 0.2s ease;
-    }
-</style>
-{% endblock %}
-
 {% block content %}
-<div class="ib-section-header">
-    <h2 class="ib-section-title">Homework & Assignments</h2>
-    <p class="ib-text-muted">Manage all your IB coursework and assessments</p>
-</div>
 
-<!-- Filter Buttons -->
-<div class="ib-homework-filters">
-    <button class="ib-filter-btn active" data-filter="all">All <span class="ib-filter-count">12</span></button>
-    <button class="ib-filter-btn" data-filter="overdue">Overdue <span class="ib-filter-count">2</span></button>
-    <button class="ib-filter-btn" data-filter="due-today">Due Today <span class="ib-filter-count">1</span></button>
-    <button class="ib-filter-btn" data-filter="due-soon">Due Soon <span class="ib-filter-count">4</span></button>
-    <button class="ib-filter-btn" data-filter="not-started">Not Started <span class="ib-filter-count">5</span></button>
-</div>
+<!-- Header -->
+<section class="sh-section">
+  <div class="sh-container">
+    <div class="sh-section-head">
+      <div>
+        <h2 class="sh-heading-2">Homework &amp; Assignments</h2>
+        <p class="sh-mono sh-text-muted">Manage all your IB coursework and assessments</p>
+      </div>
+      <button class="sh-btn sh-btn--primary sh-btn--sm" onclick="openHomeworkModal()">
+        {{ icon('plus', size=16) }} Add homework
+      </button>
+    </div>
+  </div>
+</section>
 
-<!-- Homework Cards -->
-<div class="ib-homework-list">
-    {% for homework in homeworks %}
-    <div class="ib-card ib-homework-card {% if homework.status == 'overdue' %}overdue{% elif homework.status == 'due_today' %}due-today{% elif homework.status == 'due_soon' %}due-soon{% endif %}" id="hw-{{ homework.id }}">
-        <div class="ib-card-header">
-            <div class="ib-grid ib-grid-2" style="align-items: center;">
-                <div>
-                    <h4 class="ib-card-title">{{ homework.title }}</h4>
-                    <p class="ib-card-subtitle ib-text-muted">
-                        {{ homework.subject }} • {{ homework.assessment_type }} • HL/SL
-                    </p>
-                </div>
-                <div style="text-align: right;">
-                    <span class="ib-status-badge ib-status-{{ homework.status.replace('_', '-') }}">{{ homework.status.replace('_', ' ') }}</span>
-                </div>
-            </div>
-        </div>
-        <div class="ib-card-body">
-            <p>{{ homework.description }}</p>
+<!-- Subject filter chips -->
+<section class="sh-section">
+  <div class="sh-container">
+    <div class="sh-chip-group" id="subject-filter-group">
+      <button class="sh-chip sh-chip--selected" data-subject="all">All subjects</button>
+    </div>
+    <p class="sh-text-muted sh-text-small">Filter by subject &mdash; chips populate from your classes</p>
+  </div>
+</section>
 
-            <div class="ib-homework-meta-grid">
-                <div>
-                    <strong>Due Date</strong>
-                    <span>{{ homework.due_date }}</span>
-                </div>
-                <div>
-                    <strong>Subject</strong>
-                    <span>{{ homework.subject }}</span>
-                </div>
-                <div>
-                    <strong>Assessment Type</strong>
-                    <span>{{ homework.assessment_type }}</span>
-                </div>
-            </div>
-            
-            <!-- Progressive Disclosure -->
-            <button class="ib-details-toggle" onclick="toggleDetails('{{ homework.id }}')">
-                Show Details ▼
-                <span class="ib-details-icon">▼</span>
-            </button>
-            
-            <div class="ib-homework-details" id="details-{{ homework.id }}">
-                <p><strong>Subject:</strong> {{ homework.subject }}</p>
-                <p><strong>Type:</strong> {{ homework.assessment_type }}</p>
-                <p><strong>Progress:</strong> {{ homework.progress }}%</p>
-                <p><strong>Priority:</strong> {{ homework.priority|default('Normal') }}</p>
-            </div>
+<!-- Homework groups: Overdue / Due today / Upcoming / No date / Completed -->
+<section class="sh-section" aria-labelledby="homework-groups-heading">
+  <div class="sh-container">
+    <h3 class="sh-heading-3" id="homework-groups-heading">Your assignments</h3>
+
+    {% set groups = [
+      ('overdue', 'Overdue'),
+      ('due_today', 'Due today'),
+      ('next_up', 'Upcoming'),
+      ('no_date', 'No due date'),
+      ('completed', 'Completed'),
+    ] %}
+
+    {% for group_key, group_label in groups %}
+    {% set items = [] %}
+    {% for hw in homeworks %}
+      {% set due = hw.due_date %}
+      {% set status = hw.status %}
+      {% set in_group = false %}
+      {% if group_key == 'overdue' and due and due < today and status != 'completed' %}
+        {% set _ = items.append(hw) %}
+      {% elif group_key == 'due_today' and due == today and status != 'completed' %}
+        {% set _ = items.append(hw) %}
+      {% elif group_key == 'next_up' and due and due > today and status != 'completed' %}
+        {% set _ = items.append(hw) %}
+      {% elif group_key == 'no_date' and due is none and status != 'completed' %}
+        {% set _ = items.append(hw) %}
+      {% elif group_key == 'completed' and status == 'completed' %}
+        {% set _ = items.append(hw) %}
+      {% endif %}
+    {% endfor %}
+
+    <div class="sh-card">
+      <div class="sh-card-head">
+        <h4 class="sh-heading-4">{{ group_label }} <span class="sh-badge">{{ items|length }}</span></h4>
+      </div>
+      <div class="sh-card-body">
+        {% if items|length == 0 %}
+        <div class="sh-empty sh-empty--small">
+          {{ icon('notebook', size=24) }}
+          <p class="sh-empty-title">None</p>
         </div>
-        <div class="ib-card-footer">
-            <div class="ib-grid ib-grid-2" style="align-items: center;">
-                <div>
-                    <div class="ib-progress-label">
-                        <span>Progress</span>
-                        <span>{{ homework.progress }}%</span>
-                    </div>
-                    <span class="ib-progress">
-                        <div class="ib-progress-bar {% if homework.progress >= 50 %}success{% elif homework.progress >= 25 %}warning{% endif %}" style="width: {{ homework.progress }}%"></div>
-                    </span>
-                </div>
-                <div class="ib-card-footer-actions">
-                    <button class="ib-btn ib-btn-outline ib-btn-small ib-btn-mark-complete" data-id="{{ homework.id }}">Mark as Complete</button>
-                    <button class="ib-btn ib-btn-primary ib-btn-small">View Details</button>
-                </div>
+        {% else %}
+        <ul class="sh-list">
+          {% for hw in items %}
+          <li class="sh-list-item" id="hw-{{ hw.id }}">
+            <div class="sh-list-item-main">
+              <a href="/homework" class="sh-item-title">{{ hw.title }}</a>
+              <span class="sh-item-meta">
+                {{ hw.subject }} {% if hw.assessment_type %} &middot; {{ hw.assessment_type }}{% endif %}
+                {% if hw.due_date %} &middot; Due {{ hw.due_date }}{% endif %}
+              </span>
             </div>
-        </div>
+            <div class="sh-list-item-actions">
+              <span class="sh-badge sh-badge--{{ 'danger' if hw.status=='overdue' else 'primary' if hw.status=='pending' else 'success' }}">{{ hw.status.replace('_', ' ') }}</span>
+              <button class="sh-btn sh-btn--ghost sh-btn--sm" onclick="openHomeworkModal({{ hw.id }})">
+                {{ icon('pencil', size=14) }}
+              </button>
+              <button class="sh-btn sh-btn--danger sh-btn--sm" onclick="deleteHomework({{ hw.id }})">
+                {{ icon('trash', size=14) }}
+              </button>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
     </div>
     {% endfor %}
-</div>
 
-<!-- IB-Specific Homework Info -->
-<div class="ib-card" style="margin-top: 30px;">
-    <div class="ib-card-header">
-        <h3 class="ib-card-title">📚 IB Homework Resources</h3>
-    </div>
-    <div class="ib-card-body">
-        <p class="ib-text-muted">Use these resources to support your IB assignments:</p>
-        <ul style="margin-left: 20px; margin-top: 10px;">
-            <li><strong>Extended Essay</strong> - Check the Resources section for EE guides and examples</li>
-            <li><strong>Internal Assessments (IA)</strong> - Subject-specific IA criteria and samples</li>
-            <li><strong>Theory of Knowledge (TOK)</strong> - TOK essay prompts and exhibition guidance</li>
-            <li><strong>Electives</strong> - Group 3 and Group 4 subject resources</li>
-        </ul>
-    </div>
-</div>
-
-    <script>
-    document.querySelectorAll('.ib-btn-mark-complete').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var id = btn.getAttribute('data-id');
-            fetch('/api/homework/' + id, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ status: 'completed' })
-            }).then(function (resp) {
-                if (resp.ok) {
-                    btn.textContent = 'Completed';
-                    btn.disabled = true;
-                    window.location.reload();
-                }
-            });
-        });
-    });
-    </script>
+  </div>
+</section>
 
 {% endblock %}
 
+{% block extra_js %}
 <script>
-function toggleDetails(homeworkId) {
-    const detailsDiv = document.getElementById('details-' + homeworkId);
-    const toggleBtn = document.querySelector(`[onclick*="toggleDetails('${homeworkId}')"]`);
-    const icon = toggleBtn.querySelector('.ib-details-icon');
-    
-    if (detailsDiv.classList.contains('expanded')) {
-        detailsDiv.classList.remove('expanded');
-        if (icon) icon.textContent = '▼';
-        if (toggleBtn) toggleBtn.textContent = 'Show Details ▼';
-    } else {
-        detailsDiv.classList.add('expanded');
-        if (icon) icon.textContent = '▲';
-        if (toggleBtn) toggleBtn.textContent = 'Hide Details ▲';
-    }
+// Open the create/edit homework modal (sheet).
+// id = null for create; an integer for edit.
+function openHomeworkModal(id) {
+  const modal = document.getElementById('homework-modal');
+  const form = document.getElementById('homework-form');
+  const title = document.getElementById('hm-title');
+  const subject = document.getElementById('hm-subject');
+  const level = document.getElementById('hm-level');
+  const due_date = document.getElementById('hm-due-date');
+  const status = document.getElementById('hm-status');
+  const priority = document.getElementById('hm-priority');
+  const assessment_type = document.getElementById('hm-assessment-type');
+  const description = document.getElementById('hm-description');
+  const modalTitle = document.getElementById('hm-modal-title');
+  const hwId = document.getElementById('hm-id');
+
+  modalTitle.textContent = id ? 'Edit homework' : 'Add homework';
+  hwId.value = id || '';
+  form.reset();
+  title.value = '';
+  subject.value = '';
+  level.value = '';
+  due_date.value = '';
+  status.value = 'pending';
+  priority.value = 'medium';
+  assessment_type.value = '';
+  description.value = '';
+
+  if (id) {
+    fetch('/api/homework/' + id, {
+      headers: { 'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content }
+    })
+      .then(r => r.json())
+      .then(data => {
+        const hw = data.homework;
+        title.value = hw.title || '';
+        subject.value = hw.subject || '';
+        level.value = hw.level || '';
+        due_date.value = hw.due_date || '';
+        status.value = hw.status || 'pending';
+        priority.value = hw.priority || 'medium';
+        assessment_type.value = hw.assessment_type || '';
+        description.value = hw.description || '';
+      });
+  }
+
+  modal.classList.add('sh-modal--open');
+  modal.setAttribute('aria-hidden', 'false');
+  title.focus();
 }
+
+// Close the homework modal.
+function closeHomeworkModal() {
+  const modal = document.getElementById('homework-modal');
+  modal.classList.remove('sh-modal--open');
+  modal.setAttribute('aria-hidden', 'true');
+}
+
+// Save homework (create or update).
+function saveHomework(event) {
+  event.preventDefault();
+  const hwId = document.getElementById('hm-id').value;
+  const title = document.getElementById('hm-title').value.trim();
+  const subject = document.getElementById('hm-subject').value.trim();
+  const level = document.getElementById('hm-level').value.trim();
+  const due_date = document.getElementById('hm-due-date').value;
+  const status = document.getElementById('hm-status').value;
+  const priority = document.getElementById('hm-priority').value;
+  const assessment_type = document.getElementById('hm-assessment-type').value.trim();
+  const description = document.getElementById('hm-description').value.trim();
+
+  if (!title) {
+    alert('Please enter a title.');
+    return;
+  }
+  if (!subject) {
+    alert('Please select or enter a subject.');
+    return;
+  }
+
+  const payload = {
+    title, subject, level, due_date, status, priority,
+    assessment_type, description,
+  };
+
+  const url = hwId ? '/api/homework/' + hwId : '/api/homework';
+  const method = hwId ? 'PATCH' : 'POST';
+
+  fetch(url, {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
+    },
+    body: JSON.stringify(payload),
+  })
+    .then(r => {
+      if (!r.ok) throw new Error('Save failed');
+      return r.json();
+    })
+    .then(() => {
+      closeHomeworkModal();
+      window.location.reload();
+    })
+    .catch(err => alert(err.message));
+}
+
+// Delete homework with confirmation.
+function deleteHomework(id) {
+  if (!confirm('Delete this homework?')) return;
+  fetch('/api/homework/' + id, {
+    method: 'DELETE',
+    headers: {
+      'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
+    },
+  })
+    .then(r => {
+      if (!r.ok) throw new Error('Delete failed');
+      window.location.reload();
+    })
+    .catch(err => alert(err.message));
+}
+
+// Mark homework complete / reopen.
+function toggleHomeworkStatus(id, newStatus) {
+  fetch('/api/homework/' + id, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').content,
+    },
+    body: JSON.stringify({ status: newStatus }),
+  })
+    .then(r => {
+      if (!r.ok) throw new Error('Update failed');
+      window.location.reload();
+    })
+    .catch(err => alert(err.message));
+}
+
+// Build subject filter chips from rendered homework items.
+function buildSubjectChips() {
+  const group = document.getElementById('subject-filter-group');
+  const seen = new Set(['all']);
+  document.querySelectorAll('.sh-list-item').forEach(li => {
+    const meta = li.querySelector('.sh-item-meta');
+    if (!meta) return;
+    const subject = meta.textContent.split(' &middot; ')[0].trim();
+    if (subject && !seen.has(subject)) {
+      seen.add(subject);
+      const chip = document.createElement('button');
+      chip.className = 'sh-chip';
+      chip.dataset.subject = subject;
+      chip.textContent = subject;
+      chip.onclick = () => filterBySubject(subject);
+      group.appendChild(chip);
+    }
+  });
+}
+
+function filterBySubject(subject) {
+  document.querySelectorAll('.sh-chip').forEach(c => {
+    c.classList.toggle('sh-chip--selected', c.dataset.subject === subject);
+  });
+  document.querySelectorAll('.sh-list-item').forEach(li => {
+    const meta = li.querySelector('.sh-item-meta');
+    const match = subject === 'all' || (meta && meta.textContent.includes(subject));
+    li.style.display = match ? '' : 'none';
+  });
+}
+
+// Toggle homework status from the list (complete / reopen).
+function setupStatusToggles() {
+  document.querySelectorAll('.sh-list-item').forEach(li => {
+    const badge = li.querySelector('.sh-badge');
+    if (!badge) return;
+    const id = li.id.replace('hw-', '');
+    const isCompleted = badge.textContent.trim().toLowerCase() === 'completed';
+    badge.style.cursor = 'pointer';
+    badge.title = isCompleted ? 'Mark as pending' : 'Mark as complete';
+    badge.onclick = () => toggleHomeworkStatus(id, isCompleted ? 'pending' : 'completed');
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('homework-form');
+  if (form) form.addEventListener('submit', saveHomework);
+
+  document.getElementById('homework-modal-close').addEventListener('click', closeHomeworkModal);
+  document.getElementById('homework-modal-cancel').addEventListener('click', closeHomeworkModal);
+
+  // Close modal when clicking outside.
+  document.getElementById('homework-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'homework-modal') closeHomeworkModal();
+  });
+
+  buildSubjectChips();
+  setupStatusToggles();
+});
 </script>
+{% endblock %}
