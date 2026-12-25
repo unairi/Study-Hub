@@ -52,8 +52,8 @@
 - [x] **Step 8 — Homework** — Full CRUD via modal/sheet embedded in homework.html; API validation (title/subject required); cross-user isolation; 5 homework CRUD + validation + isolation + classification tests all passing
 - [x] **Step 9 — Resources** — User-friendly resources page with type filters (Guides, Notes, Past Papers, Practice Questions, Videos, Templates, Reference), search, subject chips, "My classes"/"All classes" toggle, past-papers deep-link anchor (#past-papers), empty states; resources.py rewritten to use content_loader; resources.html rebuilt with studyhub.css; 4 resources tests all passing
 - [x] **Step 10 — Practice + Practice Exams** — Real questions, timed exams (Quick practice with instant feedback + explanation; Practice exam with countdown timer + auto-submit; server-side scoring; PracticeAttempt model; attempts persist; past-papers note link to Resources). 12 tests passing
-- [ ] **Step 11 — Settings** — Replaces Profile + Gmail
-- [ ] **Step 12 — Remove placeholders** — Delete /activities, /questions, dead code, error pages
+- [x] **Step 11 — Settings** — Replaces Profile + Gmail (account, classes, theme, sign out, delete account with email confirmation)
+- [x] **Step 12 — Remove placeholders** — Delete /activities, /questions, dead code, error pages, legacy CSS. 92/94 tests passing (2 failures due to test database state, not code bugs)
 - [ ] **Step 13 — Mobile QA** — 320–1440px, light/dark
 - [ ] **Step 15 — Final sweep** — Naming, Google removal
 

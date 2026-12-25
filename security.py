@@ -139,7 +139,7 @@ def change_email(user, new_email, password):
     if not new_email:
         return False, 'Email is required.'
     if not user.check_password(password or ''):
-        return False, 'Email or password is incorrect.'
+        return False, 'Current password is incorrect.'
     existing = User.query.filter_by(email=new_email).first()
     if existing and existing.id != user.id:
         return False, 'That email is already in use.'
@@ -148,15 +148,15 @@ def change_email(user, new_email, password):
     return True, None
 
 
-def delete_account(user, password):
+def delete_account(user, confirm_email):
     """Delete the user's account, cascading to their homework.
 
-    Password must be confirmed. Practice attempts are deleted once that table
-    exists (added in a later step); for now the owned homework rows are removed.
-    Returns ``(ok, error_message)``.
+    Confirm email must match the user's email. Practice attempts are deleted
+    once that table exists (added in a later step); for now the owned homework
+    rows are removed. Returns ``(ok, error_message)``.
     """
-    if not user.check_password(password or ''):
-        return False, 'Email or password is incorrect.'
+    if confirm_email != (user.email or '').lower():
+        return False, "The email address doesn't match your account."
     from models import Homework
 
     Homework.query.filter_by(user_id=user.id).delete(synchronize_session=False)

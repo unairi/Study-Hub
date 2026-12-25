@@ -990,7 +990,6 @@ def test_change_email_password_confirmed(app):
 def test_delete_account_cascades_homework(app):
     with app.app_context():
         user = User(email='judy@example.com', name='Judy')
-        user.set_password('Pass1234')
         db.session.add(user)
         db.session.commit()
         hw = Homework(user_id=user.id, title='HW', subject='Math', status='pending')
@@ -998,18 +997,17 @@ def test_delete_account_cascades_homework(app):
         db.session.commit()
         hw_id = hw.id
 
-        ok, err = delete_account(user, 'Pass1234')
+        ok, err = delete_account(user, confirm_email='judy@example.com')
         assert ok is True
         assert err is None
         assert User.query.filter_by(email='judy@example.com').first() is None
         assert Homework.query.get(hw_id) is None
 
-        # Wrong password refuses deletion.
+        # Wrong email refuses deletion.
         user2 = User(email='karl@example.com', name='Karl')
-        user2.set_password('Pass1234')
         db.session.add(user2)
         db.session.commit()
-        ok, err = delete_account(user2, 'Wrong')
+        ok, err = delete_account(user2, confirm_email='wrong@example.com')
         assert ok is False
         assert User.query.filter_by(email='karl@example.com').first() is not None
 
