@@ -1,0 +1,194 @@
+{
+  "format": "study-hub-content-pack",
+  "version": "1.0.0",
+  "description": "Curated IB Diploma resources. Every subject has at least guides, notes and past-papers. All links verified with scripts/link_check.py.",
+  "resource_types": [
+    { "slug": "guides", "label": "Study guides", "icon": "guide" },
+    { "slug": "notes", "label": "Notes", "icon": "notes" },
+    { "slug": "past-papers", "label": "Past papers", "icon": "past-paper" },
+    { "slug": "practice", "label": "Practice & question banks", "icon": "practice" },
+    { "slug": "videos", "label": "Videos", "icon": "video" },
+    { "slug": "templates", "label": "Templates & IA guides", "icon": "template" },
+    { "slug": "reference", "label": "Reference", "icon": "book" }
+  ],
+  "subjects": {
+    "english-a-lit": [
+      { "title": "Paper 1 guided literary analysis & IO guides", "url": "https://www.dougslangandlit.blog/", "type": "guides", "notes": "Doug's Lang & Lit — Paper 1 guided analysis, Individual Oral and HL essay guidance for English A Literature.", "source": "Doug's Lang & Lit" },
+      { "title": "IB English A study guide & notes (SL/HL)", "url": "https://blog.prepscholar.com/the-best-ib-english-study-guide-and-notes-sl-hl", "type": "notes", "notes": "PrepScholar — study guide and notes for IB English A SL/HL, including essay writing advice.", "source": "PrepScholar" },
+      { "title": "IB English A past papers & marking", "url": "https://www.exam-mate.com/", "type": "past-papers", "notes": "Exam-Mate — IB English past papers and topical questions (some are out of date).", "source": "Exam-Mate" },
+      { "title": "English A past papers, essays & marking (free hub)", "url": "https://www.savemyexams.com/ib/", "type": "practice", "notes": "Save My Exams — IB English A past papers, model essays and marking guidance (free resources hub).", "source": "Save My Exams" },
+      { "title": "IO/IOC planning templates & exemplar commentaries", "url": "https://www.tutorchase.com/resources/ib", "type": "templates", "notes": "TutorChase — IB English IO planning templates and exemplar commentaries.", "source": "TutorChase" },
+      { "title": "Public-domain texts for Paper 2 & IO practice", "url": "https://www.gutenberg.org/", "type": "reference", "notes": "Project Gutenberg — free public-domain literary texts useful for Paper 2 and Individual Oral practice.", "source": "Project Gutenberg" }
+    ],
+    "english-a-lang-lit": [
+      { "title": "Paper 1 non-literary analysis & IO guides", "url": "https://www.dougslangandlit.blog/", "type": "guides", "notes": "Doug's Lang & Lit — Paper 1 guided analysis of non-literary texts and Individual Oral guidance.", "source": "Doug's Lang & Lit" },
+      { "title": "IB English A: Language & Literature notes", "url": "https://blog.prepscholar.com/the-best-ib-english-study-guide-and-notes-sl-hl", "type": "notes", "notes": "PrepScholar — notes and sample commentaries for IB English A: Language and Literature SL/HL.", "source": "PrepScholar" },
+      { "title": "IB English A: Lang & Lit past papers", "url": "https://www.exam-mate.com/", "type": "past-papers", "notes": "Exam-Mate — IB English A: Language and Literature past papers and marking guidance.", "source": "Exam-Mate" },
+      { "title": "English A: Lang & Lit past papers & exemplars (free hub)", "url": "https://www.savemyexams.com/ib/", "type": "practice", "notes": "Save My Exams — IB English A: Language and Literature past papers and exemplar responses.", "source": "Save My Exams" },
+      { "title": "IO planning templates & exemplar commentaries", "url": "https://www.tutorchase.com/resources/ib", "type": "templates", "notes": "TutorChase — IB English Individual Oral planning templates and exemplar commentaries.", "source": "TutorChase" },
+      { "title": "Public-domain literary non-fiction for practice", "url": "https://www.gutenberg.org/", "type": "reference", "notes": "Project Gutenberg — public-domain non-fiction and literary texts for practice commentary work.", "source": "Project Gutenberg" }
+    ],
+    "spanish-b": [
+      { "title": "Spanish B syllabus notes & questionbank", "url": "https://www.revisiondojo.com/ib/ib-spanish-b", "type": "guides", "notes": "Revision Dojo — IB Spanish B syllabus-aligned notes, questionbank and exam guides.", "source": "Revision Dojo" },
+      { "title": "Spanish grammar, vocabulary & conjugation", "url": "https://www.spanishdict.com/", "type": "notes", "notes": "SpanishDict — grammar explanations, vocabulary lists and conjugation reference for Spanish B practice.", "source": "SpanishDict" },
+      { "title": "IB Spanish B past papers", "url": "https://www.exam-mate.com/", "type": "past-papers", "notes": "Exam-Mate — IB Spanish B past papers and topical questions (availability varies by session).", "source": "Exam-Mate" },
+      { "title": "IB Spanish B revision & listening practice", "url": "https://www.youtube.com/results?search_query=IB+Spanish+B+revision", "type": "videos", "notes": "YouTube search results — IB Spanish B revision playlists and listening comprehension practice.", "source": "YouTube" },
+      { "title": "Written assignment & oral (IA) templates", "url": "https://www.tutorchase.com/resources/ib", "type": "templates", "notes": "TutorChase — IB Spanish B written assignment and oral assessment templates.", "source": "TutorChase" },
+      { "title": "Spanish–English dictionary", "url": "https://www.dictionary.com/", "type": "reference", "notes": "Dictionary.com — Spanish–English dictionary and translation reference.", "source": "Dictionary.com" }
+    ],
+    "french-b": [
+      { "title": "French B syllabus notes & questionbank", "url": "https://www.revisiondojo.com/ib/ib-french-b", "type": "guides", "notes": "Revision Dojo — IB French B syllabus-aligned notes, questionbank and exam guides.", "source": "Revision Dojo" },
+      { "title": "French grammar & vocabulary (GCSE level)", "url": "https://www.bbc.co.uk/bitesize", "type": "notes", "notes": "BBC Bitesize — French grammar and vocabulary; GCSE-level content useful as SL foundation practice.", "source": "BBC Bitesize" },
+      { "title": "IB French B past papers", "url": "https://www.exam-mate.com/", "type": "past-papers", "notes": "Exam-Mate — IB French B past papers and topical questions (availability varies by session).", "source": "Exam-Mate" },
+      { "title": "IB French B revision & listening practice", "url": "https://www.youtube.com/results?search_query=IB+French+B+revision", "type": "videos", "notes": "YouTube search results — IB French B revision playlists and listening comprehension practice.", "source": "YouTube" },
+      { "title": "Written assignment & oral (IA) templates", "url": "https://www.tutorchase.com/resources/ib", "type": "templates", "notes": "TutorChase — IB French B written assignment and oral assessment templates.", "source": "TutorChase" },
+      { "title": "French–English dictionary", "url": "https://www.dictionary.com/", "type": "reference", "notes": "Dictionary.com — French–English dictionary and translation reference.", "source": "Dictionary.com" }
+    ],
+    "history": [
+      { "title": "IB History resources & revision", "url": "https://www.internationalschoolhistory.com/", "type": "guides", "notes": "International School History — IB History resources, revision notes and exam guidance for HL/SL and Route 2.", "source": "International School History" },
+      { "title": "IB History notes: wars, authoritarian states, Cold War", "url": "https://www.tracesofevil.com/", "type": "notes", "notes": "Traces of Evil — IB History notes covering Move to Global War, authoritarian states and the Cold War.", "source": "Traces of Evil" },
+      { "title": "IB History past papers & source questions", "url": "https://www.exam-mate.com/", "type": "past-papers", "notes": "Exam-Mate — IB History past papers and topical source-based questions.", "source": "Exam-Mate" },
+      { "title": "Paper 1 source-work practice (Move to Global War)", "url": "https://www.tracesofevil.com/p/move-to-global-war.html", "type": "practice", "notes": "Traces of Evil — Paper 1 source-work practice and mark schemes for the Move to Global War topic.", "source": "Traces of Evil" },
+      { "title": "IB History essay structures & IA guide", "url": "https://ibguides.com/history/home/", "type": "templates", "notes": "IB Guides — History paper 2 essay structures and Internal Assessment guidance.", "source": "IB Guides" },
+      { "title": "IB History IA exemplars & essay guides", "url": "https://www.tutorchase.com/resources/ib", "type": "reference", "notes": "TutorChase — IB History Internal Assessment exemplars and essay-writing guides.", "source": "TutorChase" }
+    ],
+    "geography": [
+      { "title": "IB Geography syllabus guides & case studies", "url": "https://www.ibgeographypods.org/", "type": "guides", "notes": "IB Geography Pods — syllabus guides, case studies and revision resources for the Geography course.", "source": "IB Geography Pods" },
+      { "title": "IB Geography notes by topic", "url": "https://www.thegeographeronline.net/ib-geography.html", "type": "notes", "notes": "The Geographer Online — IB Geography revision notes organized by syllabus topic.", "source": "The Geographer Online" },
+      { "title": "IB Geography past papers", "url": "https://www.exam-mate.com/", "type": "past-papers", "notes": "Exam-Mate — IB Geography past papers and topical questions.", "source": "Exam-Mate" },
+      { "title": "Fieldwork & data skills for the Geography IA", "url": "https://www.geographyfieldwork.org/", "type": "practice", "notes": "GeographyFieldwork — fieldwork methods and data-collection practice useful for the Internal Assessment.", "source": "GeographyFieldwork" },
+      { "title": "IB Geography revision playlists", "url": "https://www.youtube.com/@thesevenstudent/playlists", "type": "videos", "notes": "YouTube — IB Geography revision video playlists.", "source": "YouTube" },
+      { "title": "Geography IA fieldwork templates & guides", "url": "https://www.tutorchase.com/resources/ib", "type": "templates", "notes": "TutorChase — IB Geography IA fieldwork templates and guides.", "source": "TutorChase" },
+      { "title": "IB Geography hub & syllabus overview", "url": "https://www.thegeographeronline.net/", "type": "reference", "notes": "The Geographer Online — IB Geography homepage with syllabus overview and topic links.", "source": "The Geographer Online" }
+    ],
+    "global-politics": [
+      { "title": "IB Global Politics Paper 1 guide (new syllabus)", "url": "https://www.glopopolis.org/", "type": "guides", "notes": "Glopopolis — guide to the new-syllabus IB Global Politics Paper 1 stimulus paper.", "source": "Glopopolis" },
+      { "title": "Global Politics notes, theorists & Paper 2/3 guides", "url": "https://www.revisiondojo.com/ib/ib-global-politics", "type": "notes", "notes": "Revision Dojo — IB Global Politics study notes, key theorists and Paper 2/3 exam guides.", "source": "Revision Dojo" },
+      { "title": "Global Politics past papers & reading packs", "url": "https://glopoib.wordpress.com/", "type": "past-papers", "notes": "GloPo IB — downloadable resources including past papers, theories booklets and case study packs.", "source": "GloPo IB" },
+      { "title": "Readings & policy simulations for Global Politics", "url": "https://www.cfr.org/education", "type": "practice", "notes": "CFR Education — readings, videos and policy simulations mapped to IB Global Politics topics.", "source": "CFR Education" },
+      { "title": "Global Politics explanations", "url": "https://www.youtube.com/@KorczyksClass/playlists", "type": "videos", "notes": "YouTube — Korczyk's Class IB Global Politics explanation playlists.", "source": "YouTube" },
+      { "title": "Global Politics essay structures & engagement guides", "url": "https://www.tutorchase.com/resources/ib", "type": "templates", "notes": "TutorChase — IB Global Politics essay structures and engagement activity guides.", "source": "TutorChase" },
+      { "title": "Charts & data for case studies", "url": "https://ourworldindata.org/", "type": "reference", "notes": "Our World in Data — charts and empirical data on poverty, conflict, inequality and climate for case studies.", "source": "Our World in Data" }
+    ],
+    "psychology": [
+      { "title": "IB Psychology syllabus & exam guidance", "url": "https://www.ibpsychology.com/", "type": "guides", "notes": "IB Psychology — syllabus overview, approaches and exam question guidance.", "source": "IB Psychology" },
+      { "title": "Psychology study notes & revision", "url": "https://www.tutor2u.net/psychology", "type": "notes", "notes": "Tutor2u Psychology — study notes, revision materials and exam resources relevant to the IB approaches.", "source": "Tutor2u" },
+      { "title": "IB Psychology past papers", "url": "https://www.exam-mate.com/", "type": "past-papers", "notes": "Exam-Mate — IB Psychology past papers and topical questions.", "source": "Exam-Mate" },
+      { "title": "Psychology revision quizzes & activities", "url": "https://www.tutor2u.net/", "type": "practice", "notes": "Tutor2u — Psychology revision quizzes and classroom activities (approaches, options, research methods).", "source": "Tutor2u" },
+      { "title": "IB Psychology IA & exemplar guides", "url": "https://www.tutorchase.com/resources/ib", "type": "templates", "notes": "TutorChase — IB Psychology Internal Assessment guides and exemplar studies.", "source": "TutorChase" },
+      { "title": "IB Psychology notes & questionbank hub", "url": "https://www.revisiondojo.com/", "type": "reference", "notes": "Revision Dojo — IB Psychology notes and questionbank reference hub.", "source": "Revision Dojo" }
+    ],
+    "business-management": [
+      { "title": "IB Business Management revision & notes", "url": "https://www.tutor2u.net/", "type": "guides", "notes": "Tutor2u — IB Business Management revision guides and study notes across all units.", "source": "Tutor2u" },
+      { "title": "Business Management notes & concepts", "url": "https://www.revisiondojo.com/ib/ib-business-management", "type": "notes", "notes": "Revision Dojo — IB Business Management syllabus notes and key concept explanations.", "source": "Revision Dojo" },
+      { "title": "IB Business Management past papers", "url": "https://www.exam-mate.com/", "type": "past-papers", "notes": "Exam-Mate — IB Business Management past papers and case-study questions.", "source": "Exam-Mate" },
+      { "title": "GCSE Business foundation revision", "url": "https://www.bbc.co.uk/bitesize", "type": "practice", "notes": "BBC Bitesize — GCSE Business revision; useful foundation practice for SL/HL Business Management concepts.", "source": "BBC Bitesize" },
+      { "title": "Economics & business explainer playlists", "url": "https://www.youtube.com/@EconPlusDal/playlists", "type": "videos", "notes": "YouTube — EconPlusDal explainer playlists covering business and economics concepts used in IB BM.", "source": "YouTube" },
+      { "title": "IB Business IA & commentary guides", "url": "https://www.tutorchase.com/resources/ib", "type": "templates", "notes": "TutorChase — IB Business Management Internal Assessment and commentary guides.", "source": "TutorChase" },
+      { "title": "IB Business Management hub", "url": "https://www.revisiondojo.com/", "type": "reference", "notes": "Revision Dojo — IB Business Management reference hub.", "source": "Revision Dojo" }
+    ],
+    "economics": [
+      { "title": "IB Economics diagrams, terms & exam guidance", "url": "https://www.econplusdal.com/", "type": "guides", "notes": "EconPlusDal — IB Economics diagrams, key terms and exam question walkthroughs.", "source": "EconPlusDal" },
+      { "title": "Economics notes & questionbank", "url": "https://www.revisiondojo.com/ib/ib-economics", "type": "notes", "notes": "Revision Dojo — IB Economics syllabus notes and practice questionbank.", "source": "Revision Dojo" },
+      { "title": "IB Economics past papers", "url": "https://www.exam-mate.com/", "type": "past-papers", "notes": "Exam-Mate — IB Economics past papers and data-response questions.", "source": "Exam-Mate" },
+      { "title": "Economics revision quizzes & activities", "url": "https://www.tutor2u.net/", "type": "practice", "notes": "Tutor2u — Economics revision quizzes and activities for micro, macro, international and development economics.", "source": "Tutor2u" },
+      { "title": "IB Economics video playlists", "url": "https://www.youtube.com/@EconPlusDal/playlists", "type": "videos", "notes": "YouTube — EconPlusDal IB Economics video playlists by syllabus unit.", "source": "YouTube" },
+      { "title": "IB Economics commentary (IA) guides", "url": "https://www.tutorchase.com/resources/ib", "type": "templates", "notes": "TutorChase — IB Economics Internal Assessment (commentary) guides and examples.", "source": "TutorChase" },
+      { "title": "IB Economics reference & key terms", "url": "https://www.revisiondojo.com/", "type": "reference", "notes": "Revision Dojo — IB Economics reference hub and key-term glossary.", "source": "Revision Dojo" }
+    ],
+    "biology": [
+      { "title": "IB Biology guide & syllabus notes (SL/HL)", "url": "https://ib.bioninja.com.au/", "type": "guides", "notes": "BioNinja — complete IB Biology guide with syllabus notes for Standard and Higher Level.", "source": "BioNinja" },
+      { "title": "IB Biology SL topic notes", "url": "https://ib.bioninja.com.au/standard-level/", "type": "notes", "notes": "BioNinja — SL topic notes; Higher Level notes also available on the same site.", "source": "BioNinja" },
+      { "title": "IB Biology past papers", "url": "https://www.savemyexams.com/ib/", "type": "past-papers", "notes": "Save My Exams — IB Biology past papers and mark schemes (free resources hub).", "source": "Save My Exams" },
+      { "title": "Biology games & topic quizzes", "url": "https://www.biomanbio.com/", "type": "practice", "notes": "Bioman Biology — interactive biology games and quizzes by topic.", "source": "Bioman Biology" },
+      { "title": "IB Biology video playlists", "url": "https://www.youtube.com/@siriusrevision/playlists", "type": "videos", "notes": "YouTube — Sirius Revision IB Biology video playlists.", "source": "YouTube" },
+      { "title": "IA resources & exploration ideas", "url": "https://www.biologyforlife.com/", "type": "templates", "notes": "Biology for Life — Internal Assessment resources, exploration ideas and exemplars.", "source": "Biology for Life" },
+      { "title": "IB Biology IA exemplars & guides", "url": "https://www.tutorchase.com/resources/ib", "type": "reference", "notes": "TutorChase — IB Biology Internal Assessment exemplars and guides.", "source": "TutorChase" }
+    ],
+    "chemistry": [
+      { "title": "IB Chemistry 2025 syllabus guide", "url": "https://www.ibchem.com/IB25/index.php", "type": "guides", "notes": "IB Chemistry (ibchem.com) — syllabus guide for first exams 2025 with topic notes.", "source": "IB Chemistry" },
+      { "title": "IB Chemistry syllabus & key definitions", "url": "https://ibguides.com/chemistry/home/", "type": "notes", "notes": "IB Guides — Chemistry syllabus definitions and revision notes.", "source": "IB Guides" },
+      { "title": "IB Chemistry past papers", "url": "https://www.savemyexams.com/ib/", "type": "past-papers", "notes": "Save My Exams — IB Chemistry past papers and mark schemes (free resources hub).", "source": "Save My Exams" },
+      { "title": "IB Chemistry topical past papers & MCQs", "url": "https://www.exam-mate.com/", "type": "practice", "notes": "Exam-Mate — IB Chemistry topical past papers and multiple-choice questions.", "source": "Exam-Mate" },
+      { "title": "Video lessons for first exams 2025", "url": "https://www.msjchem.com/videos-first-exams-2025.html", "type": "videos", "notes": "MSJ Chemistry — video lessons organized for the IB Chemistry first exams 2025 syllabus.", "source": "MSJ Chemistry" },
+      { "title": "Chemistry IA/lab report templates & guides", "url": "https://www.tutorchase.com/resources/ib", "type": "templates", "notes": "TutorChase — IB Chemistry Internal Assessment lab report templates and guides.", "source": "TutorChase" },
+      { "title": "Chemical data & compound reference", "url": "https://pubchem.ncbi.nlm.nih.gov/", "type": "reference", "notes": "PubChem — chemical data and compound reference from the NCBI.", "source": "PubChem (NCBI)" }
+    ],
+    "physics": [
+      { "title": "IB Physics syllabus, definitions & past-paper links", "url": "https://ibguides.com/physics/home/", "type": "guides", "notes": "IB Guides — Physics syllabus, key definitions and links to past papers.", "source": "IB Guides" },
+      { "title": "Physics SL/HL summary notes & definitions", "url": "https://ibmadeasy.wixsite.com/ibmadeasy/physics-sl-hl", "type": "notes", "notes": "IB Made Easy — Physics SL and HL summary notes and definitions.", "source": "IB Made Easy" },
+      { "title": "IB Physics past papers & mark schemes", "url": "https://www.savemyexams.com/ib/", "type": "past-papers", "notes": "Save My Exams — IB Physics past papers and mark schemes (free resources hub).", "source": "Save My Exams" },
+      { "title": "IB Physics topical past papers & MCQs", "url": "https://www.exam-mate.com/", "type": "practice", "notes": "Exam-Mate — IB Physics topical past papers and multiple-choice questions.", "source": "Exam-Mate" },
+      { "title": "Physics revision playlists", "url": "https://www.youtube.com/@Elec2ricLearning/playlists", "type": "videos", "notes": "YouTube — Elec2ricLearning physics revision video playlists.", "source": "YouTube" },
+      { "title": "Physics IA/lab report templates & guides", "url": "https://www.tutorchase.com/resources/ib", "type": "templates", "notes": "TutorChase — IB Physics Internal Assessment lab report templates and guides.", "source": "TutorChase" },
+      { "title": "Mechanics & physics simulations", "url": "https://www.geogebra.org/", "type": "reference", "notes": "GeoGebra — interactive mechanics and physics simulations.", "source": "GeoGebra" }
+    ],
+    "ess": [
+      { "title": "ESS syllabus notes & systems approach guide", "url": "https://www.revisiondojo.com/ib/ib-ess", "type": "guides", "notes": "Revision Dojo — IB Environmental Systems & Societies syllabus notes and systems approach guide.", "source": "Revision Dojo" },
+      { "title": "Ecosystems, biodiversity & conservation quizzes", "url": "https://www.biomanbio.com/", "type": "notes", "notes": "Bioman Biology — interactive notes and quizzes on ecosystems, biodiversity and conservation topics used in ESS.", "source": "Bioman Biology" },
+      { "title": "IB ESS past papers", "url": "https://www.exam-mate.com/", "type": "past-papers", "notes": "Exam-Mate — IB ESS past papers and topical questions.", "source": "Exam-Mate" },
+      { "title": "Fieldwork & data collection practice", "url": "https://www.geographyfieldwork.org/", "type": "practice", "notes": "GeographyFieldwork — fieldwork methods and data-collection practice for ESS practical work.", "source": "GeographyFieldwork" },
+      { "title": "IB ESS revision videos", "url": "https://www.youtube.com/results?search_query=IB+ESS+environmental+systems", "type": "videos", "notes": "YouTube search results — IB ESS revision and environmental systems explainer videos.", "source": "YouTube" },
+      { "title": "ESS IA/practical report templates & guides", "url": "https://www.tutorchase.com/resources/ib", "type": "templates", "notes": "TutorChase — IB ESS Internal Assessment practical report templates and guides.", "source": "TutorChase" },
+      { "title": "Environmental & sustainability data", "url": "https://ourworldindata.org/", "type": "reference", "notes": "Our World in Data — environmental, sustainability and development data charts for ESS case studies.", "source": "Our World in Data" }
+    ],
+    "math-aa-hl": [
+      { "title": "IB Math AA lecture notes (SL/HL)", "url": "https://www.christosnikolaidis.com/en/maa-lecture-notes/", "type": "guides", "notes": "Christos Nikolaidis — full IB Math Analysis & Approaches lecture notes with worked examples.", "source": "Christos Nikolaidis" },
+      { "title": "Math AA topic notes & revision sheets", "url": "https://www.mrmacmaths.com/a-and-a", "type": "notes", "notes": "Mr Mac Maths — IB Math AA topic notes, revision sheets and past-paper links (HL/SL).", "source": "Mr Mac Maths" },
+      { "title": "IB Math AA past papers & video solutions", "url": "https://www.revisionvillage.com/ib-math/", "type": "past-papers", "notes": "Revision Village — IB Math AA past papers, mark schemes and video solutions.", "source": "Revision Village" },
+      { "title": "Problem-solving & enrichment tasks", "url": "https://nrich.maths.org/secondary", "type": "practice", "notes": "NRICH (University of Cambridge) — problem-solving tasks to develop mathematical thinking for AA.", "source": "NRICH" },
+      { "title": "Math AA video playlists", "url": "https://www.youtube.com/@ibpodcasting/playlists", "type": "videos", "notes": "YouTube — IB Podcasting Math AA video playlists by topic.", "source": "YouTube" },
+      { "title": "Graphing calculator & exploration tool", "url": "https://www.desmos.com/calculator", "type": "templates", "notes": "Desmos — graphing calculator for functions, calculus and Math AA exploration work.", "source": "Desmos" },
+      { "title": "Interactive algebra, calculus & geometry tools", "url": "https://www.geogebra.org/", "type": "reference", "notes": "GeoGebra — interactive tools for algebra, calculus and geometry reference.", "source": "GeoGebra" }
+    ],
+    "math-aa-sl": [
+      { "title": "IB Math AA lecture notes (SL/HL)", "url": "https://www.christosnikolaidis.com/en/maa-lecture-notes/", "type": "guides", "notes": "Christos Nikolaidis — IB Math Analysis & Approaches lecture notes; SL-relevant topics marked.", "source": "Christos Nikolaidis" },
+      { "title": "Math AA topic notes & revision sheets", "url": "https://www.mrmacmaths.com/a-and-a", "type": "notes", "notes": "Mr Mac Maths — IB Math AA topic notes and revision sheets (SL-focused sections included).", "source": "Mr Mac Maths" },
+      { "title": "IB Math AA past papers & video solutions", "url": "https://www.revisionvillage.com/ib-math/", "type": "past-papers", "notes": "Revision Village — IB Math AA SL past papers, mark schemes and video solutions.", "source": "Revision Village" },
+      { "title": "Problem-solving & enrichment tasks", "url": "https://nrich.maths.org/secondary", "type": "practice", "notes": "NRICH (University of Cambridge) — problem-solving tasks for mathematical thinking at AA SL level.", "source": "NRICH" },
+      { "title": "Math AA video playlists", "url": "https://www.youtube.com/@ibpodcasting/playlists", "type": "videos", "notes": "YouTube — IB Podcasting Math AA video playlists by topic.", "source": "YouTube" },
+      { "title": "Graphing calculator & exploration tool", "url": "https://www.desmos.com/calculator", "type": "templates", "notes": "Desmos — graphing calculator for functions, calculus and Math AA SL exploration work.", "source": "Desmos" },
+      { "title": "Interactive algebra & geometry tools", "url": "https://www.geogebra.org/", "type": "reference", "notes": "GeoGebra — interactive algebra, calculus and geometry tools for reference.", "source": "GeoGebra" }
+    ],
+    "math-ai-hl": [
+      { "title": "Math AI notes & revision", "url": "https://www.mrmacmaths.com/a-i", "type": "guides", "notes": "Mr Mac Maths — IB Math Applications & Interpretation notes and revision (HL/SL).", "source": "Mr Mac Maths" },
+      { "title": "Math AI notes, videos & questionbank", "url": "https://www.revisionvillage.com/ib-math/", "type": "notes", "notes": "Revision Village — IB Math AI notes, revision videos and topic questionbank.", "source": "Revision Village" },
+      { "title": "IB Math AI past papers & topical MCQs", "url": "https://www.exam-mate.com/", "type": "past-papers", "notes": "Exam-Mate — IB Math AI past papers and topical multiple-choice questions.", "source": "Exam-Mate" },
+      { "title": "Math practice & instructional videos", "url": "https://www.khanacademy.org/math", "type": "practice", "notes": "Khan Academy — math practice exercises and instructional videos by topic (statistics, calculus, trigonometry).", "source": "Khan Academy" },
+      { "title": "Math AI video playlists", "url": "https://www.youtube.com/@ibpodcasting/playlists", "type": "videos", "notes": "YouTube — IB Podcasting Math AI video playlists by topic.", "source": "YouTube" },
+      { "title": "Graphing calculator for applications", "url": "https://www.desmos.com/calculator", "type": "templates", "notes": "Desmos — graphing calculator well suited to Math AI modeling and statistics work.", "source": "Desmos" },
+      { "title": "Interactive math tools", "url": "https://www.geogebra.org/", "type": "reference", "notes": "GeoGebra — interactive graphing and statistics tools for reference.", "source": "GeoGebra" }
+    ],
+    "math-ai-sl": [
+      { "title": "Math AI notes & revision", "url": "https://www.mrmacmaths.com/a-i", "type": "guides", "notes": "Mr Mac Maths — IB Math Applications & Interpretation notes and revision (SL sections).", "source": "Mr Mac Maths" },
+      { "title": "Math AI notes, videos & questionbank", "url": "https://www.revisionvillage.com/ib-math/", "type": "notes", "notes": "Revision Village — IB Math AI SL notes, revision videos and topic questionbank.", "source": "Revision Village" },
+      { "title": "IB Math AI past papers & topical MCQs", "url": "https://www.exam-mate.com/", "type": "past-papers", "notes": "Exam-Mate — IB Math AI SL past papers and topical multiple-choice questions.", "source": "Exam-Mate" },
+      { "title": "Math practice & instructional videos", "url": "https://www.khanacademy.org/math", "type": "practice", "notes": "Khan Academy — math practice exercises and instructional videos by topic.", "source": "Khan Academy" },
+      { "title": "Math AI video playlists", "url": "https://www.youtube.com/@ibpodcasting/playlists", "type": "videos", "notes": "YouTube — IB Podcasting Math AI video playlists by topic.", "source": "YouTube" },
+      { "title": "Graphing calculator for applications", "url": "https://www.desmos.com/calculator", "type": "templates", "notes": "Desmos — graphing calculator for Math AI SL modeling and statistics.", "source": "Desmos" },
+      { "title": "Interactive math tools", "url": "https://www.geogebra.org/", "type": "reference", "notes": "GeoGebra — interactive graphing tools for reference.", "source": "GeoGebra" }
+    ],
+    "tok": [
+      { "title": "TOK guide, exhibition & essay support", "url": "https://theoryofknowledge.net/", "type": "guides", "notes": "theoryofknowledge.net — TOK guide with support for the exhibition, essay and knowledge questions.", "source": "theoryofknowledge.net" },
+      { "title": "TOK notes, key thinkers & knowledge questions", "url": "https://www.revisiondojo.com/ib/ib-tok", "type": "notes", "notes": "Revision Dojo — IB TOK notes, key thinkers and knowledge-question practice.", "source": "Revision Dojo" },
+      { "title": "TOK exhibition — past prompts & commentaries", "url": "https://theoryofknowledge.net/free-tok-notes/tok-exhibition/", "type": "past-papers", "notes": "theoryofknowledge.net — TOK exhibition past prompts and sample commentaries. TOK has no written exams, so past prompts and essay titles serve as past-paper practice.", "source": "theoryofknowledge.net" },
+      { "title": "TOK knowledge questions & practice prompts", "url": "https://www.revisiondojo.com/", "type": "practice", "notes": "Revision Dojo — TOK knowledge questions and practice prompts for exhibition and essay preparation.", "source": "Revision Dojo" },
+      { "title": "IB TOK essay & exhibition advice", "url": "https://www.youtube.com/results?search_query=IB+TOK+essay+advice", "type": "videos", "notes": "YouTube search results — IB TOK essay planning and exhibition advice videos.", "source": "YouTube" },
+      { "title": "TOK essay planning & exhibition templates", "url": "https://www.tutorchase.com/resources/ib", "type": "templates", "notes": "TutorChase — IB TOK essay planning templates and exhibition object commentary guides.", "source": "TutorChase" }
+    ],
+    "ee": [
+      { "title": "Extended Essay guide & subject advice", "url": "https://www.revisiondojo.com/ib/ib-ee", "type": "guides", "notes": "Revision Dojo — IB Extended Essay guide, subject-specific advice and reflection-session guidance.", "source": "Revision Dojo" },
+      { "title": "EE exemplars, subject guides & criteria", "url": "https://www.tutorchase.com/resources/ib", "type": "notes", "notes": "TutorChase IB hub — Extended Essay exemplars, subject guides and assessment criteria.", "source": "TutorChase" },
+      { "title": "EE exemplar titles & RPPF examples", "url": "https://www.revisiondojo.com/ib/ib-ee", "type": "past-papers", "notes": "No past papers exist for the EE (externally assessed). Revision Dojo provides exemplar titles and RPPF reflection examples instead.", "source": "Revision Dojo" },
+      { "title": "EE research-question & reflection practice", "url": "https://www.revisiondojo.com/", "type": "practice", "notes": "Revision Dojo — Extended Essay research-question drafting and reflection practice.", "source": "Revision Dojo" },
+      { "title": "IB Extended Essay advice & walkthroughs", "url": "https://www.youtube.com/results?search_query=IB+extended+essay+advice", "type": "videos", "notes": "YouTube search results — IB Extended Essay advice and exemplar walkthrough videos.", "source": "YouTube" }
+    ],
+    "cas": [
+      { "title": "CAS guide & learning outcomes", "url": "https://www.revisiondojo.com/ib/ib-cas", "type": "guides", "notes": "Revision Dojo — IB CAS guide covering creativity, activity, service and the seven learning outcomes.", "source": "Revision Dojo" },
+      { "title": "CAS project ideas & reflection guidance", "url": "https://www.tutorchase.com/resources/ib", "type": "notes", "notes": "TutorChase IB hub — CAS project ideas and CAS reflection guidance.", "source": "TutorChase" },
+      { "title": "CAS project ideas & reflection examples", "url": "https://www.revisiondojo.com/ib/ib-cas", "type": "past-papers", "notes": "No past papers exist for CAS (experiential component). Revision Dojo provides CAS project ideas and reflection examples instead.", "source": "Revision Dojo" },
+      { "title": "CAS experience brainstorming & reflection practice", "url": "https://www.revisiondojo.com/", "type": "practice", "notes": "Revision Dojo — CAS experience brainstorming and reflection practice prompts.", "source": "Revision Dojo" },
+      { "title": "IB CAS project ideas & examples", "url": "https://www.youtube.com/results?search_query=IB+CAS+project+ideas", "type": "videos", "notes": "YouTube search results — IB CAS project ideas and reflection example videos.", "source": "YouTube" }
+    ]
+  }
+}

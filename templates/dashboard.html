@@ -1,390 +1,102 @@
 {% extends "base.html" %}
-{% block title %}Dashboard | IB Study Hub{% endblock %}
-{% block extra_css %}
-<style>
-    /* Modern sheet canvas layout */
-    .sheet-canvas {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 28px;
-        padding: 8px 0;
-    }
-
-    .sheet-section {
-        background: linear-gradient(180deg, var(--surface) 0%, var(--surface-secondary) 100%);
-        border-radius: var(--radius-lg);
-        box-shadow: var(--ib-shadow-md);
-        border: 1px solid var(--ib-gray-200);
-        padding: 24px 28px;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .sheet-section::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 6px;
-        height: 100%;
-        background: var(--ib-blue);
-    }
-
-    .sheet-section.subject-math::before { background: var(--subject-math); }
-    .sheet-section.subject-science::before { background: var(--subject-science); }
-    .sheet-section.subject-humanities::before { background: var(--subject-humanities); }
-    .sheet-section.subject-language::before { background: var(--subject-language); }
-    .sheet-section.subject-arts::before { background: var(--subject-arts); }
-
-    .sheet-section-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 20px;
-        padding-bottom: 14px;
-        border-bottom: 1px solid var(--ib-gray-200);
-    }
-
-    .sheet-section-title {
-        font-size: 1.5rem;
-        color: var(--ib-blue);
-        font-weight: 600;
-        letter-spacing: -0.2px;
-    }
-
-    .sheet-section-subtitle {
-        font-size: 0.9rem;
-        color: var(--ib-gray-500);
-        margin-top: 2px;
-    }
-
-    .ib-overview-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 20px;
-    }
-
-    .ib-overview-card {
-        text-align: center;
-        padding: 20px;
-        background: var(--surface);
-        border-radius: var(--radius-md);
-        box-shadow: var(--ib-shadow-sm);
-        border: 1px solid var(--ib-gray-200);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .ib-overview-card:hover {
-        transform: translateY(-3px);
-        box-shadow: var(--ib-shadow-md);
-    }
-
-    .ib-overview-value {
-        font-size: 2.5rem;
-        font-weight: 700;
-        color: var(--ib-blue);
-        line-height: 1;
-    }
-
-    .ib-overview-label {
-        font-size: 0.9rem;
-        color: var(--ib-gray-600);
-        margin-top: 8px;
-        font-weight: 500;
-    }
-
-    .homework-list {
-        display: grid;
-        gap: 16px;
-    }
-
-    .homework-item {
-        display: grid;
-        grid-template-columns: auto 1fr auto;
-        gap: 16px;
-        align-items: center;
-        padding: 16px;
-        background: var(--surface);
-        border-radius: var(--radius-md);
-        border: 1px solid var(--ib-gray-200);
-        transition: all 0.2s ease;
-    }
-
-    .homework-item:hover {
-        border-color: var(--ib-light-blue);
-        box-shadow: var(--ib-shadow-sm);
-        transform: translateX(4px);
-    }
-
-    .homework-item-icon {
-        width: 44px;
-        height: 44px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 10px;
-        font-size: 1.4rem;
-        background: var(--ib-gray-100);
-    }
-
-    .homework-item-title {
-        font-weight: 600;
-        color: var(--ib-gray-800);
-        margin-bottom: 4px;
-    }
-
-    .homework-item-meta {
-        font-size: 0.85rem;
-        color: var(--ib-gray-500);
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
-    }
-
-    .quick-actions-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 20px;
-    }
-
-    .quick-action-card {
-        text-align: center;
-        padding: 32px 20px;
-        background: linear-gradient(135deg, var(--surface) 0%, var(--surface-secondary) 100%);
-        border: 1px solid var(--ib-gray-200);
-        border-radius: var(--radius-lg);
-        transition: all 0.25s ease;
-    }
-
-    .quick-action-card:hover {
-        transform: translateY(-4px);
-        box-shadow: var(--ib-shadow-lg);
-        border-color: var(--ib-light-blue);
-    }
-
-    .quick-action-icon {
-        font-size: 3rem;
-        margin-bottom: 16px;
-        display: block;
-    }
-
-    .quick-action-title {
-        font-size: 1.15rem;
-        font-weight: 600;
-        color: var(--ib-gray-800);
-        margin-bottom: 6px;
-    }
-
-    .quick-action-desc {
-        color: var(--ib-gray-500);
-        font-size: 0.9rem;
-        margin-bottom: 16px;
-    }
-</style>
-{% endblock %}
-
+{% block title %}Dashboard{% endblock %}
 {% block content %}
-<div class="sheet-canvas">
 
-    <!-- Welcome / Overview Section -->
-    <section class="sheet-section">
-        <div class="sheet-section-header">
-            <div>
-                <h2 class="sheet-section-title">Welcome to Your Study Hub</h2>
-                <p class="sheet-section-subtitle">Track your IB journey, manage assignments, and stay organized</p>
-            </div>
-            <span class="subject-chip math">Dashboard</span>
+<!-- Greeting: first name + today's date -->
+<section class="sh-section">
+  <div class="sh-container">
+    <h1 class="sh-heading-1">Welcome back, {{ first_name }}</h1>
+    <p class="sh-mono sh-text-muted">Today is {{ today_display }}</p>
+  </div>
+</section>
+
+<!-- Homework snapshot: overdue / due today / next up -->
+<section class="sh-section" aria-labelledby="homework-heading">
+  <div class="sh-container">
+    <div class="sh-section-head">
+      <h2 class="sh-heading-2" id="homework-heading">Homework</h2>
+      <a href="/homework/new" class="sh-btn sh-btn--primary">{{ icon('plus', size=16) }}<span>Add homework</span></a>
+    </div>
+
+    {% if not homeworks %}
+    <div class="sh-empty">
+      {{ icon('notebook', size=48) }}
+      <h3 class="sh-empty-title">No assignments yet</h3>
+      <p>Add your first assignment to keep track of what's due.</p>
+      <a href="/homework/new" class="sh-btn sh-btn--primary">Add your first assignment</a>
+    </div>
+    {% else %}
+    <div class="sh-grid sh-grid--3">
+      <div class="sh-card">
+        <h3 class="sh-heading-3">Overdue <span class="sh-badge">{{ overdue|length }}</span></h3>
+        <ul class="sh-list">
+          {% for item in overdue %}
+          <li>
+            <a href="/homework" class="sh-item-title">{{ item.title }}</a>
+            <span class="sh-item-meta">{{ item.subject }} · {{ item.due_date }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% if not overdue %}<p class="sh-text-muted">None &mdash; you're caught up.</p>{% endif %}
+      </div>
+
+      <div class="sh-card">
+        <h3 class="sh-heading-3">Due today <span class="sh-badge">{{ due_today|length }}</span></h3>
+        <ul class="sh-list">
+          {% for item in due_today %}
+          <li>
+            <a href="/homework" class="sh-item-title">{{ item.title }}</a>
+            <span class="sh-item-meta">{{ item.subject }} · {{ item.due_date }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% if not due_today %}<p class="sh-text-muted">Nothing due today.</p>{% endif %}
+      </div>
+
+      <div class="sh-card">
+        <h3 class="sh-heading-3">Next up <span class="sh-badge">{{ next_up|length }}</span></h3>
+        <ul class="sh-list">
+          {% for item in next_up %}
+          <li>
+            <a href="/homework" class="sh-item-title">{{ item.title }}</a>
+            <span class="sh-item-meta">{{ item.subject }} · {{ item.due_date }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% if not next_up %}<p class="sh-text-muted">Nothing coming up.</p>{% endif %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Your classes: chosen subjects link to resources & practice -->
+<section class="sh-section" aria-labelledby="classes-heading">
+  <div class="sh-container">
+    <h2 class="sh-heading-2" id="classes-heading">Your classes</h2>
+    <p class="sh-mono sh-text-muted">Open a class to view its resources and practice questions.</p>
+
+    {% if not chosen_classes %}
+    <div class="sh-empty">
+      {{ icon('book', size=48) }}
+      <h3 class="sh-empty-title">No classes chosen yet</h3>
+      <p>Pick your IB classes to see their resources and practice questions here.</p>
+      <a href="/resources" class="sh-btn sh-btn--primary">Browse resources</a>
+    </div>
+    {% else %}
+    <div class="sh-grid">
+      {% for ck in chosen_classes %}
+      <div class="sh-card sh-card--raised">
+        <h3 class="sh-heading-3">{{ ck.name }}</h3>
+        <div class="sh-class-actions">
+          <a href="/resources?subject={{ ck.slug }}" class="sh-btn sh-btn--secondary sh-btn--sm">Resources</a>
+          <a href="/practice?subject={{ ck.slug }}" class="sh-btn sh-btn--ghost sh-btn--sm">Practice</a>
         </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
 
-        <div class="ib-overview-grid">
-            <div class="ib-overview-card">
-                <div class="ib-overview-value" id="homework-count">12</div>
-                <div class="ib-overview-label">Active Assignments</div>
-            </div>
-            <div class="ib-overview-card">
-                <div class="ib-overview-value" id="activities-count">8</div>
-                <div class="ib-overview-label">Upcoming Activities</div>
-            </div>
-            <div class="ib-overview-card">
-                <div class="ib-overview-value" id="completed-count">24</div>
-                <div class="ib-overview-label">Completed Tasks</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Upcoming Homework Section (subject-themed) -->
-    <section class="sheet-section subject-math">
-        <div class="sheet-section-header">
-            <div>
-                <h3 class="sheet-section-title">Upcoming Homework</h3>
-                <p class="sheet-section-subtitle">Assignments due soon, organized by subject</p>
-            </div>
-            <span class="ib-tag">Assignments</span>
-        </div>
-
-        <div class="homework-list">
-            {% for homework in homeworks[:3] %}
-            <div class="homework-item">
-                <div class="homework-item-icon">
-                    {% if homework.subject|lower in ['mathematics', 'math', 'maths'] %}📐
-                    {% elif homework.subject|lower in ['biology', 'chemistry', 'physics', 'science'] %}🔬
-                    {% elif homework.subject|lower in ['history', 'geography', 'economics'] %}🌍
-                    {% elif homework.subject|lower in ['english', 'language', 'literature'] %}📖
-                    {% else %}📚{% endif %}
-                </div>
-                <div>
-                    <div class="homework-item-title">{{ homework.title }}</div>
-                    <div class="homework-item-meta">
-                        <span class="subject-chip {% if homework.subject|lower in ['mathematics', 'math', 'maths'] %}math{% elif homework.subject|lower in ['biology', 'chemistry', 'physics', 'science'] %}science{% elif homework.subject|lower in ['history', 'geography', 'economics'] %}humanities{% elif homework.subject|lower in ['english', 'language', 'literature'] %}language{% else %}arts{% endif %}">{{ homework.subject }}</span>
-                        <span>{{ homework.assessment_type }}</span>
-                        <span>Due: {{ homework.due_date }}</span>
-                    </div>
-                </div>
-                <div>
-                    <span class="ib-badge ib-status-{{ homework.status }}">{{ homework.status.replace('_', '-') }}</span>
-                </div>
-            </div>
-            {% else %}
-            <p class="ib-text-muted" style="text-align: center; padding: 20px;">No upcoming homework. Great job staying on top!</p>
-            {% endfor %}
-        </div>
-    </section>
-
-    <!-- Upcoming Activities Section -->
-    <section class="sheet-section subject-humanities">
-        <div class="sheet-section-header">
-            <div>
-                <h3 class="sheet-section-title">Upcoming Activities</h3>
-                <p class="sheet-section-subtitle">Events, CAS projects, and exams on your calendar</p>
-            </div>
-            <span class="ib-tag">Events & CAS</span>
-        </div>
-
-        <div class="ib-activities-grid">
-            {% for activity in activities[:4] %}
-            <div class="ib-card ib-activity-card {% if activity.type == 'exam' %}eading{% elif activity.type == 'cse' %}collaborative{% else %}extra-curricular{% endif %}">
-                <div class="ib-card-header">
-                    <h4 class="ib-card-title">{{ activity.title }}</h4>
-                </div>
-                <div class="ib-card-body">
-                    <p class="ib-text-muted">{{ activity.description[:80] }}...</p>
-                    <div class="ib-activity-meta">
-                        <span class="ib-activity-type">{{ activity.type|upper }}</span>
-                        <span class="ib-activity-time">{{ activity.date }}</span>
-                    </div>
-                </div>
-            </div>
-            {% else %}
-            <p class="ib-text-muted" style="text-align: center; padding: 20px; grid-column: 1 / -1;">No upcoming activities. Time to plan ahead!</p>
-            {% endfor %}
-        </div>
-    </section>
-
-    <!-- Quick Actions -->
-    <section class="sheet-section subject-arts">
-        <div class="sheet-section-header">
-            <div>
-                <h3 class="sheet-section-title">Quick Actions</h3>
-                <p class="sheet-section-subtitle">Jump into common tasks</p>
-            </div>
-        </div>
-
-        <div class="quick-actions-grid">
-            <div class="quick-action-card">
-                <span class="quick-action-icon">📚</span>
-                <h4 class="quick-action-title">Add Homework Assignment</h4>
-                <p class="quick-action-desc">Track a new IB assignment</p>
-                <a href="/homework/new" class="ib-btn ib-btn-primary">New Assignment</a>
-            </div>
-            <div class="quick-action-card">
-                <span class="quick-action-icon">🎭</span>
-                <h4 class="quick-action-title">Add Activity</h4>
-                <p class="quick-action-desc">Schedule CAS or exam activity</p>
-                <a href="/activities/new" class="ib-btn ib-btn-primary">New Activity</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Study Streak Tracker -->
-    <section class="sheet-section subject-science">
-        <div class="sheet-section-header">
-            <div>
-                <h3 class="sheet-section-title">Study Streak Tracker</h3>
-                <p class="sheet-section-subtitle">Maintain your learning momentum</p>
-            </div>
-        </div>
-
-        <div class="ib-grid ib-grid-2">
-            <div class="ib-overview-card">
-                <div style="font-size: 2rem; color: var(--ib-success); margin-bottom: 10px;">🔥</div>
-                <div style="font-size: 3rem; font-weight: 700; color: var(--text);">7</div>
-                <div style="font-size: 0.9rem; color: var(--text-muted);">Day Streak</div>
-            </div>
-            <div class="ib-overview-card">
-                <div style="font-size: 2rem; color: var(--ib-info); margin-bottom: 10px;">📅</div>
-                <div style="font-size: 3rem; font-weight: 700; color: var(--text);">12</div>
-                <div style="font-size: 0.9rem; color: var(--text-muted);">Study Days</div>
-            </div>
-        </div>
-
-        <div class="ib-card" style="margin-top: 20px;">
-            <div class="ib-card-header">
-                <h4 class="ib-card-title">Streak Rules</h4>
-            </div>
-            <div class="ib-card-body">
-                <ul style="margin-left: 20px;">
-                    <li>Study at least 15 minutes daily to maintain your streak</li>
-                    <li>Missing a day resets your consecutive streak but keeps your total study days</li>
-                    <li>Current session: {{ current_session|default('Active') }}</li>
-                </ul>
-                <p style="margin-top: 15px; font-size: 0.85rem; color: var(--text-muted);">
-                    Keep going! Each day you study adds to your momentum.
-                </p>
-            </div>
-            <div class="ib-card-footer">
-                <button class="ib-btn ib-btn-success ib-btn-block" style="width: 100%; padding: 10px;">Mark Study Session</button>
-            </div>
-        </div>
-        
-        <!-- Radial Progress Visualization -->
-        <div class="ib-radial-progress" id="streak-progress">
-            <svg viewBox="0 0 100 100">
-                <circle class="ib-radial-progress-bg" cx="50" cy="50" r="40" />
-                <circle class="ib-radial-progress-fill ib-animate" cx="50" cy="50" r="40" 
-                    stroke-dasharray="219.91" stroke-dashoffset="219.91" />
-                <text class="ib-radial-progress-text" x="50" y="55">70%</text>
-                <text class="ib-radial-progress-label" x="50" y="75">Complete</text>
-            </svg>
-        </div>
-    </section>
-
-</div>
-
-<script>
-    // Study streak tracker
-    document.addEventListener('DOMContentLoaded', function() {
-        const markStudyBtn = document.querySelector('.ib-card-footer button.ib-btn-success');
-        if (markStudyBtn) {
-            markStudyBtn.addEventListener('click', function() {
-                // Simple streak tracking - in a real app, this would call an API
-                alert('Study session marked! Your streak will be updated.');
-                // Reset button text temporarily
-                const originalText = markStudyBtn.textContent;
-                markStudyBtn.textContent = '✅ Updated!';
-                setTimeout(() => {
-                    markStudyBtn.textContent = originalText;
-                }, 2000);
-            });
-        }
-        
-        // Radial progress animation
-        const progressFill = document.querySelector('.ib-radial-progress-fill');
-        if (progressFill) {
-            // Animate on load
-            setTimeout(() => {
-                progressFill.classList.add('ib-animate');
-            }, 500);
-        }
-    });
-</script>
 {% endblock %}

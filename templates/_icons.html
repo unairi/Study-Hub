@@ -1,0 +1,6 @@
+{# Icon sprite macro. Usage: {{ icon('home') }} or {{ icon('cog', size=24, cls='sh-icon--large') }} #}
+{% macro icon(name, size=20, cls='') %}
+  <svg class="sh-icon{% if cls %} {{ cls }}{% endif %}" width="{{ size }}" height="{{ size }}" aria-hidden="true" focusable="false">
+    <use href="{{ url_for('static', filename='icons.svg') }}#icon-{{ name }}"></use>
+  </svg>
+{% endmacro %}

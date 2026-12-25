@@ -2,18 +2,16 @@
 """Study Hub Flask Application Factory.
 
 Creates and configures the Flask app with all blueprints registered,
- Jinja context processors, and route handlers.
+Jinja context processors, and route handlers.
 """
 
 import os
-import json
-from datetime import datetime
-from flask import Flask, render_template, jsonify, request, session, redirect, url_for
+from flask import Flask, render_template, request, session, redirect, url_for
 
 from blueprints import register_blueprints
-from resources_data import resources_by_class, total_resources
-from security import login_required, api_unauthorized, optionally_login_required
-from models import db, Homework, User
+from models import db, User
+from security import require_csrf, csrf_token
+from flask_migrate import Migrate
 
 # CORE_SUBJECTS data (kept from original app.py) - for backward compatibility
 CORE_SUBJECTS = [
@@ -255,34 +253,71 @@ def create_app():
     app = Flask(__name__)
     app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key-change-in-production')
 
-    # Register all blueprints
-    register_blueprints(app)
+    # Session cookie settings
+    app.config['SESSION_COOKIE_SECURE'] = os.environ.get('VERCEL') == '1'
+    app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+    app.config['PERMANENT_SESSION_LIFETIME'] = 60 * 60 * 24 * 30  # 30 days
 
     # --- Database (Flask-SQLAlchemy) ---
-    # On Vercel serverless the deployment filesystem is read-only except /tmp,
-    # so a file-based SQLite DB must live in /tmp (or a DATABASE_URL override).
+    # DATABASE_URL env var (postgres:// -> postgresql:// for psycopg 3).
+    # Falls back to instance/study_hub.db for local development.
+    # The old Vercel /tmp SQLite hack is removed; use DATABASE_URL on Vercel.
+    database_url = os.environ.get('DATABASE_URL')
+    if database_url and database_url.startswith('postgres://'):
+        database_url = database_url.replace('postgres://', 'postgresql://', 1)
+
     app_dir = os.path.dirname(os.path.abspath(__file__))
-    default_db_uri = 'sqlite:///' + os.path.join(app_dir, 'study_hub.db')
-    if os.environ.get('VERCEL') == '1':
-        default_db_uri = 'sqlite:////tmp/study_hub.db'
-    app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', default_db_uri)
+    default_db_uri = 'sqlite:///' + os.path.join(app_dir, 'instance', 'study_hub.db')
+    app.config['SQLALCHEMY_DATABASE_URI'] = database_url or default_db_uri
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
     db.init_app(app)
+    Migrate(app, db)
+
+    # CSRF protection for state-changing requests (POST/PUT/PATCH/DELETE).
+    require_csrf(app)
+
+    # Ensure instance folder exists
+    os.makedirs(os.path.join(app_dir, 'instance'), exist_ok=True)
+
     with app.app_context():
         db.create_all()
 
-    # Expose resources data (from resources_data.py) and subjects to templates
-    app.resources_data = {
-        'resources_by_class': resources_by_class,
-        'total_resources': total_resources,
-    }
-    app.CORE_SUBJECTS = CORE_SUBJECTS
-    app.ALL_RESOURCE_CLASSES = list(resources_by_class.keys())
+    # Register all blueprints (route definitions live in blueprints/*.py)
+    register_blueprints(app)
 
-    # Context processor to make user info and resources available in all templates
+    # ------------------------------------------------------------------ Onboarding guard
+    # Logged-in users with incomplete onboarding can only reach /onboarding,
+    # /settings (where it can be edited later), /logout, static assets and
+    # API endpoints; every other app page redirects to /onboarding. Completed
+    # users visiting /onboarding are sent to /dashboard by the route itself.
+    _ONBOARDING_EXEMPT_PATHS = {'/onboarding', '/settings', '/logout'}
+
+    @app.before_request
+    def _redirect_incomplete_onboarding():
+        path = request.path
+        if path.startswith('/static/') or path.startswith('/api/'):
+            return None
+        if path in _ONBOARDING_EXEMPT_PATHS:
+            return None
+        if not session.get('user_id'):
+            return None
+        user = db.session.get(User, session['user_id'])
+        if user is None or user.onboarding_complete:
+            return None
+        return redirect(url_for('auth.onboarding'))
+
+    # Landing page route
+    @app.route('/')
+    def index():
+        # If logged in, redirect to dashboard
+        if session.get('user_id'):
+            return redirect(url_for('homework.dashboard'))
+        # Show landing page for logged-out users
+        return render_template('landing.html')
+
+    # Context processor to make user info available in all templates
     @app.context_processor
     def inject_context():
-        # Determine if user is "logged in" for template purposes
         user_id = session.get('user_id')
         user_name = session.get('user_name', 'Student')
         user_email = session.get('user_email', 'student@example.com')
@@ -293,316 +328,8 @@ def create_app():
             user_name=user_name,
             user_email=user_email,
             user_initials=user_initials,
-            resources_by_class=app.resources_data['resources_by_class'],
-            total_resources=app.resources_data['total_resources'],
-            all_resource_classes=app.ALL_RESOURCE_CLASSES,
+            csrf_token=csrf_token,
         )
-
-    # Landing page route
-    @app.route('/')
-    def index():
-        # If logged in, redirect to dashboard
-        if session.get('user_id'):
-            return redirect(url_for('dashboard'))
-        # Show landing page for logged-out users
-        return render_template('landing.html')
-
-    # Protected routes with @login_required
-    @app.route('/dashboard')
-    @login_required
-    def dashboard():
-        user_id = session.get('user_id')
-        user_name = session.get('user_name', 'Student')
-        user_email = session.get('user_email', 'student@example.com')
-        user_initials = user_name[:2].upper() if user_name else 'U'
-
-        user = current_user()
-        homeworks = (
-            Homework.query.filter_by(user_id=user_id)
-            .order_by(Homework.due_date.is_(None).asc(), Homework.due_date.asc(), Homework.created_at.desc())
-            .all()
-        )
-        activities = []
-        upcoming_activities = []
-
-        return render_template('dashboard.html',
-            active_page='dashboard',
-            user_id=user_id,
-            user_name=user_name,
-            user_email=user_email,
-            user_initials=user_initials,
-            homeworks=[h.to_dict() for h in homeworks],
-            activities=activities,
-            upcoming_activities=upcoming_activities,
-            chosen_classes=user.chosen_classes_list if user else [],
-        )
-
-    @app.route('/homework')
-    @login_required
-    def homework():
-        user_id = session.get('user_id')
-        homeworks = (
-            Homework.query.filter_by(user_id=user_id)
-            .order_by(Homework.due_date.is_(None).asc(), Homework.due_date.asc(), Homework.created_at.desc())
-            .all()
-        )
-        return render_template('homework.html',
-            active_page='homework',
-            homeworks=[h.to_dict() for h in homeworks],
-        )
-
-    @app.route('/homework/new', methods=['GET', 'POST'])
-    @login_required
-    def new_homework():
-        if request.method == 'POST':
-            user_id = session.get('user_id')
-            due_date = None
-            raw_due = (request.form.get('due_date') or '').strip()
-            if raw_due:
-                try:
-                    due_date = datetime.strptime(raw_due, '%Y-%m-%d').date()
-                except ValueError:
-                    due_date = None
-            hw = Homework(
-                user_id=user_id,
-                title=(request.form.get('title') or '').strip() or 'Untitled Assignment',
-                subject=(request.form.get('subject') or '').strip(),
-                level=(request.form.get('level') or None),
-                due_date=due_date,
-                status=(request.form.get('status') or 'pending'),
-                description=(request.form.get('description') or '').strip(),
-                priority=(request.form.get('priority') or 'medium'),
-                assessment_type=(request.form.get('assessment-type') or request.form.get('assessment_type') or '').strip(),
-            )
-            db.session.add(hw)
-            db.session.commit()
-            return redirect(url_for('homework'))
-        return render_template('new_homework.html', active_page='homework')
-
-    @app.route('/activities')
-    @login_required
-    def activities():
-        return render_template('activities.html')
-
-    @app.route('/questions')
-    @login_required
-    def questions():
-        return render_template('questions.html')
-
-    @app.route('/resources')
-    @login_required
-    def resources():
-        user = current_user()
-        chosen = user.chosen_classes_list if user else []
-        all_classes = list(resources_by_class.keys())
-
-        # Build subject cards with counts. When the user has chosen classes,
-        # filter to those (logged-in personalised view); otherwise show all
-        # classes (public/browse view).
-        subjects = []
-        for class_name in all_classes:
-            if chosen and class_name not in chosen:
-                continue
-            raw_resources = resources_by_class.get(class_name, []) or []
-            class_resources = []
-            for r in raw_resources:
-                link = r.get('link') or ''
-                class_resources.append({
-                    'link': link,
-                    'type': r.get('type') or 'Resource',
-                    'notes': r.get('notes') or '',
-                    'is_url': link.startswith('http'),
-                })
-            subjects.append({
-                'name': class_name,
-                'count': len(class_resources),
-                'resources': class_resources,
-            })
-
-        return render_template('resources.html',
-            active_page='resources',
-            subjects=subjects,
-            chosen_classes=chosen,
-            all_classes=all_classes,
-            show_all=not bool(chosen),
-        )
-
-    # Save the user's chosen classes (from Profile). Stored as JSON on the
-    # User model and used to personalise the /resources view.
-    @app.route('/api/user/classes', methods=['POST'])
-    @api_unauthorized
-    def api_user_classes():
-        user = current_user()
-        if not user:
-            return jsonify({'error': 'unauthorized'}), 401
-        data = request.get_json() or {}
-        classes = data.get('classes', [])
-        if not isinstance(classes, list):
-            return jsonify({'error': 'classes must be a list'}), 400
-        user.chosen_classes_list = classes
-        db.session.commit()
-        return jsonify({'success': True, 'classes': user.chosen_classes_list})
-
-    @app.route('/practice')
-    @login_required
-    def practice():
-        return render_template('practice.html')
-
-    @app.route('/profile')
-    @login_required
-    def profile():
-        user_id = session.get('user_id')
-        user = current_user()
-        profile = {
-            'name': user.name or 'Student',
-            'email': user.email or 'student@example.com',
-            'initials': (user.name[:2].upper() if user.name else 'US'),
-            'school': 'IB School',
-            'program': 'IB Diploma Programme',
-        }
-        all_classes = list(resources_by_class.keys())
-        return render_template('profile.html',
-            user=user,
-            profile=profile,
-            all_classes=all_classes,
-            chosen_classes=user.chosen_classes_list if user else [],
-        )
-
-    # API routes with @api_unauthorized
-    @app.route('/api/homework', methods=['GET', 'POST'])
-    @api_unauthorized
-    def api_homework():
-        user_id = session.get('user_id')
-        if request.method == 'GET':
-            homeworks = (
-                Homework.query.filter_by(user_id=user_id)
-                .order_by(Homework.due_date.is_(None).asc(), Homework.due_date.asc(), Homework.created_at.desc())
-                .all()
-            )
-            return jsonify({'homeworks': [h.to_dict() for h in homeworks], 'count': len(homeworks)})
-
-        data = request.get_json() or {}
-        due_date = None
-        if data.get('due_date'):
-            try:
-                due_date = datetime.strptime(data['due_date'], '%Y-%m-%d').date()
-            except ValueError:
-                due_date = None
-        hw = Homework(
-            user_id=user_id,
-            title=(data.get('title') or '').strip() or 'Untitled Assignment',
-            subject=(data.get('subject') or '').strip(),
-            level=(data.get('level') or None),
-            due_date=due_date,
-            status=(data.get('status') or 'pending'),
-            description=(data.get('description') or '').strip(),
-            priority=(data.get('priority') or 'medium'),
-            assessment_type=(data.get('assessment_type') or '').strip(),
-        )
-        db.session.add(hw)
-        db.session.commit()
-        return jsonify({'success': True, 'homework': hw.to_dict()}), 201
-
-    @app.route('/api/homework/<int:homework_id>', methods=['GET', 'PUT', 'PATCH', 'DELETE'])
-    @api_unauthorized
-    def api_homework_item(homework_id):
-        user_id = session.get('user_id')
-        hw = Homework.query.filter_by(id=homework_id, user_id=user_id).first()
-        if not hw:
-            return jsonify({'error': 'not found'}), 404
-        if request.method == 'GET':
-            return jsonify({'homework': hw.to_dict()})
-        if request.method == 'DELETE':
-            db.session.delete(hw)
-            db.session.commit()
-            return jsonify({'success': True})
-        data = request.get_json() or {}
-        if 'title' in data:
-            hw.title = (data['title'] or '').strip() or hw.title
-        if 'subject' in data:
-            hw.subject = (data['subject'] or '').strip()
-        if 'level' in data:
-            hw.level = data['level'] or None
-        if 'due_date' in data:
-            if data['due_date']:
-                try:
-                    hw.due_date = datetime.strptime(data['due_date'], '%Y-%m-%d').date()
-                except ValueError:
-                    pass
-            else:
-                hw.due_date = None
-        if 'status' in data:
-            hw.status = data['status']
-        if 'description' in data:
-            hw.description = (data['description'] or '').strip()
-        if 'priority' in data:
-            hw.priority = data['priority']
-        if 'assessment_type' in data:
-            hw.assessment_type = (data['assessment_type'] or '').strip()
-        db.session.commit()
-        return jsonify({'success': True, 'homework': hw.to_dict()})
-
-    @app.route('/api/practice/questions', methods=['GET'])
-    @api_unauthorized
-    def api_practice_questions():
-        subject = request.args.get('subject', '')
-        return jsonify({
-            'questions': [],
-            'count': 0,
-            'subject': subject,
-        })
-
-    # Gmail connection route with @optionally_login_required
-    @app.route('/gmail/connect')
-    @optionally_login_required
-    def gmail_connect():
-        return render_template('gmail_connect.html')
-
-    # --- current user helper ---
-    def current_user():
-        """Return the logged-in User model instance, or None."""
-        user_id = session.get('user_id')
-        if not user_id:
-            return None
-        return db.session.get(User, user_id)
-
-    # Auth callback (Google OAuth callback endpoint). No real Google OAuth
-    # credentials are configured for this project, so this is a dev-friendly
-    # stub that signs in as a persistent demo user and sets the session.
-    # It intentionally never 404s (WS1 requirement).
-    @app.route('/auth/callback')
-    def auth_callback():
-        next_url = request.args.get('next') or url_for('dashboard')
-        email = session.get('pending_email') or 'demo@studyhub.local'
-        name = session.get('pending_name') or 'Demo Student'
-        user = User.query.filter_by(email=email).first()
-        if not user:
-            user = User(email=email, name=name, provider='google')
-            db.session.add(user)
-            db.session.commit()
-        session['user_id'] = user.id
-        session['user_name'] = user.name
-        session['user_email'] = user.email
-        session.pop('pending_email', None)
-        session.pop('pending_name', None)
-        return redirect(next_url)
-
-    # Auth routes (simple placeholder)
-    @app.route('/login')
-    def login():
-        next_url = request.args.get('next') or url_for('index')
-        return render_template('login.html', next_url=next_url)
-
-    @app.route('/logout')
-    def logout():
-        session.pop('user_id', None)
-        session.pop('user_name', None)
-        session.pop('user_email', None)
-        return redirect(url_for('index'))
-
-    @app.route('/signup')
-    def signup():
-        return render_template('login.html')
 
     return app
 

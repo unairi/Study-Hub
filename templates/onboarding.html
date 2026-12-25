@@ -1,0 +1,412 @@
+{% extends "base.html" %}
+{% from '_icons.html' import icon %}
+{% block title %}Set up Study Hub{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ---- Onboarding wizard (paper notebook, studyhub.css tokens) ---- */
+  .sh-onboarding {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .sh-step {
+    display: none;
+  }
+
+  .sh-step--active {
+    display: block;
+  }
+
+  .sh-progress {
+    display: flex;
+    align-items: center;
+    gap: var(--sh-space-3);
+    margin: 0 0 var(--sh-space-2) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .sh-progress-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--sh-radius-pill);
+    border: 1px solid var(--sh-border);
+    background: var(--sh-surface);
+    color: var(--sh-text-muted);
+    font-size: var(--sh-text-sm);
+    font-weight: 700;
+  }
+
+  .sh-progress-step--active {
+    border-color: var(--sh-accent);
+    color: var(--sh-accent);
+    background: var(--sh-accent-bg);
+  }
+
+  .sh-progress-connector {
+    flex: 1;
+    height: 1px;
+    background: var(--sh-border);
+  }
+
+  .sh-flash {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sh-space-2);
+    padding: var(--sh-space-3) var(--sh-space-4);
+    border-radius: var(--sh-radius);
+    border: 1px solid var(--sh-border);
+    margin-bottom: var(--sh-space-4);
+    font-size: var(--sh-text-sm);
+  }
+
+  .sh-flash--error {
+    border-color: var(--sh-danger);
+    background: var(--sh-danger-bg);
+    color: var(--sh-danger-text);
+  }
+
+  .sh-flash--success {
+    border-color: var(--sh-stamp);
+    background: var(--sh-stamp-bg);
+    color: var(--sh-stamp-text);
+  }
+
+  .sh-step-title {
+    font-family: var(--sh-font-serif);
+    font-size: var(--sh-text-2xl);
+    line-height: var(--sh-line-tight);
+    color: var(--sh-text);
+    margin: 0 0 var(--sh-space-2) 0;
+  }
+
+  .sh-step-desc {
+    color: var(--sh-text-secondary);
+    font-size: var(--sh-text-sm);
+    margin: 0 0 var(--sh-space-6) 0;
+  }
+
+  .sh-step-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sh-space-4);
+    margin-bottom: var(--sh-space-8);
+  }
+
+  .sh-actions {
+    display: flex;
+    gap: var(--sh-space-3);
+    margin-top: var(--sh-space-2);
+  }
+
+  .sh-actions .sh-btn--ghost {
+    color: var(--sh-text-secondary);
+  }
+
+  /* ---- Class picker ---- */
+  .sh-subjects {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sh-space-6);
+    margin: var(--sh-space-4) 0 var(--sh-space-4) 0;
+  }
+
+  .sh-subject-group {
+    margin: 0;
+  }
+
+  .sh-group-title {
+    font-family: var(--sh-font-serif);
+    font-size: var(--sh-text-lg);
+    color: var(--sh-text);
+    margin: 0 0 var(--sh-space-3) 0;
+    padding-bottom: var(--sh-space-2);
+    border-bottom: 1px solid var(--sh-border);
+  }
+
+  .sh-subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: var(--sh-space-3);
+  }
+
+  .sh-subject-card {
+    display: block;
+    border-radius: var(--sh-radius-md);
+    background: var(--sh-surface-secondary);
+    cursor: pointer;
+  }
+
+  .sh-subject-card__bd {
+    display: block;
+    padding: var(--sh-space-4) var(--sh-space-3);
+    border: 1px solid var(--sh-border);
+    border-radius: var(--sh-radius-md);
+  }
+
+  .sh-subject-card input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sh-subject-card__icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    margin-bottom: var(--sh-space-2);
+  }
+
+  .sh-subject-card__name {
+    display: block;
+    font-weight: 600;
+    color: var(--sh-text);
+    font-size: var(--sh-text-sm);
+    line-height: 1.3;
+  }
+
+  .sh-subject-card__meta {
+    font-size: var(--sh-text-xs);
+    color: var(--sh-text-muted);
+    line-height: 1;
+  }
+
+  .sh-subject-card:hover .sh-subject-card__bd {
+    border-color: var(--sh-text-muted);
+    background-color: var(--sh-surface-hover);
+  }
+
+  .sh-subject-card input:checked ~ .sh-subject-card__bd {
+    border-color: var(--sh-accent);
+    background-color: var(--sh-accent-bg);
+    box-shadow: var(--sh-shadow-sm);
+  }
+
+  .sh-hint {
+    color: var(--sh-text-secondary);
+    font-size: var(--sh-text-sm);
+    margin: var(--sh-space-2) 0 var(--sh-space-6) 0;
+  }
+
+  .sh-hint strong {
+    color: var(--sh-text);
+  }
+
+  .sh-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sh-space-2);
+  }
+
+  /* ---- Confirmation ---- */
+  .sh-confirm {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sh-space-2);
+    padding: var(--sh-space-2) var(--sh-space-4);
+    border-radius: var(--sh-radius-pill);
+    border: 1px solid var(--sh-stamp);
+    background: var(--sh-stamp-bg);
+    color: var(--sh-stamp-text);
+    font-size: var(--sh-text-sm);
+    font-weight: 700;
+    margin-bottom: var(--sh-space-4);
+  }
+
+  .sh-confirm .sh-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  @media (max-width: 480px) {
+    .sh-onboarding {
+      margin: 0 var(--sh-space-3);
+    }
+    .sh-subject-grid {
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="sh-onboarding">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="sh-flash sh-flash--{{ category }}" role="alert">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <nav class="sh-progress" aria-label="Onboarding progress">
+    {% for i in range(1, 4) %}
+      <span class="sh-progress-step{% if step == i|string %} sh-progress-step--active{% endif %}" aria-current="{% if step == i|string %}step{% endif %}">{{ i }}</span>
+      {% if i < 3 %}<span class="sh-progress-connector" aria-hidden="true"></span>{% endif %}
+    {% endfor %}
+  </nav>
+  <p class="sh-text-muted sh-mono">Step {{ step }} of 3</p>
+
+  {% set subjects_by_slug = {} %}
+  {% for group in groups %}
+    {% for subject in group.subjects %}
+      {% set _ = subjects_by_slug.update({subject.slug: subject.name}) %}
+    {% endfor %}
+  {% endfor %}
+
+  <!-- Step 1: name -->
+  <section class="sh-step{% if step == '1' %} sh-step--active{% endif %}" id="onboarding-step-1">
+    <h1 class="sh-step-title">What should we call you?</h1>
+    <p class="sh-step-desc">We'll use your name across Study Hub. You can change it later in Settings.</p>
+    <form method="post" action="/onboarding" class="sh-step-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="onboarding_step" value="1">
+      <div class="sh-field">
+        <label class="sh-label" for="onboarding-name">Name</label>
+        <input class="sh-input" id="onboarding-name" name="name" type="text"
+               value="{{ draft.name or '' }}" required autocomplete="name">
+      </div>
+      <div class="sh-actions">
+        <button class="sh-btn sh-btn--primary" type="submit" name="action" value="next">
+          Next {{ icon('chevron-right', size=16) }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Step 2: class picker -->
+  <section class="sh-step{% if step == '2' %} sh-step--active{% endif %}" id="onboarding-step-2">
+    <h1 class="sh-step-title">Pick your classes</h1>
+    <p class="sh-step-desc">Choose the IB subjects you're taking. At least one is required — you can edit this later in Settings.</p>
+
+    <div class="sh-field">
+      <label class="sh-label" for="onboarding-class-search">Search subjects</label>
+      <input class="sh-input" id="onboarding-class-search" type="search" placeholder="Filter subjects…"
+             aria-controls="onboarding-subjects" autocomplete="off">
+    </div>
+
+    <div class="sh-subjects" id="onboarding-subjects">
+      {% for group in groups %}
+        <div class="sh-subject-group" data-group="{{ group.key }}">
+          <h3 class="sh-group-title">{{ group.label }}</h3>
+          <div class="sh-subject-grid">
+            {% for subject in group.subjects %}
+              <label class="sh-subject-card" data-subject="{{ subject.slug | lower }}">
+                <input type="checkbox" name="classes" value="{{ subject.slug }}"
+                       {% if subject.slug in (draft.classes or []) %}checked{% endif %}>
+                <span class="sh-subject-card__bd">
+                  <span class="sh-subject-card__icon">{{ icon(subject.icon, size=24) }}</span>
+                  <span class="sh-subject-card__name">{{ subject.name }}</span>
+                  <span class="sh-subject-card__meta sh-mono sh-text-muted">{{ subject.level | upper }}</span>
+                </span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <p class="sh-hint">Selected: <strong id="onboarding-selected-count">{{ (draft.classes or [])|length }}</strong></p>
+
+    <form method="post" action="/onboarding" class="sh-step-form sh-actions">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="onboarding_step" value="2">
+      <button class="sh-btn sh-btn--ghost" type="submit" name="action" value="back">
+        {{ icon('chevron-left', size=16) }} Back
+      </button>
+      <button class="sh-btn sh-btn--primary" id="onboarding-next" type="submit" name="action" value="next"
+              {% if not (draft.classes or []) %}disabled{% endif %}>
+        Next {{ icon('chevron-right', size=16) }}
+      </button>
+    </form>
+  </section>
+
+  <!-- Step 3: confirmation -->
+  <section class="sh-step{% if step == '3' %} sh-step--active{% endif %}" id="onboarding-step-3">
+    <div class="sh-confirm">{{ icon('check', size=20) }} You're set</div>
+    <h1 class="sh-step-title">You're set — here's your dashboard</h1>
+    <p class="sh-step-desc">Your name and classes are saved. You can edit both later in Settings.</p>
+
+    <div class="sh-card">
+      <div class="sh-field">
+        <label class="sh-label">Name</label>
+        <p class="sh-mono">{{ draft.name or '' }}</p>
+      </div>
+      <div class="sh-field">
+        <label class="sh-label">Classes ({{ (draft.classes or [])|length }})</label>
+        <div class="sh-chips">
+          {% for slug in (draft.classes or []) %}
+            <span class="sh-chip">{{ subjects_by_slug[slug] }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <form method="post" action="/onboarding" class="sh-step-form sh-actions">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="onboarding_step" value="3">
+      <button class="sh-btn sh-btn--ghost" type="submit" name="action" value="back">
+        {{ icon('chevron-left', size=16) }} Back
+      </button>
+      <button class="sh-btn sh-btn--primary" type="submit" name="action" value="finish">
+        Finish {{ icon('chevron-right', size=16) }}
+      </button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    var container = document.getElementById('onboarding-subjects');
+    if (!container) {
+      return;
+    }
+    var checkboxes = container.querySelectorAll('input[name="classes"]');
+    var countEl = document.getElementById('onboarding-selected-count');
+    var nextBtn = document.getElementById('onboarding-next');
+    var search = document.getElementById('onboarding-class-search');
+
+    function updateCount() {
+      var n = 0;
+      checkboxes.forEach(function (cb) {
+        if (cb.checked) {
+          n += 1;
+        }
+      });
+      if (countEl) {
+        countEl.textContent = n;
+      }
+      if (nextBtn) {
+        nextBtn.disabled = n === 0;
+      }
+    }
+
+    checkboxes.forEach(function (cb) {
+      cb.addEventListener('change', updateCount);
+    });
+    updateCount();
+
+    if (search) {
+      search.addEventListener('input', function (event) {
+        var q = event.target.value.toLowerCase();
+        container.querySelectorAll('.sh-subject-group').forEach(function (group) {
+          var visible = false;
+          group.querySelectorAll('.sh-subject-card').forEach(function (card) {
+            var text = card.textContent.toLowerCase();
+            var match = q === '' || text.indexOf(q) !== -1;
+            card.style.display = match ? '' : 'none';
+            visible = visible || match;
+          });
+          group.style.display = visible ? '' : 'none';
+        });
+      });
+    }
+  })();
+</script>
+{% endblock %}

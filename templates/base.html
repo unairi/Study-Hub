@@ -3,166 +3,147 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Study Hub{% endblock %} | IB Study Center</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{% block title %}Study Hub{% endblock %} – Study Hub by Unai</title>
+    {% block stylesheets %}
     <link rel="stylesheet" href="/static/css/ib-theming.css">
+    <link rel="stylesheet" href="/static/css/studyhub.css">
+    {% endblock %}
     {% block extra_css %}{% endblock %}
     <!-- Theme applied before first paint to avoid a flash of the wrong theme.
-         Reads persisted preference (localStorage), falls back to
-         prefers-color-scheme only as the default, then sets data-theme. -->
+         Reads persisted preference (localStorage, key: sh-theme), falls back to
+         system preference, then sets data-theme="light"|"dark" on <html>. -->
     <script>
     (function () {
         var html = document.documentElement;
-        var saved = localStorage.getItem('theme');
+        var saved = localStorage.getItem('sh-theme');
+        var modes = ['light', 'dark', 'system'];
+        var mode = modes.indexOf(saved) === -1 ? 'system' : saved;
         var prefersDark = window.matchMedia &&
             window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var isDark = saved === 'dark' || (saved === null && prefersDark);
-        if (isDark) {
-            html.setAttribute('data-theme', 'dark');
-        } else {
-            html.removeAttribute('data-theme');
-        }
+        var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+        html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        html.setAttribute('data-sh-theme-mode', mode);
     })();
     </script>
 </head>
 <body>
-    <header class="ib-header">
-        <div class="ib-container">
-            <div class="ib-header-brand">
-                <h1>IB Study Hub</h1>
-                <p class="ib-tagline">International Baccalaureate • Study • Succeed</p>
-            </div>
-            <nav class="ib-navigation">
-                {% if user_id %}
-                <ul class="ib-nav-list">
-                    <li><a href="/dashboard" class="ib-nav-link {% if active_page == 'dashboard' %}ib-nav-link-active{% endif %}">Dashboard</a></li>
-                    <li><a href="/homework" class="ib-nav-link {% if active_page == 'homework' %}ib-nav-link-active{% endif %}">Homework</a></li>
-                    <li><a href="/activities" class="ib-nav-link {% if active_page == 'activities' %}ib-nav-link-active{% endif %}">Activities</a></li>
-                    <li><a href="/questions" class="ib-nav-link {% if active_page == 'questions' %}ib-nav-link-active{% endif %}">Questions</a></li>
-                    <li><a href="/resources" class="ib-nav-link {% if active_page == 'resources' %}ib-nav-link-active{% endif %}">Resources</a></li>
-                    <li><a href="/practice" class="ib-nav-link {% if active_page == 'practice' %}ib-nav-link-active{% endif %}">Practice</a></li>
-                    <li><a href="/profile" class="ib-nav-link {% if active_page == 'profile' %}ib-nav-link-active{% endif %}">Profile</a></li>
-                </ul>
-                {% else %}
-                <a href="/login" class="ib-nav-link">Sign In</a>
-                {% endif %}
+{% from '_icons.html' import icon %}
+
+<header class="sh-header">
+    <div class="sh-container">
+        <div class="sh-header-inner">
+            <a href="/" class="sh-wordmark">
+                <span class="sh-wordmark-main">Study Hub</span>
+                <span class="sh-wordmark-by">by Unai</span>
+            </a>
+
+            {% if user_id %}
+            <nav class="sh-nav" aria-label="Main navigation">
+                <a href="/dashboard" class="sh-nav-link" {% if request.path == '/dashboard' %}aria-current="page"{% endif %}>
+                    {{ icon('home') }}<span>Dashboard</span>
+                </a>
+                <a href="/homework" class="sh-nav-link" {% if request.path == '/homework' %}aria-current="page"{% endif %}>
+                    {{ icon('notebook') }}<span>Homework</span>
+                </a>
+                <a href="/resources" class="sh-nav-link" {% if request.path == '/resources' %}aria-current="page"{% endif %}>
+                    {{ icon('book') }}<span>Resources</span>
+                </a>
+                <a href="/practice" class="sh-nav-link" {% if request.path == '/practice' %}aria-current="page"{% endif %}>
+                    {{ icon('pencil') }}<span>Practice</span>
+                </a>
+                <a href="/settings" class="sh-nav-link" {% if request.path == '/settings' %}aria-current="page"{% endif %}>
+                    {{ icon('settings') }}<span>Settings</span>
+                </a>
             </nav>
-            <div class="ib-header-actions">
-                {% if user_id %}
-                <div class="ib-user-menu">
-                    <button class="ib-user-btn" onclick="toggleUserMenu()">
-                        <span class="ib-user-initials">{{ user_initials|default('U') }}</span>
+            <div class="sh-header-actions">
+                <button class="sh-theme-toggle" data-sh-theme-toggle aria-label="Switch theme" title="Theme: System">
+                    {{ icon('sun') }}
+                    <span class="sh-theme-label">System</span>
+                </button>
+                <div class="sh-user-menu">
+                    <button class="sh-user-btn" aria-haspopup="true" aria-expanded="false">
+                        <span class="sh-user-avatar">{{ user_initials|default('U') }}</span>
+                        <span class="sh-user-name">{{ user_name|default('Student') }}</span>
                     </button>
-                    <div class="ib-user-dropdown" id="user-dropdown">
-                        <div class="ib-user-info">
-                            <span class="ib-user-name">{{ user_name|default('Student') }}</span>
-                            <span class="ib-user-email">{{ user_email|default('student@example.com') }}</span>
-                        </div>
-                        <div class="ib-user-dropdown-divider"></div>
-                        <a href="/profile" class="ib-user-dropdown-item">Profile & Classes</a>
-                        <a href="/gmail/connect" class="ib-user-dropdown-item">Connect Gmail</a>
-                        <div class="ib-user-dropdown-divider"></div>
-                        <a href="/logout" class="ib-user-dropdown-item ib-user-dropdown-danger">Logout</a>
+                    <div class="sh-menu" hidden>
+                        <a class="sh-menu-item" href="/settings">{{ icon('settings', size=16) }}<span>Settings</span></a>
+                        <form method="post" action="/logout" class="sh-menu-item--form">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit">{{ icon('log-out', size=16) }}<span>Sign out</span></button>
+                        </form>
                     </div>
                 </div>
-                {% else %}
-                <a href="/login" class="ib-btn ib-btn-primary">Sign In</a>
-                {% endif %}
-                
-                <!-- Theme Toggle Button -->
-                <button class="ib-theme-toggle" onclick="toggleTheme()" title="Toggle dark mode" aria-label="Toggle dark mode">
-                    <span id="theme-sun" class="ib-theme-sun">☀️</span>
-                    <span id="theme-moon" class="ib-theme-moon" style="display:none;">🌙</span>
+            </div>
+            {% else %}
+            <div class="sh-header-actions">
+                <a href="/login" class="sh-nav-link">Sign in</a>
+                <a href="/signup" class="sh-btn sh-btn--primary">Sign up</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+{% if user_id %}
+<button class="sh-menu-toggle" id="sh-menu-toggle" aria-expanded="false" aria-controls="sh-drawer" aria-label="Open menu">
+    {{ icon('menu') }}
+</button>
+<aside class="sh-drawer" id="sh-drawer" aria-hidden="true">
+    <div class="sh-drawer-overlay"></div>
+    <div class="sh-drawer-panel">
+        <button class="sh-drawer-close" aria-label="Close menu">{{ icon('x', size=24) }}</button>
+        <nav class="sh-drawer-nav" aria-label="Navigation">
+            <a href="/dashboard" class="sh-drawer-link" {% if request.path == '/dashboard' %}aria-current="page"{% endif %}>
+                {{ icon('home') }}<span>Dashboard</span>
+            </a>
+            <a href="/homework" class="sh-drawer-link" {% if request.path == '/homework' %}aria-current="page"{% endif %}>
+                {{ icon('notebook') }}<span>Homework</span>
+            </a>
+            <a href="/resources" class="sh-drawer-link" {% if request.path == '/resources' %}aria-current="page"{% endif %}>
+                {{ icon('book') }}<span>Resources</span>
+            </a>
+            <a href="/practice" class="sh-drawer-link" {% if request.path == '/practice' %}aria-current="page"{% endif %}>
+                {{ icon('pencil') }}<span>Practice</span>
+            </a>
+            <a href="/settings" class="sh-drawer-link" {% if request.path == '/settings' %}aria-current="page"{% endif %}>
+                {{ icon('settings') }}<span>Settings</span>
+            </a>
+        </nav>
+        <div class="sh-drawer-section">
+            <div class="sh-drawer-section-title">Appearance</div>
+            <div class="sh-theme-modes">
+                <button class="sh-theme-mode" data-sh-theme-toggle data-sh-theme-mode="light">
+                    {{ icon('sun', size=16) }}<span>Light</span>
+                </button>
+                <button class="sh-theme-mode" data-sh-theme-toggle data-sh-theme-mode="dark">
+                    {{ icon('moon', size=16) }}<span>Dark</span>
+                </button>
+                <button class="sh-theme-mode" data-sh-theme-toggle data-sh-theme-mode="system">
+                    {{ icon('clock', size=16) }}<span>System</span>
                 </button>
             </div>
         </div>
-    </header>
-
-    <main class="ib-main">
-        <div class="ib-container">
-            {% block content %}{% endblock %}
+        <div class="sh-drawer-section">
+            <a class="sh-drawer-item" href="/settings">{{ icon('settings') }}<span>Settings</span></a>
+            <form method="post" action="/logout" class="sh-drawer-item sh-drawer-item--danger sh-drawer-item--form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="sh-drawer-item__btn">{{ icon('log-out') }}<span>Sign out</span></button>
+            </form>
         </div>
-    </main>
+    </div>
+</aside>
+{% endif %}
 
-    <footer class="ib-footer">
-        <div class="ib-container">
-            <p>&copy; 2026 IB Study Hub | Designed for International Baccalaureate Students</p>
-        </div>
-    </footer>
+<main class="sh-main">
+    <div class="sh-container">
+        {% block content %}{% endblock %}
+    </div>
+</main>
 
-    {% block extra_js %}{% endblock %}
-    <script>
-    // Theme toggle functionality — persists per device via localStorage.
-    function toggleTheme() {
-        const html = document.documentElement;
-        const isDark = html.getAttribute('data-theme') === 'dark';
-        const sun = document.getElementById('theme-sun');
-        const moon = document.getElementById('theme-moon');
+<div class="sh-toasts" aria-live="polite" aria-atomic="true"></div>
 
-        if (isDark) {
-            html.removeAttribute('data-theme');
-            localStorage.setItem('theme', 'light');
-            if (sun) sun.style.display = 'inline';
-            if (moon) moon.style.display = 'none';
-        } else {
-            html.setAttribute('data-theme', 'dark');
-            localStorage.setItem('theme', 'dark');
-            if (sun) sun.style.display = 'none';
-            if (moon) moon.style.display = 'inline';
-        }
-    }
-
-    // Sync theme-toggle icons to the current data-theme (head script already
-    // applied data-theme before first paint; this just sets the icons).
-    function syncThemeIcons() {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const sun = document.getElementById('theme-sun');
-        const moon = document.getElementById('theme-moon');
-        if (sun) sun.style.display = isDark ? 'none' : 'inline';
-        if (moon) moon.style.display = isDark ? 'inline' : 'none';
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-        syncThemeIcons();
-
-        // Respect prefers-color-scheme only when no preference is saved.
-        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-            if (!localStorage.getItem('theme')) {
-                if (e.matches) {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                } else {
-                    document.documentElement.removeAttribute('data-theme');
-                }
-                syncThemeIcons();
-            }
-        });
-    });
-    // User dropdown toggle
-    function toggleUserMenu() {
-        const dropdown = document.getElementById('user-dropdown');
-        if (dropdown) dropdown.classList.toggle('show');
-    }
-    
-    // Close dropdown when clicking outside
-    document.addEventListener('click', function(e) {
-        const dropdown = document.getElementById('user-dropdown');
-        const btn = document.querySelector('.ib-user-btn');
-        if (dropdown && btn && !dropdown.contains(e.target) && !btn.contains(e.target)) {
-            dropdown.classList.remove('show');
-        }
-    });
-
-    // Hide navigation until login
-    document.addEventListener('DOMContentLoaded', function() {
-        const nav = document.querySelector('.ib-navigation');
-        if (nav) {
-            const userMenu = document.querySelector('.ib-user-menu');
-            if (userMenu) {
-                nav.style.display = 'block';
-            } else {
-                nav.style.display = 'none';
-            }
-        }
-    });
-    </script>
+{% block extra_js %}{% endblock %}
+<script src="/static/js/app.js" defer></script>
 </body>
 </html>

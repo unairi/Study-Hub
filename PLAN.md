@@ -34,20 +34,29 @@
 
 - [x] **Project structure setup** — Repo initialized, Flask app skeleton, templates and blueprints created
 - [x] **Complete Flask app factory** — Added `create_app()` factory in `app.py` that registers all blueprints and sets up routes
-- [x] **Authentication routes** — `/login`, `/logout`, `/signup` routes working with templates
-- [ ] **Gmail OAuth integration** — Connect composio-gmail for auto-discovery of Google Sheets from emails
-- [ ] **Google Sheets API** — Set up Sheets discovery and resource sync from email attachments/links
-- [x] **Homework API endpoints** — Implemented `/api/homework` CRUD (create, read, update, delete) with per-user SQLite scoping
-- [ ] **Practice questions API** — Implement `/api/practice/questions` generation and filtering
-- [ ] **Progress tracking** — Add subject-level progress calculations and visualization
+- [x] **Authentication routes** — `/login`, `/logout`, `/signup` routes working with templates (Google OAuth stub replaced by email+password in Step 2)
+- [x] **Homework API endpoints** — `/api/homework` CRUD (create, read, update, delete) with per-user SQLite scoping
+- [x] **Step 2 — Email/password auth backend** — password_hash + onboarding_complete on User, signup/login/logout POST routes, CSRF protection, no Google OAuth
+- [ ] **Practice questions API** — Real questions from `content/practice.json` (Step 10)
+- [ ] **Progress tracking** — Subject-level progress calculations and visualization
 
 ---
 
 ## Up Next (Prioritized)
 
-- [ ] **Set up Gmail MCP connection** — Connect composio-gmail via OpenClaw settings to enable OAuth flow for Sheets auto-discovery.
-- [x] **Build homework API routes** — Implemented homework management API (create, read, update, delete) connecting to the homework template, plus resources filtered by chosen classes
-- [ ] **Connect Gmail OAuth and test sync** — After auth is working, connect the Gmail integration and test that Sheets are discovered from emails.
+- [x] **Step 3 — Paper-notebook design system + shell** — `static/css/studyhub.css`, fonts, icons sprite, rebuilt `base.html` (hamburger drawer, no footer, "Study Hub by Unai"), `docs/DESIGN.md`
+- [x] **Step 4 — Content pack** — `content/subjects.json`, `content/resources.json`, `content/practice.json`, `content_loader.py`, link check
+- [ ] **Step 5 — Landing + sign in/sign up pages** — New design, no Google buttons
+- [x] **Step 6 — Onboarding wizard** — Name + classes picker
+- [x] **Step 7 — Dashboard** — Real data, empty states
+- [ ] **Step 8 — Homework** — Full CRUD via modal/sheet
+- [ ] **Step 9 — Resources** — User-friendly with type filters
+- [ ] **Step 10 — Practice + Practice Exams** — Real questions, timed exams
+- [ ] **Step 11 — Settings** — Replaces Profile + Gmail
+- [ ] **Step 12 — Remove placeholders** — Delete /activities, /questions, dead code, error pages
+- [ ] **Step 13 — Mobile QA** — 320–1440px, light/dark
+- [ ] **Step 14 — Deploy** — Neon + Vercel, persistence test
+- [ ] **Step 15 — Final sweep** — Naming, Google removal
 
 ---
 
@@ -75,6 +84,7 @@
 - [x] **Git history preserved** — 28 commits showing iterative development from initial setup to enhanced subjects
 - [x] **CORE_SUBJECTS data** — 20+ IB subjects across all groups with resource categories (PDF, Archive, Notes, Video, Exam, Guide)
 - [x] **CSS design system** — Complete theming with CSS variables, subject chips, progress bars, status badges, and responsive grids
+- [x] **Step 1 — Foundation** — DATABASE_URL config (Postgres-ready, no /tmp hack), Flask-Migrate + initial migration, routes split into blueprints (`auth`, `api`, `homework`, `resources`, `practice`, `profile`, `activities`, `gmail`), `tests/test_app.py` pytest suite (12 tests, all passing), `docs/PROJECT_MAP.md`, `.env.example`
 ---
 
 ## Auth & UX fixes (see `PLAN_FIXES.md`)

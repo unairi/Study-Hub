@@ -1,95 +1,202 @@
 {% extends "base.html" %}
-{% block title %}Login | IB Study Hub{% endblock %}
+{% block title %}{% if mode == 'signup' %}Create account{% else %}Sign in{% endif %}{% endblock %}
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/studyhub.css">
+{% endblock %}
+
 {% block extra_css %}
 <style>
-    .login-page {
-        min-height: 100vh;
+    .auth-wrap {
         display: flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
+        min-height: 40vh;
+        padding: var(--sh-space-4);
+        background-color: var(--sh-surface-secondary);
     }
 
-    .login-card {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(10px);
-        border-radius: 20px;
-        padding: 40px 32px;
-        max-width: 400px;
+    @media (min-width: 640px) {
+        .auth-wrap {
+            min-height: 60vh;
+            padding: var(--sh-space-8);
+        }
+    }
+
+    .auth-card {
         width: 100%;
+        max-width: 420px;
+    }
+
+    .auth-pw-field {
+        display: flex;
+        gap: var(--sh-space-2);
+        align-items: stretch;
+    }
+
+    .auth-pw-field .sh-input {
+        flex: 1;
+        min-width: 0;
+        border-radius: var(--sh-radius-sm) 0 0 var(--sh-radius-sm);
+    }
+
+    .auth-pw-field .auth-pw-toggle {
+        border-radius: 0 var(--sh-radius-sm) var(--sh-radius-sm) 0;
+        min-height: var(--sh-touch-target);
+        padding: var(--sh-space-2) var(--sh-space-3);
+        font-size: var(--sh-text-sm);
+    }
+
+    .auth-remember-label {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--sh-space-2);
+        font-size: var(--sh-text-sm);
+        font-weight: 500;
+        color: var(--sh-text);
+        cursor: pointer;
+        margin: 0;
+    }
+
+    .auth-checkbox {
+        width: auto;
+        min-height: 20px;
+    }
+
+    .auth-hint {
+        margin: var(--sh-space-1) 0 0;
+    }
+
+    .auth-switch {
+        margin-top: var(--sh-space-6);
+        font-size: var(--sh-text-sm);
+        color: var(--sh-text-secondary);
         text-align: center;
     }
 
-    .login-card h2 {
-        font-size: 2.5rem;
-        margin-bottom: 10px;
-        background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-
-    .login-card p {
-        margin-bottom: 30px;
-        opacity: 0.8;
-        font-size: 1rem;
-    }
-
-    .google-btn {
-        width: 100%;
-        margin: 20px 0;
-        padding: 12px 24px;
-        background: white;
-        color: #333;
-        border: none;
-        border-radius: 12px;
-        font-size: 1rem;
-        font-weight: 500;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        transition: all 0.2s ease;
-    }
-
-    .google-btn:hover {
-        background: #f0f0f0;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    }
-
-    .google-btn img {
-        width: 20px;
-        height: 20px;
-    }
-
-    .signup-link {
-        margin-top: 20px;
-        opacity: 0.7;
-        font-size: 0.9rem;
-    }
-
-    .signup-link a {
-        color: #fff;
+    .auth-switch a {
+        color: var(--sh-accent);
+        font-weight: 600;
         text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    .auth-intro {
+        margin: 0 0 var(--sh-space-6) 0;
+        color: var(--sh-text-secondary);
+        font-size: var(--sh-text-sm);
+    }
+
+    .flash {
+        padding: var(--sh-space-3) var(--sh-space-4);
+        margin-bottom: var(--sh-space-4);
+        border-radius: var(--sh-radius-sm);
+        font-size: var(--sh-text-sm);
+        border: 1px solid transparent;
+    }
+
+    .flash-error {
+        background-color: var(--sh-danger-bg);
+        border-color: var(--sh-danger);
+        color: var(--sh-danger-text);
+    }
+
+    .flash-success {
+        background-color: var(--sh-stamp-bg);
+        border-color: var(--sh-stamp);
+        color: var(--sh-stamp-text);
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="login-page">
-    <div class="login-card">
-        <h2>Welcome Back</h2>
-        <p>Sign in to your IB Study Hub account</p>
-        
-        <button class="google-btn" onclick="window.location='/auth/callback'">
-            <img src="https://ssl.gstatic.com/images/branding/google/1x/googlelogo_color_272dp.png" alt="Google">
-            Continue with Google
-        </button>
-        
-        <p class="signup-link">Or <a href="/signup">create an account</a></p>
+<div class="auth-wrap">
+    <div class="sh-card auth-card">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}" role="alert">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if mode == 'signup' %}
+            <h2 class="sh-heading-3">Create account</h2>
+            <p class="auth-intro">Join Study Hub. Email and a password are all you need.</p>
+            <form method="POST" action="/signup" novalidate>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="next" value="{{ next_url or '' }}">
+                <div class="sh-field">
+                    <label class="sh-label" for="email">Email</label>
+                    <input class="sh-input" id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@school.edu">
+                </div>
+                <div class="sh-field">
+                    <label class="sh-label" for="name">Name</label>
+                    <input class="sh-input" id="name" name="name" type="text" autocomplete="name" placeholder="Your name">
+                    <p class="auth-hint sh-text-muted sh-mono">Used on your dashboard and in Settings.</p>
+                </div>
+                <div class="sh-field auth-pw-field">
+                    <label class="sh-label" for="password">Password</label>
+                    <input class="sh-input" id="password" name="password" type="password" inputmode="text" autocomplete="new-password" required>
+                    <button type="button" class="sh-btn sh-btn--ghost auth-pw-toggle" data-target="password" aria-label="Show password">Show</button>
+                    <p class="auth-hint sh-text-muted sh-mono">At least 8 characters.</p>
+                </div>
+                <div class="sh-field auth-pw-field">
+                    <label class="sh-label" for="confirm">Confirm password</label>
+                    <input class="sh-input" id="confirm" name="confirm" type="password" inputmode="text" autocomplete="new-password" required>
+                </div>
+                <div class="sh-field auth-remember">
+                    <label class="auth-remember-label" for="remember">
+                        <input class="auth-checkbox" id="remember" name="remember" type="checkbox">
+                        Keep me signed in
+                    </label>
+                </div>
+                <button class="sh-btn sh-btn--primary sh-btn--block" type="submit">Create account</button>
+            </form>
+            <p class="auth-switch">Already have an account? <a href="/login?next={{ next_url or '' }}">Sign in</a></p>
+        {% else %}
+            <h2 class="sh-heading-3">Sign in</h2>
+            <p class="auth-intro">Welcome back to Study Hub.</p>
+            <form method="POST" action="/login" novalidate>
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="next" value="{{ next_url or '' }}">
+                <div class="sh-field">
+                    <label class="sh-label" for="email">Email</label>
+                    <input class="sh-input" id="email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@school.edu">
+                </div>
+                <div class="sh-field auth-pw-field">
+                    <label class="sh-label" for="password">Password</label>
+                    <input class="sh-input" id="password" name="password" type="password" inputmode="text" autocomplete="current-password" required>
+                    <button type="button" class="sh-btn sh-btn--ghost auth-pw-toggle" data-target="password" aria-label="Show password">Show</button>
+                </div>
+                <div class="sh-field auth-remember">
+                    <label class="auth-remember-label" for="remember">
+                        <input class="auth-checkbox" id="remember" name="remember" type="checkbox">
+                        Keep me signed in
+                    </label>
+                </div>
+                <button class="sh-btn sh-btn--primary sh-btn--block" type="submit">Sign in</button>
+            </form>
+            <p class="auth-switch">New to Study Hub? <a href="/signup?next={{ next_url or '' }}">Create account</a></p>
+        {% endif %}
     </div>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (function () {
+        document.querySelectorAll('.auth-pw-toggle').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var input = document.getElementById(button.getAttribute('data-target'));
+                if (!input) {
+                    return;
+                }
+                var showing = input.type === 'text';
+                input.type = showing ? 'password' : 'text';
+                button.textContent = showing ? 'Hide' : 'Show';
+                button.setAttribute('aria-label', showing ? 'Hide password' : 'Show password');
+            });
+        });
+    })();
+</script>
 {% endblock %}

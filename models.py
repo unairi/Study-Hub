@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Study Hub database models.
 
-Defines SQLAlchemy models for Homework and other entities.
+Defines SQLAlchemy models for Homework, User and other entities.
 """
 import json
 from datetime import datetime
+import sqlalchemy as sa
 from flask_sqlalchemy import SQLAlchemy
+from werkzeug.security import generate_password_hash, check_password_hash
+
+from content_loader import subject_slugs
 
 db = SQLAlchemy()
 
@@ -88,10 +92,11 @@ class User(db.Model):
     
     Attributes:
         id: Primary key
-        email: User's email (unique)
+        email: User's email (unique, stored lowercase)
         name: User's display name
-        chosen_classes: List of class names the user is taking
-        provider: Authentication provider (google, etc.)
+        chosen_classes: List of class names the user is taking (JSON text)
+        password_hash: Werkzeug password hash (nullable until first login)
+        onboarding_complete: Whether onboarding (name + classes) is done
         created_at: When the user was created
     """
     __tablename__ = 'user'
@@ -100,8 +105,25 @@ class User(db.Model):
     email = db.Column(db.String(120), unique=True, nullable=False, index=True)
     name = db.Column(db.String(100), nullable=True)
     chosen_classes = db.Column(db.Text, nullable=True)  # JSON string of class names
-    provider = db.Column(db.String(20), default='google')
+    password_hash = db.Column(db.String(256), nullable=True)  # nullable until first login
+    onboarding_complete = db.Column(
+        db.Boolean, default=False, nullable=False, server_default=sa.false()
+    )
     created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    
+    def set_password(self, password):
+        """Hash and store the user's password."""
+        self.password_hash = generate_password_hash(password)
+    
+    def check_password(self, password):
+        """Verify a plain-text password against the stored hash.
+
+        Returns False if the user has no password hash set (e.g. accounts
+        created before email/password auth existed).
+        """
+        if not self.password_hash:
+            return False
+        return check_password_hash(self.password_hash, password)
     
     @property
     def homeworks(self):
@@ -126,5 +148,11 @@ class User(db.Model):
 
     @chosen_classes_list.setter
     def chosen_classes_list(self, classes):
-        """Store chosen classes as JSON text."""
-        self.chosen_classes = json.dumps(classes or [])
+        """Store chosen classes as JSON text.
+
+        Only subject slugs that exist in the catalogue are kept; anything else
+        is silently dropped so the stored list always matches the catalogue.
+        """
+        valid_slugs = set(subject_slugs())
+        slugs = [str(slug) for slug in (classes or []) if str(slug) in valid_slugs]
+        self.chosen_classes = json.dumps(slugs)

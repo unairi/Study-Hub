@@ -1,0 +1,163 @@
+{
+  "format": "study-hub-content-pack",
+  "version": "1.0.0",
+  "description": "Canonical IB Diploma subject catalogue for Study Hub. chosen_classes stores subject slugs.",
+  "groups": {
+    "1": "Studies in language and literature",
+    "2": "Language acquisition",
+    "3": "Individuals and societies",
+    "4": "Sciences",
+    "5": "Mathematics",
+    "core": "DP core (TOK / EE / CAS)"
+  },
+  "levels": ["hl", "sl", "both", "core"],
+  "subjects": [
+    {
+      "slug": "english-a-lit",
+      "name": "English A: Literature",
+      "group": 1,
+      "level": "both",
+      "icon": "literature"
+    },
+    {
+      "slug": "english-a-lang-lit",
+      "name": "English A: Language and Literature",
+      "group": 1,
+      "level": "both",
+      "icon": "language"
+    },
+    {
+      "slug": "spanish-b",
+      "name": "Spanish B",
+      "group": 2,
+      "level": "both",
+      "icon": "language"
+    },
+    {
+      "slug": "french-b",
+      "name": "French B",
+      "group": 2,
+      "level": "both",
+      "icon": "language"
+    },
+    {
+      "slug": "history",
+      "name": "History",
+      "group": 3,
+      "level": "both",
+      "icon": "history"
+    },
+    {
+      "slug": "geography",
+      "name": "Geography",
+      "group": 3,
+      "level": "both",
+      "icon": "geography"
+    },
+    {
+      "slug": "global-politics",
+      "name": "Global Politics",
+      "group": 3,
+      "level": "both",
+      "icon": "politics"
+    },
+    {
+      "slug": "economics",
+      "name": "Economics",
+      "group": 3,
+      "level": "both",
+      "icon": "politics"
+    },
+    {
+      "slug": "psychology",
+      "name": "Psychology",
+      "group": 3,
+      "level": "both",
+      "icon": "psychology"
+    },
+    {
+      "slug": "business-management",
+      "name": "Business Management",
+      "group": 3,
+      "level": "both",
+      "icon": "business"
+    },
+    {
+      "slug": "biology",
+      "name": "Biology",
+      "group": 4,
+      "level": "both",
+      "icon": "science"
+    },
+    {
+      "slug": "chemistry",
+      "name": "Chemistry",
+      "group": 4,
+      "level": "both",
+      "icon": "science"
+    },
+    {
+      "slug": "physics",
+      "name": "Physics",
+      "group": 4,
+      "level": "both",
+      "icon": "science"
+    },
+    {
+      "slug": "ess",
+      "name": "Environmental Systems & Societies",
+      "group": 4,
+      "level": "sl",
+      "icon": "science"
+    },
+    {
+      "slug": "math-aa-hl",
+      "name": "Mathematics: Analysis & Approaches HL",
+      "group": 5,
+      "level": "hl",
+      "icon": "math"
+    },
+    {
+      "slug": "math-aa-sl",
+      "name": "Mathematics: Analysis & Approaches SL",
+      "group": 5,
+      "level": "sl",
+      "icon": "math"
+    },
+    {
+      "slug": "math-ai-hl",
+      "name": "Mathematics: Applications & Interpretation HL",
+      "group": 5,
+      "level": "hl",
+      "icon": "math"
+    },
+    {
+      "slug": "math-ai-sl",
+      "name": "Mathematics: Applications & Interpretation SL",
+      "group": 5,
+      "level": "sl",
+      "icon": "math"
+    },
+    {
+      "slug": "tok",
+      "name": "Theory of Knowledge",
+      "group": "core",
+      "level": "core",
+      "icon": "tok"
+    },
+    {
+      "slug": "ee",
+      "name": "Extended Essay",
+      "group": "core",
+      "level": "core",
+      "icon": "ee"
+    },
+    {
+      "slug": "cas",
+      "name": "Creativity, Activity, Service",
+      "group": "core",
+      "level": "core",
+      "icon": "cas"
+    }
+  ]
+}

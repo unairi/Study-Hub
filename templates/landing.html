@@ -3,226 +3,190 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IB Study Hub - Study Management System</title>
-    <link rel="stylesheet" href="/static/css/ib-theming.css">
-    <!-- Theme applied before first paint to avoid a flash of the wrong theme -->
+    <title>Study Hub – Study Hub by Unai</title>
+    <link rel="stylesheet" href="/static/css/studyhub.css">
+    <!-- Theme applied before first paint to avoid a flash of the wrong theme. -->
     <script>
     (function () {
         var html = document.documentElement;
-        var saved = localStorage.getItem('theme');
+        var saved = localStorage.getItem('sh-theme');
+        var modes = ['light', 'dark', 'system'];
+        var mode = modes.indexOf(saved) === -1 ? 'system' : saved;
         var prefersDark = window.matchMedia &&
             window.matchMedia('(prefers-color-scheme: dark)').matches;
-        var isDark = saved === 'dark' || (saved === null && prefersDark);
-        if (isDark) {
-            html.setAttribute('data-theme', 'dark');
-        } else {
-            html.removeAttribute('data-theme');
-        }
+        var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+        html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        html.setAttribute('data-sh-theme-mode', mode);
     })();
     </script>
     <style>
-        /* Landing page specific styles */
-        .landing-page {
-            min-height: 100vh;
+        /* Landing page layout — built on studyhub.css tokens only. */
+        .landing-shell {
             display: flex;
             flex-direction: column;
+            min-height: 100vh;
+            background-color: var(--sh-surface);
+            color: var(--sh-text);
         }
-        
+
         .landing-header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 60px 0;
-            text-align: center;
+            border-bottom: 1px solid var(--sh-border);
         }
-        
-        .landing-title {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .landing-subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            margin-bottom: 40px;
-        }
-        
-        .benefit-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            padding: 40px 20px;
-        }
-        
-        .benefit-card {
-            background: var(--surface);
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: var(--ib-shadow-lg);
-            text-align: center;
-            transition: transform 0.3s ease;
-            border: 1px solid var(--ib-gray-200);
-        }
-        
-        .benefit-card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .benefit-icon {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            color: var(--ib-blue);
-        }
-        
-        .benefit-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: var(--ib-gray-800);
-        }
-        
-        .benefit-desc {
-            font-size: 1rem;
-            color: var(--ib-gray-600);
-            line-height: 1.5;
-        }
-        
-        .cta-container {
-            text-align: center;
-            padding: 40px 20px;
-            background: linear-gradient(135deg, #f5f7ff 0%, #e8eaf6 100%);
-        }
-        
-        .cta-button {
-            display: inline-flex;
+
+        .landing-header-inner {
+            display: flex;
             align-items: center;
-            gap: 12px;
-            padding: 16px 32px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            justify-content: space-between;
+            gap: var(--sh-space-3);
+            padding: var(--sh-space-4) 0;
+            flex-wrap: wrap;
         }
-        
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+
+        .landing-hero {
+            padding: var(--sh-space-10) 0 var(--sh-space-16);
         }
-        
-        .cta-button img {
-            width: 24px;
-            height: 24px;
+
+        .landing-headline {
+            font-family: var(--sh-font-serif);
+            font-size: var(--sh-text-3xl);
+            line-height: var(--sh-line-tight);
+            color: var(--sh-text);
+            font-weight: 700;
+            margin: 0 0 var(--sh-space-4) 0;
         }
-        
-        .footer {
-            background: #111827;
-            color: #e5e7eb;
-            padding: 40px 20px;
-            text-align: center;
-        }
-        
-        .footer-content {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .footer-text {
-            font-size: 0.9rem;
-            opacity: 0.7;
-        }
-        
-        /* Mobile responsiveness */
-        @media (max-width: 768px) {
-            .landing-title {
-                font-size: 2.2rem;
+
+        @media (min-width: 1024px) {
+            .landing-headline {
+                font-size: var(--sh-text-4xl);
             }
-            
-            .benefit-cards {
-                grid-template-columns: 1fr;
+        }
+
+        .landing-pitch {
+            font-size: var(--sh-text-lg);
+            color: var(--sh-text-secondary);
+            margin: 0 0 var(--sh-space-8) 0;
+            max-width: 42ch;
+        }
+
+        .landing-actions {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sh-space-3);
+        }
+
+        .landing-actions .sh-btn {
+            flex: 1;
+            justify-content: center;
+        }
+
+        @media (min-width: 640px) {
+            .landing-actions {
+                flex-direction: row;
             }
-            
-            .cta-button {
-                padding: 14px 28px;
-                font-size: 1rem;
+        }
+
+        .landing-features {
+            display: grid;
+            gap: var(--sh-space-4);
+            margin-top: var(--sh-space-10);
+        }
+
+        @media (min-width: 640px) {
+            .landing-features {
+                grid-template-columns: repeat(2, 1fr);
             }
+        }
+
+        @media (min-width: 1024px) {
+            .landing-features {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .landing-feature {
+            display: flex;
+            flex-direction: column;
+            gap: var(--sh-space-3);
+        }
+
+        .landing-feature-icon {
+            color: var(--sh-accent);
+        }
+
+        .landing-feature-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .landing-feature-title {
+            font-family: var(--sh-font-serif);
+            font-size: var(--sh-text-xl);
+            line-height: var(--sh-line-tight);
+            color: var(--sh-text);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .landing-feature-desc {
+            font-size: var(--sh-text-sm);
+            color: var(--sh-text-secondary);
+            margin: 0;
+            line-height: var(--sh-line-normal);
         }
     </style>
 </head>
-<body>
-    <div class="landing-page">
-        <!-- Header -->
-        <header class="landing-header">
-            <div class="landing-title">IB Study Hub</div>
-            <p class="landing-subtitle">Your comprehensive study management system for International Baccalaureate students</p>
-        </header>
-        
-        <!-- Main Content -->
-        <main class="landing-content">
-            <!-- Benefit Cards -->
-            <section class="benefit-cards">
-                <div class="benefit-card">
-                    <div class="benefit-icon">📚</div>
-                    <h3 class="benefit-title">Smart Homework Tracking</h3>
-                    <p class="benefit-desc">Organize and track all your IB assignments with due dates, progress tracking, and status updates. Never miss a deadline again.</p>
+<body class="landing-shell">
+{% from '_icons.html' import icon %}
+    <header class="landing-header">
+        <div class="sh-container">
+            <div class="landing-header-inner">
+                <a href="/" class="sh-wordmark">
+                    <span class="sh-wordmark-main">Study Hub</span>
+                    <span class="sh-wordmark-by">by Unai</span>
+                </a>
+                <div class="sh-header-actions">
+                    <a href="/login" class="sh-nav-link">Sign in</a>
+                    <a href="/signup" class="sh-btn sh-btn--primary">Sign up</a>
                 </div>
-                
-                <div class="benefit-card">
-                    <div class="benefit-icon">🔬</div>
-                    <h3 class="benefit-title">Integrated Resources</h3>
-                    <p class="benefit-desc">Access subject-specific resources, past papers, revision guides, and practice materials for all your IB subjects.</p>
-                </div>
-                
-                <div class="benefit-card">
-                    <div class="benefit-icon">📈</div>
-                    <h3 class="benefit-title">Personalized Dashboard</h3>
-                    <p class="benefit-desc">Get a comprehensive overview of your study progress, upcoming tasks, and performance metrics in one place.</p>
-                </div>
-                
-                <div class="benefit-card">
-                    <div class="benefit-icon">🤝</div>
-                    <h3 class="benefit-title">Community & Support</h3>
-                    <p class="benefit-desc">Connect with fellow IB students, ask questions, share resources, and get help from the study community.</p>
-                </div>
-            </section>
-            
-            <!-- Call to Action -->
-            <section class="cta-container">
-                <button class="cta-button" onclick="window.location='/login'">
-                    <img src="https://ssl.gstatic.com/images/branding/google/1x/googlelogo_color_272dp.png" alt="Google">
-                    Get Started - Sign In
-                </button>
-            </section>
-        </main>
-        
-        <!-- Footer -->
-        <footer class="footer">
-            <div class="footer-content">
-                <p class="footer-text">&copy; 2026 IB Study Hub | Designed for International Baccalaureate Students</p>
             </div>
-        </footer>
-    </div>
-    
-    <script>
-        // Add smooth scrolling for mobile
-        document.querySelectorAll('a[href^="/"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
+        </div>
+    </header>
+
+    <main class="sh-main">
+        <div class="sh-container">
+            <section class="landing-hero">
+                <h1 class="landing-headline">Your IB work, in one notebook.</h1>
+                <p class="landing-pitch">Track homework, past papers and practice questions across your subjects. Pick your classes when you sign up — email and password, that's all.</p>
+                <div class="landing-actions">
+                    <a href="/signup" class="sh-btn sh-btn--primary sh-btn--block">Create your account</a>
+                    <a href="/login" class="sh-btn sh-btn--secondary sh-btn--block">Sign in</a>
+                </div>
+                <div class="landing-features">
+                    <div class="sh-card landing-feature">
+                        <div class="landing-feature-icon">{{ icon('notebook') }}</div>
+                        <h3 class="landing-feature-title">Homework tracking</h3>
+                        <p class="landing-feature-desc">Add assignments with due dates, subjects and status so nothing slips before a deadline.</p>
+                    </div>
+                    <div class="sh-card landing-feature">
+                        <div class="landing-feature-icon">{{ icon('past-paper') }}</div>
+                        <h3 class="landing-feature-title">Resources &amp; past papers</h3>
+                        <p class="landing-feature-desc">Subject resources, revision guides and past papers for your IB classes.</p>
+                    </div>
+                    <div class="sh-card landing-feature">
+                        <div class="landing-feature-icon">{{ icon('practice') }}</div>
+                        <h3 class="landing-feature-title">Practice &amp; practice exams</h3>
+                        <p class="landing-feature-desc">Practice questions and timed practice exams to prepare for the real thing.</p>
+                    </div>
+                    <div class="sh-card landing-feature">
+                        <div class="landing-feature-icon">{{ icon('user') }}</div>
+                        <h3 class="landing-feature-title">Personal subject setup</h3>
+                        <p class="landing-feature-desc">Choose your IB subjects and classes on signup, editable later in Settings.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    {% from '_icons.html' import icon %}
 </body>
 </html>

@@ -28,11 +28,6 @@ TEMPLATE_DIR = APP_ROOT / "templates"
 # Routes that should be public (200 when logged out)
 PUBLIC_ROUTES = ["/", "/login", "/signup"]
 
-# /auth/callback is an action endpoint that sets the session and redirects;
-# it must not 404 (WS1 requirement). Tested separately so it doesn't mutate
-# the session for the other logged-out checks.
-AUTH_CALLBACK = "/auth/callback"
-
 # Routes that require login (302 redirect-to-login when logged out, 200 when in)
 PROTECTED_ROUTES = [
     "/dashboard",
@@ -85,17 +80,15 @@ def test_logged_out():
         resp = client.get(route, follow_redirects=False)
         check(resp.status_code in (401, 405), f"GET {route} -> {resp.status_code} (expect 401 JSON or 405)")
 
-    # /auth/callback sets the session — check it LAST so it doesn't affect the
-    # logged-out checks above. WS1: it must not 404.
-    resp = client.get(AUTH_CALLBACK, follow_redirects=False)
-    check(resp.status_code in (200, 302), f"GET {AUTH_CALLBACK} -> {resp.status_code} (expect 200/302, not 404)")
-
 
 def test_logged_in():
     print("\n== Logged-in route checks ==")
     client = app.test_client()
-    # Simulate login via the auth callback (sets the session)
-    client.get("/auth/callback")
+    # Simulate a logged-in session (email/password auth has no /auth/callback).
+    with client.session_transaction() as sess:
+        sess["user_id"] = 1
+        sess["user_name"] = "Smoke User"
+        sess["user_email"] = "smoke@example.com"
 
     for route in PROTECTED_ROUTES:
         resp = client.get(route, follow_redirects=False)
@@ -109,11 +102,29 @@ def test_theme_support():
 
     check("localStorage.getItem" in base, "base.html has pre-first-paint theme script")
     check("localStorage.getItem" in landing, "landing.html has pre-first-paint theme script")
-    check("ib-theme-toggle" in base, "base.html has theme toggle button")
-    check("theme-sun" in base and "theme-moon" in base, "base.html has sun/moon icons")
+    check("sh-theme-toggle" in base, "base.html has theme toggle button")
+    check("data-sh-theme-mode" in base and "sh-theme-mode" in base, "base.html has theme mode buttons")
     check("data-theme" in base or "setAttribute('data-theme'" in base, "base.html sets data-theme")
+    check('"Study Hub by Unai"' in base or "Study Hub by Unai" in base, 'product name "Study Hub by Unai" in base.html')
+    check("<meta name=\"csrf-token\"" in base, "base.html exposes CSRF token meta tag")
+    check("static/css/studyhub.css" in base, "base.html loads studyhub.css")
+    check("static/js/app.js" in base, "base.html loads static/js/app.js")
+    check("<footer" not in base and "ib-footer" not in base, "base.html has no footer")
+    check("sh-menu-toggle" in base and "sh-drawer" in base, "base.html has mobile drawer shell")
+    check('action="/logout"' in base and 'method="post"' in base, "base.html signs out via POST form")
 
-    css = (APP_ROOT / "static" / "css" / "ib-theming.css").read_text()
+    studyhub = (APP_ROOT / "static" / "css" / "studyhub.css").read_text()
+    css = studyhub + "\n" + (APP_ROOT / "static" / "css" / "ib-theming.css").read_text()
+    for token in ["--surface", "--text", "--border", "--brand", "--muted", "--radius"]:
+        check(token in css, f"CSS defines token {token}")
+    for size in ["--space-4", "--space-6", "--space-8"]:
+        check(size in css, f"CSS defines spacing token {size}")
+    check("--touch-target" in css, "CSS defines minimum touch target")
+    check("[data-theme=\"dark\"]" in css, "CSS has dark-mode token overrides")
+    check("--sh-accent" in studyhub, "studyhub.css defines the highlighter accent token")
+    check("--sh-stamp" in studyhub, "studyhub.css defines the stamp green token")
+    check("font-family: 'Fraunces'" in studyhub, "studyhub.css self-hosts Fraunces")
+    check("font-family: 'Instrument Sans'" in studyhub, "studyhub.css self-hosts Instrument Sans")
     for token in ["--surface", "--text", "--border", "--brand", "--muted", "--radius"]:
         check(token in css, f"CSS defines token {token}")
     for size in ["--space-4", "--space-6", "--space-8"]:
