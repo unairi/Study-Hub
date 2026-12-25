@@ -109,6 +109,7 @@ class User(db.Model):
     onboarding_complete = db.Column(
         db.Boolean, default=False, nullable=False, server_default=sa.false()
     )
+    theme_pref = db.Column(db.String(20), default='system', nullable=False)  # 'light' | 'dark' | 'system'
     created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
     
     def set_password(self, password):
@@ -156,3 +157,42 @@ class User(db.Model):
         valid_slugs = set(subject_slugs())
         slugs = [str(slug) for slug in (classes or []) if str(slug) in valid_slugs]
         self.chosen_classes = json.dumps(slugs)
+
+
+class PracticeAttempt(db.Model):
+    """Practice attempt record for tracking user practice/exam results.
+
+    Attributes:
+        id: Primary key
+        user_id: ID of the user who took the attempt
+        subject_slug: Subject slug the attempt was for
+        mode: 'quick' or 'exam'
+        score: Number of correct answers
+        total: Total number of questions
+        duration_seconds: How long the attempt took
+        created_at: When the attempt was created
+    """
+    __tablename__ = 'practice_attempt'
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, nullable=False, index=True)
+    subject_slug = db.Column(db.String(100), nullable=False, index=True)
+    mode = db.Column(db.String(20), nullable=False)  # 'quick' or 'exam'
+    score = db.Column(db.Integer, nullable=False, default=0)
+    total = db.Column(db.Integer, nullable=False, default=0)
+    duration_seconds = db.Column(db.Integer, nullable=False, default=0)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+
+    def to_dict(self):
+        """Convert attempt to dictionary for JSON serialization."""
+        return {
+            'id': self.id,
+            'user_id': self.user_id,
+            'subject_slug': self.subject_slug,
+            'mode': self.mode,
+            'score': self.score,
+            'total': self.total,
+            'percent': round(self.score / self.total * 100) if self.total else 0,
+            'duration_seconds': self.duration_seconds,
+            'created_at': self.created_at.isoformat() if self.created_at else None,
+        }
