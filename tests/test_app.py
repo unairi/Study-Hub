@@ -64,7 +64,7 @@ PROTECTED_ROUTES = [
     '/homework',
     '/resources',
     '/practice',
-    '/profile',
+    '/settings',
 ]
 # /activities and /questions were removed in step 12 (replaced by Practice).
 
@@ -147,7 +147,7 @@ PROTECTED_ROUTES = [
     '/homework',
     '/resources',
     '/practice',
-    '/profile',
+    '/settings',
 ]
 # /activities and /questions were removed in step 12 (replaced by Practice).
 
