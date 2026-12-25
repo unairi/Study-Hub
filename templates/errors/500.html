@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong – Study Hub by Unai{% endblock %}
+{% block content %}
+<section class="sh-card sh-card--raised" style="max-width: 520px; margin: 0 auto; text-align: center;">
+    <div class="sh-empty">
+        {{ icon('alert', size=48) }}
+        <h2 class="sh-empty-title">Something went wrong</h2>
+        <p>We hit an unexpected error. Please try again or go home and start from there.</p>
+        <a href="/" class="sh-btn sh-btn--primary">Go home</a>
+    </div>
+</section>
+{% endblock %}

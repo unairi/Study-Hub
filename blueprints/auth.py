@@ -6,10 +6,17 @@ via the ``require_csrf`` hook registered in ``app.py``.
 
 from urllib.parse import urlparse
 
-from flask import Blueprint, flash, render_template, request, session, redirect, url_for
+from flask import Blueprint, flash, jsonify, render_template, request, session, redirect, url_for
 
 from content_loader import subject_groups, subjects
 from models import db, User
+from security import (
+    change_email,
+    change_password,
+    current_user,
+    delete_account,
+    login_required,
+)
 
 auth_bp = Blueprint('auth', __name__)
 
@@ -142,6 +149,144 @@ def signup():
 def logout():
     session.clear()
     return redirect(url_for('index'))
+
+
+@auth_bp.route('/profile', methods=['GET'], endpoint='profile')
+@login_required
+def profile_redirect():
+    """/profile has been replaced by /settings."""
+    return redirect(url_for('auth.settings'))
+
+
+@auth_bp.route('/settings', methods=['GET'], endpoint='settings')
+@login_required
+def settings():
+    """Settings page: account, classes, appearance, sign out, danger zone."""
+    user = current_user()
+    if user is None:
+        # Session refers to a missing account; treat as logged out.
+        session.clear()
+        return redirect(url_for('auth.login'))
+
+    catalogue = subjects()
+    groups = _onboarding_groups(catalogue)
+    return render_template(
+        'settings.html',
+        user=user,
+        groups=groups,
+    )
+
+
+@auth_bp.route('/settings/account', methods=['POST'], endpoint='settings_account')
+@login_required
+def settings_account():
+    """Update display name / email, or change password (password-confirmed)."""
+    user = current_user()
+    if user is None:
+        session.clear()
+        return redirect(url_for('auth.login'))
+
+    action = (request.form.get('action') or '').strip()
+
+    if action == 'change_password':
+        current_password = request.form.get('current_password') or ''
+        new_password = request.form.get('new_password') or ''
+        confirm = request.form.get('confirm_password') or ''
+        if not user.check_password(current_password):
+            flash('Current password is incorrect.', 'error')
+            return redirect(url_for('auth.settings'))
+        if len(new_password) < PASSWORD_MIN_LENGTH:
+            flash('New password must be at least 8 characters.', 'error')
+            return redirect(url_for('auth.settings'))
+        if new_password != confirm:
+            flash('New password and confirmation do not match.', 'error')
+            return redirect(url_for('auth.settings'))
+        change_password(user, new_password)
+        flash('Password changed.', 'success')
+
+    elif action == 'update_account':
+        name = (request.form.get('name') or '').strip() or None
+        new_email = (request.form.get('email') or '').strip().lower()
+        current_password = request.form.get('current_password') or ''
+        if not new_email:
+            flash('Email is required.', 'error')
+            return redirect(url_for('auth.settings'))
+        ok, err = change_email(user, new_email, current_password)
+        if not ok:
+            flash(err or 'Could not update email.', 'error')
+            return redirect(url_for('auth.settings'))
+        user.name = name
+        db.session.commit()
+        session['user_name'] = user.name or ''
+        session['user_email'] = user.email
+        flash('Account updated.', 'success')
+
+    else:
+        flash('Invalid request.', 'error')
+
+    return redirect(url_for('auth.settings'))
+
+
+@auth_bp.route('/settings/classes', methods=['POST'], endpoint='settings_classes')
+@login_required
+def settings_classes():
+    """Save the user's chosen classes (min 1, catalogue slugs only)."""
+    user = current_user()
+    if user is None:
+        session.clear()
+        return redirect(url_for('auth.login'))
+
+    catalogue = subjects()
+    valid_slugs = {s['slug'] for s in catalogue}
+    classes = [c for c in request.form.getlist('classes') if c in valid_slugs]
+    if not classes:
+        flash('Pick at least one class to continue.', 'error')
+        return redirect(url_for('auth.settings'))
+    user.chosen_classes_list = classes
+    db.session.commit()
+    flash('Classes saved.', 'success')
+    return redirect(url_for('auth.settings'))
+
+
+@auth_bp.route('/settings/theme', methods=['POST'], endpoint='settings_theme')
+@login_required
+def settings_theme():
+    """Persist the user's theme preference (light / dark / system)."""
+    user = current_user()
+    if user is None:
+        return jsonify({'error': 'unauthorized'}), 401
+
+    data = request.get_json(silent=True) or {}
+    theme = (data.get('theme') or request.form.get('theme') or '').strip()
+    if theme not in ('light', 'dark', 'system'):
+        return jsonify({'error': 'Invalid theme.'}), 400
+    user.theme_pref = theme
+    db.session.commit()
+    return jsonify({'success': True, 'theme': theme})
+
+
+@auth_bp.route('/settings/delete', methods=['POST'], endpoint='settings_delete')
+@login_required
+def settings_delete():
+    """Delete the account after typed email confirmation, then log out."""
+    user = current_user()
+    if user is None:
+        session.clear()
+        return redirect(url_for('auth.login'))
+
+    confirm_email = (request.form.get('email') or '').strip().lower()
+    if confirm_email != (user.email or '').lower():
+        flash("The email address doesn't match your account.", 'error')
+        return redirect(url_for('auth.settings'))
+
+    ok, err = delete_account(user, confirm_email=confirm_email)
+    if not ok:
+        flash(err or 'Could not delete account.', 'error')
+        return redirect(url_for('auth.settings'))
+
+    session.clear()
+    flash('Your account has been deleted.', 'success')
+    return redirect(url_for('auth.login'))
 
 
 @auth_bp.route('/onboarding', methods=['GET', 'POST'], endpoint='onboarding')

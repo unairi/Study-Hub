@@ -6,7 +6,7 @@ Jinja context processors, and route handlers.
 """
 
 import os
-from flask import Flask, render_template, request, session, redirect, url_for
+from flask import Flask, render_template, request, session, redirect, url_for, jsonify
 
 from blueprints import register_blueprints
 from models import db, User
@@ -315,6 +315,21 @@ def create_app():
         # Show landing page for logged-out users
         return render_template('landing.html')
 
+    # ------------------------------------------------------------------ Error pages
+    # HTML errors render the styled paper-notebook error pages; /api/* routes
+    # return JSON so API clients never receive an HTML error page.
+    @app.errorhandler(404)
+    def _not_found(e):
+        if request.path.startswith('/api/'):
+            return jsonify({'error': 'not found'}), 404
+        return render_template('errors/404.html'), 404
+
+    @app.errorhandler(500)
+    def _server_error(e):
+        if request.path.startswith('/api/'):
+            return jsonify({'error': 'internal server error'}), 500
+        return render_template('errors/500.html'), 500
+
     # Context processor to make user info available in all templates
     @app.context_processor
     def inject_context():
@@ -322,12 +337,18 @@ def create_app():
         user_name = session.get('user_name', 'Student')
         user_email = session.get('user_email', 'student@example.com')
         user_initials = user_name[:2].upper() if user_name else 'U'
+        user_theme_pref = 'system'
+        if user_id:
+            user = db.session.get(User, user_id)
+            if user and user.theme_pref:
+                user_theme_pref = user.theme_pref
 
         return dict(
             user_id=user_id,
             user_name=user_name,
             user_email=user_email,
             user_initials=user_initials,
+            user_theme_pref=user_theme_pref,
             csrf_token=csrf_token,
         )
 

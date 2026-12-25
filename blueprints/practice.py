@@ -11,9 +11,3 @@ practice_bp = Blueprint('practice', __name__)
 @login_required
 def practice():
     return render_template('practice.html')
-
-
-@practice_bp.route('/questions', endpoint='questions')
-@login_required
-def questions():
-    return render_template('questions.html')

@@ -1410,3 +1410,158 @@ h3 {
   --subject-arts: #D66A6A;
   --subject-core: #C8915E;
 }
+
+/* ------------------------------------------------------------------ Flash messages */
+.sh-flash {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sh-space-2);
+  padding: var(--sh-space-3) var(--sh-space-4);
+  border-radius: var(--sh-radius);
+  border: 1px solid var(--sh-border);
+  margin-bottom: var(--sh-space-4);
+  font-size: var(--sh-text-sm);
+}
+.sh-flash--error {
+  border-color: var(--sh-danger);
+  background: var(--sh-danger-bg);
+  color: var(--sh-danger-text);
+}
+.sh-flash--success {
+  border-color: var(--sh-stamp);
+  background: var(--sh-stamp-bg);
+  color: var(--sh-stamp-text);
+}
+
+/* ------------------------------------------------------------------ Settings (step 11) */
+.sh-settings {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.sh-settings-section {
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-md);
+  background: var(--sh-surface);
+  padding: var(--sh-space-6);
+  margin-bottom: var(--sh-space-6);
+  box-shadow: var(--sh-shadow-sm);
+}
+
+.sh-settings-section--danger {
+  border-color: var(--sh-danger);
+}
+
+.sh-settings-section h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sh-space-2);
+  margin: 0 0 var(--sh-space-2) 0;
+}
+
+.sh-settings-section h2 .sh-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.sh-settings-section p {
+  margin: 0 0 var(--sh-space-6) 0;
+}
+
+/* Class picker (mirrors the onboarding picker) */
+.sh-subjects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sh-space-6);
+  margin: var(--sh-space-4) 0 var(--sh-space-4) 0;
+}
+.sh-subject-group {
+  margin: 0;
+}
+.sh-group-title {
+  font-family: var(--sh-font-serif);
+  font-size: var(--sh-text-lg);
+  color: var(--sh-text);
+  margin: 0 0 var(--sh-space-3) 0;
+  padding-bottom: var(--sh-space-2);
+  border-bottom: 1px solid var(--sh-border);
+}
+.sh-subject-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--sh-space-3);
+}
+.sh-subject-card {
+  display: block;
+  border-radius: var(--sh-radius-md);
+  background: var(--sh-surface-secondary);
+  cursor: pointer;
+}
+.sh-subject-card__bd {
+  display: block;
+  padding: var(--sh-space-4) var(--sh-space-3);
+  border: 1px solid var(--sh-border);
+  border-radius: var(--sh-radius-md);
+}
+.sh-subject-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.sh-subject-card__icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-bottom: var(--sh-space-2);
+}
+.sh-subject-card__name {
+  display: block;
+  font-weight: 600;
+  color: var(--sh-text);
+  font-size: var(--sh-text-sm);
+  line-height: 1.3;
+}
+.sh-subject-card__meta {
+  font-size: var(--sh-text-xs);
+  color: var(--sh-text-muted);
+  line-height: 1;
+}
+.sh-subject-card:hover .sh-subject-card__bd {
+  border-color: var(--sh-text-muted);
+  background-color: var(--sh-surface-hover);
+}
+.sh-subject-card input:checked ~ .sh-subject-card__bd {
+  border-color: var(--sh-accent);
+  background-color: var(--sh-accent-bg);
+  box-shadow: var(--sh-shadow-sm);
+}
+.sh-hint {
+  color: var(--sh-text-secondary);
+  font-size: var(--sh-text-sm);
+  margin: var(--sh-space-2) 0 var(--sh-space-6) 0;
+}
+.sh-hint strong {
+  color: var(--sh-text);
+}
+
+/* Theme picker */
+.sh-theme-picker {
+  display: flex;
+  gap: var(--sh-space-2);
+  margin: var(--sh-space-4) 0 var(--sh-space-4) 0;
+  flex-wrap: wrap;
+}
+.sh-theme-picker .sh-theme-mode {
+  flex: 0 1 auto;
+  min-width: 100px;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .sh-settings {
+    margin: 0 var(--sh-space-3);
+  }
+  .sh-settings-section {
+    padding: var(--sh-space-4);
+  }
+}

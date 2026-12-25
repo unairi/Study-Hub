@@ -4,21 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    {% if user_id %}<meta name="sh-theme-server" content="{{ user_theme_pref }}">{% endif %}
     <title>{% block title %}Study Hub{% endblock %} – Study Hub by Unai</title>
     {% block stylesheets %}
-    <link rel="stylesheet" href="/static/css/ib-theming.css">
     <link rel="stylesheet" href="/static/css/studyhub.css">
     {% endblock %}
     {% block extra_css %}{% endblock %}
     <!-- Theme applied before first paint to avoid a flash of the wrong theme.
-         Reads persisted preference (localStorage, key: sh-theme), falls back to
-         system preference, then sets data-theme="light"|"dark" on <html>. -->
+         Logged-in users: the account preference (theme_pref) wins and is
+         mirrored into localStorage so the runtime JS stays in sync.
+         Logged-out users: persist per device in localStorage (key: sh-theme),
+         fall back to system preference. -->
     <script>
     (function () {
         var html = document.documentElement;
-        var saved = localStorage.getItem('sh-theme');
-        var modes = ['light', 'dark', 'system'];
-        var mode = modes.indexOf(saved) === -1 ? 'system' : saved;
+        var MODES = ['light', 'dark', 'system'];
+        var loggedIn = {{ 'true' if user_id else 'false' }};
+        var meta = document.querySelector('meta[name="sh-theme-server"]');
+        var serverMode = meta ? meta.getAttribute('content') : null;
+        var mode;
+        if (loggedIn && MODES.indexOf(serverMode) !== -1) {
+            mode = serverMode;
+            localStorage.setItem('sh-theme', mode);
+        } else {
+            var saved = localStorage.getItem('sh-theme');
+            mode = MODES.indexOf(saved) === -1 ? 'system' : saved;
+        }
         var prefersDark = window.matchMedia &&
             window.matchMedia('(prefers-color-scheme: dark)').matches;
         var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
@@ -52,9 +63,6 @@
                 <a href="/practice" class="sh-nav-link" {% if request.path == '/practice' %}aria-current="page"{% endif %}>
                     {{ icon('pencil') }}<span>Practice</span>
                 </a>
-                <a href="/settings" class="sh-nav-link" {% if request.path == '/settings' %}aria-current="page"{% endif %}>
-                    {{ icon('settings') }}<span>Settings</span>
-                </a>
             </nav>
             <div class="sh-header-actions">
                 <button class="sh-theme-toggle" data-sh-theme-toggle aria-label="Switch theme" title="Theme: System">
@@ -67,7 +75,6 @@
                         <span class="sh-user-name">{{ user_name|default('Student') }}</span>
                     </button>
                     <div class="sh-menu" hidden>
-                        <a class="sh-menu-item" href="/settings">{{ icon('settings', size=16) }}<span>Settings</span></a>
                         <form method="post" action="/logout" class="sh-menu-item--form">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button type="submit">{{ icon('log-out', size=16) }}<span>Sign out</span></button>
@@ -106,9 +113,6 @@
             <a href="/practice" class="sh-drawer-link" {% if request.path == '/practice' %}aria-current="page"{% endif %}>
                 {{ icon('pencil') }}<span>Practice</span>
             </a>
-            <a href="/settings" class="sh-drawer-link" {% if request.path == '/settings' %}aria-current="page"{% endif %}>
-                {{ icon('settings') }}<span>Settings</span>
-            </a>
         </nav>
         <div class="sh-drawer-section">
             <div class="sh-drawer-section-title">Appearance</div>
@@ -125,7 +129,6 @@
             </div>
         </div>
         <div class="sh-drawer-section">
-            <a class="sh-drawer-item" href="/settings">{{ icon('settings') }}<span>Settings</span></a>
             <form method="post" action="/logout" class="sh-drawer-item sh-drawer-item--danger sh-drawer-item--form">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <button type="submit" class="sh-drawer-item__btn">{{ icon('log-out') }}<span>Sign out</span></button>

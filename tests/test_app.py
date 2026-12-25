@@ -62,14 +62,11 @@ PUBLIC_ROUTES = ['/', '/login', '/signup']
 PROTECTED_ROUTES = [
     '/dashboard',
     '/homework',
-    '/activities',
-    '/questions',
     '/resources',
     '/practice',
     '/profile',
-    '/gmail/connect',
 ]
-# /homework/new now redirects (GET) to /homework where the create modal lives.
+# /activities and /questions were removed in step 12 (replaced by Practice).
 
 API_ROUTES = ['/api/homework', '/api/user/classes', '/api/practice/questions']
 
@@ -148,14 +145,11 @@ PUBLIC_ROUTES = ['/', '/login', '/signup']
 PROTECTED_ROUTES = [
     '/dashboard',
     '/homework',
-    '/activities',
-    '/questions',
     '/resources',
     '/practice',
     '/profile',
-    '/gmail/connect',
 ]
-# /homework/new now redirects (GET) to /homework where the create modal lives.
+# /activities and /questions were removed in step 12 (replaced by Practice).
 
 API_ROUTES = ['/api/homework', '/api/user/classes', '/api/practice/questions']
 
@@ -392,6 +386,83 @@ def test_no_500_errors_logged_in(logged_in_client):
     for route in ALL_ROUTES:
         resp = logged_in_client.get(route, follow_redirects=False)
         assert resp.status_code != 500, f'{route} returned 500 when logged in'
+
+
+# ---------------------------------------------------------------------------
+# Step 12: error pages and removed routes
+# ---------------------------------------------------------------------------
+
+REMOVED_ROUTES = ['/activities', '/questions', '/gmail/connect']
+
+NAV_TARGETS = ['/dashboard', '/homework', '/resources', '/practice']
+
+
+def test_removed_routes_return_404(logged_in_client):
+    """Removed routes (/activities, /questions, /gmail/connect) are gone."""
+    for route in REMOVED_ROUTES:
+        resp = logged_in_client.get(route, follow_redirects=False)
+        assert resp.status_code == 404, f'{route} returned {resp.status_code}, expected 404'
+
+
+def test_removed_routes_return_404_logged_out(client):
+    """Removed routes return 404 (not a redirect/500) when logged out."""
+    for route in REMOVED_ROUTES:
+        resp = client.get(route, follow_redirects=False)
+        assert resp.status_code == 404, f'{route} returned {resp.status_code}, expected 404'
+
+
+def test_unknown_url_renders_styled_404(client):
+    """An unknown URL returns the styled paper-notebook 404 page when logged out."""
+    resp = client.get('/definitely-not-a-real-page', follow_redirects=False)
+    assert resp.status_code == 404
+    html = resp.get_data(as_text=True)
+    assert 'Page not found' in html
+    assert 'Study Hub by Unai' in html
+    assert 'Go home' in html
+    assert '<footer' not in html
+
+
+def test_unknown_url_renders_styled_404_logged_in(logged_in_client, app):
+    """An unknown URL returns the styled 404 page when logged in (complete user)."""
+    _make_user(app, email='alice@example.com', name='Alice', onboarding_complete=True)
+    resp = logged_in_client.get('/definitely-not-a-real-page', follow_redirects=False)
+    assert resp.status_code == 404
+    html = resp.get_data(as_text=True)
+    assert 'Page not found' in html
+
+
+def test_nav_targets_return_200_logged_in(logged_in_client):
+    """Every nav/drawer target returns 200 when logged in."""
+    for route in NAV_TARGETS:
+        resp = logged_in_client.get(route, follow_redirects=False)
+        assert resp.status_code == 200, f'{route} returned {resp.status_code}, expected 200'
+
+
+def test_simulated_error_renders_500(app, client):
+    """A simulated server error renders the styled paper-notebook 500 page (HTML)."""
+    _make_user(app, email='alice@example.com', name='Alice', onboarding_complete=True)
+    with client.session_transaction() as sess:
+        sess['user_id'] = 1
+        sess['user_name'] = 'Alice'
+        sess['user_email'] = 'alice@example.com'
+
+    @app.route('/__simulate_500')
+    def _simulate_500():
+        raise RuntimeError('simulated server error')
+
+    app.config['PROPAGATE_EXCEPTIONS'] = False
+    resp = client.get('/__simulate_500', follow_redirects=False)
+    assert resp.status_code == 500
+    html = resp.get_data(as_text=True)
+    assert 'Something went wrong' in html
+    assert 'Study Hub by Unai' in html
+
+
+def test_api_404_returns_json(client):
+    """A 404 under /api/* returns JSON, not HTML."""
+    resp = client.get('/api/does-not-exist', follow_redirects=False)
+    assert resp.status_code == 404
+    assert resp.get_json() == {'error': 'not found'}
 
 
 # ---------------------------------------------------------------------------
@@ -941,6 +1012,212 @@ def test_delete_account_cascades_homework(app):
         ok, err = delete_account(user2, 'Wrong')
         assert ok is False
         assert User.query.filter_by(email='karl@example.com').first() is not None
+
+
+# ---------------------------------------------------------------------------
+# Step 11: Settings
+# ---------------------------------------------------------------------------
+
+def _settings_csrf(client):
+    """GET /settings and return the CSRF token bound to the session."""
+    client.get('/settings')
+    with client.session_transaction() as sess:
+        return sess.get('csrf_token')
+
+
+def test_settings_page_logged_in(logged_in_client, app):
+    _make_user(app, email='alice@example.com', password='Secret1234', name='Alice', onboarding_complete=True)
+    _login(logged_in_client, email='alice@example.com', password='Secret1234')
+    resp = logged_in_client.get('/settings', follow_redirects=False)
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert 'Settings' in html
+    assert 'Account' in html
+    assert 'My classes' in html
+    assert 'Appearance' in html
+    assert 'Sign out' in html
+    assert 'Danger zone' in html
+    assert 'static/css/studyhub.css' in html
+    assert 'gmail' not in html.lower()
+    assert 'google' not in html.lower()
+    assert 'action="/logout"' in html and 'method="post"' in html
+
+
+def test_settings_redirects_logged_out(client):
+    resp = client.get('/settings', follow_redirects=False)
+    assert resp.status_code == 302
+    assert 'login' in (resp.headers.get('Location') or '')
+
+
+def test_settings_update_account_name_email(logged_in_client, app):
+    _make_user(app, email='alice@example.com', password='Secret1234', name='Alice')
+    _login(logged_in_client, email='alice@example.com', password='Secret1234')
+    csrf = _settings_csrf(logged_in_client)
+    resp = logged_in_client.post('/settings/account', data={
+        'action': 'update_account',
+        'name': 'Alice Smith',
+        'email': 'alice.smith@example.com',
+        'current_password': 'Secret1234',
+        'csrf_token': csrf,
+    }, follow_redirects=False)
+    assert resp.status_code == 302
+    assert resp.headers.get('Location') == '/settings'
+    with app.app_context():
+        user = User.query.filter_by(email='alice.smith@example.com').first()
+        assert user is not None
+        assert user.name == 'Alice Smith'
+    resp = logged_in_client.get('/settings', follow_redirects=False)
+    html = resp.get_data(as_text=True)
+    assert 'alice.smith@example.com' in html
+    assert 'Alice Smith' in html
+
+
+def test_settings_change_email_wrong_password_rejected(logged_in_client, app):
+    _make_user(app, email='alice@example.com', password='Secret1234', name='Alice')
+    _login(logged_in_client, email='alice@example.com', password='Secret1234')
+    csrf = _settings_csrf(logged_in_client)
+    resp = logged_in_client.post('/settings/account', data={
+        'action': 'update_account',
+        'name': 'Alice',
+        'email': 'alice.new@example.com',
+        'current_password': 'WrongPassword',
+        'csrf_token': csrf,
+    }, follow_redirects=True)
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert 'Current password is incorrect.' in html
+    with app.app_context():
+        user = User.query.filter_by(email='alice@example.com').first()
+        assert user.email == 'alice@example.com'
+
+
+def test_settings_change_email_duplicate_rejected(logged_in_client, app):
+    _make_user(app, email='alice@example.com', password='Secret1234', name='Alice')
+    _make_user(app, email='bob@example.com', password='Secret1234', name='Bob')
+    _login(logged_in_client, email='alice@example.com', password='Secret1234')
+    csrf = _settings_csrf(logged_in_client)
+    resp = logged_in_client.post('/settings/account', data={
+        'action': 'update_account',
+        'name': 'Alice',
+        'email': 'bob@example.com',
+        'current_password': 'Secret1234',
+        'csrf_token': csrf,
+    }, follow_redirects=True)
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert 'That email is already in use.' in html
+
+
+def test_settings_change_password_persists_relogin(app, client):
+    _make_user(app, email='alice@example.com', password='OldPass1234', name='Alice')
+    _login(client, email='alice@example.com', password='OldPass1234')
+    csrf = _settings_csrf(client)
+    resp = client.post('/settings/account', data={
+        'action': 'change_password',
+        'current_password': 'OldPass1234',
+        'new_password': 'NewPass1234',
+        'confirm_password': 'NewPass1234',
+        'csrf_token': csrf,
+    }, follow_redirects=False)
+    assert resp.status_code == 302
+    assert resp.headers.get('Location') == '/settings'
+    # Log out by clearing the session directly; old password must fail.
+    with client.session_transaction() as sess:
+        sess.clear()
+    _login(client, email='alice@example.com', password='OldPass1234')
+    assert client.get('/dashboard', follow_redirects=False).status_code == 302
+    resp = _login(client, email='alice@example.com', password='NewPass1234')
+    assert resp.status_code == 302
+    assert resp.headers.get('Location') == '/dashboard'
+
+
+def test_settings_save_classes(app, client):
+    _make_user(app, email='alice@example.com', password='Secret1234', name='Alice', onboarding_complete=True)
+    _login(client, email='alice@example.com', password='Secret1234')
+    csrf = _settings_csrf(client)
+    resp = client.post('/settings/classes', data={
+        'csrf_token': csrf,
+        'classes': ['english-a-lit', 'math-aa-hl'],
+    }, follow_redirects=False)
+    assert resp.status_code == 302
+    assert resp.headers.get('Location') == '/settings'
+    with app.app_context():
+        user = User.query.filter_by(email='alice@example.com').first()
+        assert user.chosen_classes_list == ['english-a-lit', 'math-aa-hl']
+
+
+def test_settings_classes_requires_min_one(app, client):
+    _make_user(app, email='alice@example.com', password='Secret1234', name='Alice', onboarding_complete=True)
+    _login(client, email='alice@example.com', password='Secret1234')
+    csrf = _settings_csrf(client)
+    resp = client.post('/settings/classes', data={
+        'csrf_token': csrf,
+    }, follow_redirects=True)
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert 'Pick at least one class' in html
+    with app.app_context():
+        user = User.query.filter_by(email='alice@example.com').first()
+        assert user.chosen_classes_list == []
+
+
+def test_settings_theme_persists(app, client):
+    _make_user(app, email='alice@example.com', password='Secret1234', name='Alice', onboarding_complete=True)
+    _login(client, email='alice@example.com', password='Secret1234')
+    csrf = _settings_csrf(client)
+    resp = client.post('/settings/theme', data={
+        'csrf_token': csrf,
+        'theme': 'dark',
+    }, follow_redirects=False)
+    assert resp.status_code == 200
+    assert resp.get_json() == {'success': True, 'theme': 'dark'}
+    with app.app_context():
+        user = User.query.filter_by(email='alice@example.com').first()
+        assert user.theme_pref == 'dark'
+    resp = client.get('/settings', follow_redirects=False)
+    html = resp.get_data(as_text=True)
+    assert 'name="sh-theme-server" content="dark"' in html
+
+
+def test_settings_delete_account_logs_out_and_frees_email(app, client):
+    _make_user(app, email='judy@example.com', password='Pass1234', name='Judy')
+    with app.app_context():
+        user = User.query.filter_by(email='judy@example.com').first()
+        user_id = user.id
+        hw = Homework(user_id=user_id, title='HW', subject='Math', status='pending')
+        db.session.add(hw)
+        db.session.commit()
+        hw_id = hw.id
+    _login(client, email='judy@example.com', password='Pass1234')
+    csrf = _settings_csrf(client)
+    resp = client.post('/settings/delete', data={
+        'csrf_token': csrf,
+        'email': 'judy@example.com',
+    }, follow_redirects=False)
+    assert resp.status_code == 302
+    assert resp.headers.get('Location') == '/login'
+    with client.session_transaction() as sess:
+        assert sess.get('user_id') is None
+    with app.app_context():
+        assert User.query.filter_by(email='judy@example.com').first() is None
+        assert Homework.query.get(hw_id) is None
+    resp = _signup(client, email='judy@example.com', password='Secret1234', name='Judith')
+    assert resp.status_code == 302, resp.get_data(as_text=True)
+
+
+def test_settings_delete_wrong_email_rejected(app, client):
+    _make_user(app, email='judy@example.com', password='Pass1234', name='Judy')
+    _login(client, email='judy@example.com', password='Pass1234')
+    csrf = _settings_csrf(client)
+    resp = client.post('/settings/delete', data={
+        'csrf_token': csrf,
+        'email': 'wrong@example.com',
+    }, follow_redirects=True)
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert "doesn't match your account" in html
+    with app.app_context():
+        assert User.query.filter_by(email='judy@example.com').first() is not None
 
 
 # ---------------------------------------------------------------------------

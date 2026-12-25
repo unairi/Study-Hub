@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+{% from '_icons.html' import icon %}
+{% block title %}Settings{% endblock %}
+{% block stylesheets %}
+<link rel="stylesheet" href="/static/css/studyhub.css">
+{% endblock %}
+
+{% block content %}
+<div class="sh-settings">
+  <h1 class="sh-heading-1">{{ icon('settings', size=24) }}Settings</h1>
+  <p class="sh-text-muted sh-mono">Manage your account, classes, appearance and sign-out options.</p>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="sh-flash sh-flash--{{ category }}" role="alert">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <!-- Account: name, email, change password -->
+  <section class="sh-settings-section">
+    <h2>{{ icon('user', size=20) }}Account</h2>
+    <p>Your display name and email address. Changing your email or password requires your current password.</p>
+
+    <form method="post" action="{{ url_for('auth.settings_account') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="update_account">
+      <div class="sh-field">
+        <label class="sh-label" for="settings-name">Display name</label>
+        <input class="sh-input" id="settings-name" name="name" type="text"
+               value="{{ user.name or '' }}" autocomplete="name">
+      </div>
+      <div class="sh-field">
+        <label class="sh-label" for="settings-email">Email address</label>
+        <input class="sh-input" id="settings-email" name="email" type="email" inputmode="email"
+               autocomplete="email" value="{{ user.email or '' }}">
+      </div>
+      <div class="sh-field">
+        <label class="sh-label" for="settings-account-pw">Current password</label>
+        <input class="sh-input" id="settings-account-pw" name="current_password" type="password"
+               autocomplete="current-password">
+        <p class="sh-text-muted sh-mono">Needed to confirm the change.</p>
+      </div>
+      <button class="sh-btn sh-btn--primary" type="submit">Save account changes</button>
+    </form>
+
+    <hr class="sh-rule">
+
+    <form method="post" action="{{ url_for('auth.settings_account') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="change_password">
+      <div class="sh-field">
+        <label class="sh-label" for="settings-pw-current">Current password</label>
+        <input class="sh-input" id="settings-pw-current" name="current_password" type="password"
+               autocomplete="current-password" required>
+      </div>
+      <div class="sh-field">
+        <label class="sh-label" for="settings-pw-new">New password</label>
+        <input class="sh-input" id="settings-pw-new" name="new_password" type="password"
+               autocomplete="new-password" required>
+      </div>
+      <div class="sh-field">
+        <label class="sh-label" for="settings-pw-confirm">Confirm new password</label>
+        <input class="sh-input" id="settings-pw-confirm" name="confirm_password" type="password"
+               autocomplete="new-password" required>
+      </div>
+      <button class="sh-btn sh-btn--primary" type="submit">Change password</button>
+    </form>
+  </section>
+
+  <!-- My classes -->
+  <section class="sh-settings-section">
+    <h2>{{ icon('book', size=20) }}My classes</h2>
+    <p>Choose the IB subjects you're taking. This filters the Resources page. At least one is required.</p>
+
+    <div class="sh-field">
+      <label class="sh-label" for="settings-class-search">Search subjects</label>
+      <input class="sh-input" id="settings-class-search" type="search" placeholder="Filter subjects…"
+             aria-controls="settings-subjects" autocomplete="off">
+    </div>
+
+    <div class="sh-subjects" id="settings-subjects">
+      {% for group in groups %}
+        <div class="sh-subject-group" data-group="{{ group.key }}">
+          <h3 class="sh-group-title">{{ group.label }}</h3>
+          <div class="sh-subject-grid">
+            {% for subject in group.subjects %}
+              <label class="sh-subject-card" data-subject="{{ subject.slug | lower }}">
+                <input type="checkbox" name="classes" value="{{ subject.slug }}"
+                       {% if subject.slug in user.chosen_classes_list %}checked{% endif %}>
+                <span class="sh-subject-card__bd">
+                  <span class="sh-subject-card__icon">{{ icon(subject.icon, size=24) }}</span>
+                  <span class="sh-subject-card__name">{{ subject.name }}</span>
+                  <span class="sh-subject-card__meta sh-mono sh-text-muted">{{ subject.level | upper }}</span>
+                </span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <p class="sh-hint">Selected: <strong id="settings-selected-count">{{ (user.chosen_classes_list or [])|length }}</strong> &middot; at least one required</p>
+
+    <form method="post" action="{{ url_for('auth.settings_classes') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="sh-btn sh-btn--primary" type="submit">Save classes</button>
+    </form>
+  </section>
+
+  <!-- Appearance -->
+  <section class="sh-settings-section">
+    <h2>{{ icon('sun', size=20) }}Appearance</h2>
+    <p>Pick your theme. It is saved to your account and applied on every device you sign in on.</p>
+
+    <form method="post" action="{{ url_for('auth.settings_theme') }}" id="settings-theme-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="theme" id="settings-theme-value" value="{{ user.theme_pref or 'system' }}">
+      <div class="sh-theme-picker">
+        <button type="button" class="sh-theme-mode{{ ' sh-theme-mode--active' if (user.theme_pref or 'system') == 'light' else '' }}"
+                data-sh-theme-mode="light">
+          {{ icon('sun', size=18) }}<span>Light</span>
+        </button>
+        <button type="button" class="sh-theme-mode{{ ' sh-theme-mode--active' if (user.theme_pref or 'system') == 'dark' else '' }}"
+                data-sh-theme-mode="dark">
+          {{ icon('moon', size=18) }}<span>Dark</span>
+        </button>
+        <button type="button" class="sh-theme-mode{{ ' sh-theme-mode--active' if (user.theme_pref or 'system') == 'system' else '' }}"
+                data-sh-theme-mode="system">
+          {{ icon('clock', size=18) }}<span>System</span>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Sign out -->
+  <section class="sh-settings-section">
+    <h2>{{ icon('log-out', size=20) }}Sign out</h2>
+    <p>Sign out of Study Hub on this device.</p>
+    <form method="post" action="/logout">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="sh-btn sh-btn--ghost" type="submit">{{ icon('log-out', size=16) }}<span>Sign out</span></button>
+    </form>
+  </section>
+
+  <!-- Danger zone -->
+  <section class="sh-settings-section sh-settings-section--danger">
+    <h2>{{ icon('alert', size=20) }}Danger zone</h2>
+    <p>Deleting your account cannot be undone. Your homework and practice attempts will be removed and you will be signed out.</p>
+    <form method="post" action="{{ url_for('auth.settings_delete') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="sh-field">
+        <label class="sh-label" for="settings-delete-email">Type your email to confirm</label>
+        <input class="sh-input" id="settings-delete-email" name="email" type="email" inputmode="email"
+               autocomplete="email" required placeholder="you@school.edu">
+        <p class="sh-text-muted sh-mono">Must match {{ user.email }}.</p>
+      </div>
+      <button class="sh-btn sh-btn--danger" type="submit">{{ icon('trash', size=16) }}<span>Delete my account</span></button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  // ---- Class picker: live search + selected count (same as onboarding) ----
+  var container = document.getElementById('settings-subjects');
+  if (!container) {
+    return;
+  }
+  var checkboxes = container.querySelectorAll('input[name="classes"]');
+  var countEl = document.getElementById('settings-selected-count');
+  var search = document.getElementById('settings-class-search');
+
+  function updateCount() {
+    var n = 0;
+    checkboxes.forEach(function (cb) {
+      if (cb.checked) {
+        n += 1;
+      }
+    });
+    if (countEl) {
+      countEl.textContent = n;
+    }
+  }
+  checkboxes.forEach(function (cb) {
+    cb.addEventListener('change', updateCount);
+  });
+  updateCount();
+
+  if (search) {
+    search.addEventListener('input', function (event) {
+      var q = event.target.value.toLowerCase();
+      container.querySelectorAll('.sh-subject-group').forEach(function (group) {
+        var visible = false;
+        group.querySelectorAll('.sh-subject-card').forEach(function (card) {
+          var match = q === '' || card.textContent.toLowerCase().indexOf(q) !== -1;
+          card.style.display = match ? '' : 'none';
+          visible = visible || match;
+        });
+        group.style.display = visible ? '' : 'none';
+      });
+    });
+  }
+
+  // ---- Theme picker: persist to the account, then apply locally ----
+  var themeForm = document.getElementById('settings-theme-form');
+  var themeValue = document.getElementById('settings-theme-value');
+  var themeButtons = themeForm ? themeForm.querySelectorAll('.sh-theme-mode') : [];
+  function setActive(mode) {
+    themeButtons.forEach(function (b) {
+      var active = b.getAttribute('data-sh-theme-mode') === mode;
+      b.classList.toggle('sh-theme-mode--active', active);
+      b.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+  setActive(themeValue ? themeValue.value : 'system');
+  themeButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var mode = btn.getAttribute('data-sh-theme-mode');
+      if (!mode) {
+        return;
+      }
+      if (themeValue) {
+        themeValue.value = mode;
+      }
+      setActive(mode);
+      localStorage.setItem('sh-theme', mode);
+      if (window.StudyHub && window.StudyHub.applyTheme) {
+        window.StudyHub.applyTheme(mode);
+      }
+      var tokenEl = document.querySelector('meta[name="csrf-token"]');
+      var token = tokenEl ? tokenEl.getAttribute('content') : '';
+      window.apiFetch('/settings/theme', {
+        method: 'POST',
+        body: { theme: mode, csrf_token: token },
+      }).then(function (resp) {
+        if (!resp.ok) {
+          window.showToast('Could not save theme preference.', { type: 'error' });
+        }
+      });
+    });
+  });
+})();
+</script>
+{% endblock %}
