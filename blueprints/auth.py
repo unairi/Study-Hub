@@ -312,6 +312,7 @@ def onboarding():
     draft = session.setdefault('onboarding_draft', {'name': '', 'classes': []})
     if not draft.get('name') and user.name:
         draft['name'] = user.name
+    # Pre-select user's previously chosen classes if draft is empty
     if not draft.get('classes') and user.chosen_classes_list:
         draft['classes'] = list(user.chosen_classes_list)
     session['onboarding_draft'] = draft  # mark nested mutation as modified
@@ -349,17 +350,50 @@ def onboarding():
             return redirect(url_for('auth.onboarding') + '?step=1')
 
         if form_step == '2' and action == 'next':
-            classes = [c for c in request.form.getlist('classes') if c in valid_slugs]
+            # Get selected classes from form checkboxes
+            selected = [c for c in request.form.getlist('classes') if c in valid_slugs]
+            
+            # Apply level selection from radio buttons
+            # Build a slug-to-level mapping from the catalogue
+            catalogue = subjects()
+            level_map = {s['slug']: s['level'] for s in catalogue}
+            
+            # Adjust class slugs based on level selection from radio buttons
+            classes = []
+            for slug in selected:
+                level = level_map.get(slug)
+                # If a level radio was explicitly selected for this slug
+                radio_key_prefix = 'level_' + slug
+                radio_value = request.form.get(radio_key_prefix)
+                if radio_value in ('hl', 'sl'):
+                    # Use the selected level to determine the final slug
+                    if level == 'both':
+                        # For "both" subjects, the radio selection determines the level
+                        # Keep slug as-is but we track the choice
+                        pass  # Store slug as-is for backward compatibility
+                    elif level == 'hl' or level == 'sl':
+                        # For hl/sl subjects, ensure slug reflects the selected level
+                        if radio_value == 'hl' and not slug.endswith('-hl'):
+                            slug = slug + '-hl'
+                        elif radio_value == 'sl' and not slug.endswith('-sl'):
+                            slug = slug + '-sl'
+                classes.append(slug)
+            
             if not classes:
-                flash('Pick at least one class to continue.', 'error')
-                return render_template(
-                    'onboarding.html',
-                    step='2',
-                    draft=draft,
-                    groups=groups,
-                    subjects_by_slug=subjects_by_slug,
-                    user=user,
-                )
+                # If no classes selected via form, check if draft already has classes (e.g., from prior session)
+                if draft.get('classes'):
+                    classes = draft['classes']
+                else:
+                    flash('Pick at least one class to continue.', 'error')
+                    return render_template(
+                        'onboarding.html',
+                        step='2',
+                        draft=draft,
+                        groups=groups,
+                        subjects_by_slug=subjects_by_slug,
+                        user=user,
+                    )
+            
             draft['classes'] = classes
             session['onboarding_draft'] = draft
             session.modified = True
