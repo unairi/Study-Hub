@@ -347,10 +347,13 @@ def create_app():
         user_email = session.get('user_email', 'student@example.com')
         user_initials = user_name[:2].upper() if user_name else 'U'
         user_theme_pref = 'system'
+        profile_picture_url = None
         if user_id:
             user = db.session.get(User, user_id)
             if user and user.theme_pref:
                 user_theme_pref = user.theme_pref
+            if user and user.profile_picture_url:
+                profile_picture_url = user.profile_picture_url
 
         return dict(
             user_id=user_id,
@@ -358,6 +361,7 @@ def create_app():
             user_email=user_email,
             user_initials=user_initials,
             user_theme_pref=user_theme_pref,
+            profile_picture_url=profile_picture_url,
             csrf_token=csrf_token,
         )
 

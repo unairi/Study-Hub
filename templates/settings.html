@@ -109,6 +109,27 @@
     </form>
   </section>
 
+  <!-- Profile picture -->
+  <section class="sh-settings-section">
+    <h2>{{ icon('image', size=20) }}Profile picture</h2>
+    <p>Upload a profile picture to display across Study Hub.</p>
+
+    <form method="post" action="{{ url_for('auth.settings_profile_picture') }}" id="profile-picture-form" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="sh-field">
+        <label class="sh-label" for="profile-picture-input">Select image</label>
+        <input type="file" id="profile-picture-input" name="profile_picture" accept="image/*" style="display: none;">
+        <button class="sh-btn sh-btn--ghost sh-btn--small" type="button" id="profile-picture-browse">Browse...</button>
+      </div>
+      <div class="sh-field">
+        <label class="sh-label" for="profile-picture-preview">Preview</label>
+        <img id="profile-picture-preview" src="#" alt="Profile picture preview" style="display: none; max-width: 150px; max-height: 150px; border-radius: var(--sh-radius-pill); object-fit: cover;">
+      </div>
+      <p class="sh-text-muted sh-mono" id="profile-picture-filename">No file selected</p>
+      <button class="sh-btn sh-btn--primary" type="submit">Save profile picture</button>
+    </form>
+  </section>
+
   <!-- Appearance -->
   <section class="sh-settings-section">
     <h2>{{ icon('sun', size=20) }}Appearance</h2>
@@ -165,6 +186,50 @@
 {% block extra_js %}
 <script>
 (function () {
+  // ---- Profile picture upload ----
+  var profileForm = document.getElementById('profile-picture-form');
+  var fileInput = document.getElementById('profile-picture-input');
+  var preview = document.getElementById('profile-picture-preview');
+  var filenameEl = document.getElementById('profile-picture-filename');
+
+  if (!profileForm) {
+    return;
+  }
+
+  // File preview on change
+  fileInput.addEventListener('change', function () {
+    var file = fileInput.files[0];
+    if (!file) {
+      preview.style.display = 'none';
+      filenameEl.textContent = 'No file selected';
+      return;
+    }
+    // Validate image type
+    if (!file.type.startsWith('image/')) {
+      window.showToast('Please select a valid image file.', { type: 'error' });
+      fileInput.value = '';
+      preview.style.display = 'none';
+      filenameEl.textContent = 'No file selected';
+      return;
+    }
+    // Preview the image
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      preview.src = e.target.result;
+      preview.style.display = 'block';
+      filenameEl.textContent = file.name;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Browse button toggles the hidden file input
+  var browseBtn = document.getElementById('profile-picture-browse');
+  if (browseBtn) {
+    browseBtn.addEventListener('click', function () {
+      fileInput.click();
+    });
+  }
+
   // ---- Class picker: live search + selected count (same as onboarding) ----
   var container = document.getElementById('settings-subjects');
   if (!container) {

@@ -1,5 +1,67 @@
 {% extends "base.html" %}
 {% block title %}Dashboard{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const widgetPrefs = {{ widget_prefs | tojson | safe }};
+  const homeworkToggle = document.getElementById('toggle-homework');
+  const resourcesToggle = document.getElementById('toggle-resources');
+  const practiceStatsToggle = document.getElementById('toggle-practice-stats');
+
+  // Initialize toggles from saved preferences
+  function initToggles() {
+    if (homeworkToggle) homeworkToggle.checked = widgetPrefs.show_homework !== false;
+    if (resourcesToggle) resourcesToggle.checked = widgetPrefs.show_resources !== false;
+    if (practiceStatsToggle) practiceStatsToggle.checked = widgetPrefs.show_practice_stats !== false;
+  }
+
+  // Save widget preferences to API
+  function saveWidgetPreferences() {
+    const prefs = {
+      show_homework: homeworkToggle ? homeworkToggle.checked : true,
+      show_resources: resourcesToggle ? resourcesToggle.checked : true,
+      show_practice_stats: practiceStatsToggle ? practiceStatsToggle.checked : true,
+    };
+    fetch('/api/user/dashboard/widgets', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-CSRF-Token': '{{ csrf_token() }}',
+      },
+      body: JSON.stringify({ widget_prefs: prefs }),
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (!data.success) {
+        console.error('Failed to save widget preferences:', data);
+      }
+    })
+    .catch(error => {
+      console.error('Error saving widget preferences:', error);
+    });
+  }
+
+  // Toggle change handlers
+  function setupToggleHandlers() {
+    if (homeworkToggle) {
+      homeworkToggle.addEventListener('change', saveWidgetPreferences);
+    }
+    if (resourcesToggle) {
+      resourcesToggle.addEventListener('change', saveWidgetPreferences);
+    }
+    if (practiceStatsToggle) {
+      practiceStatsToggle.addEventListener('change', saveWidgetPreferences);
+    }
+  }
+
+  // Load preferences on page load and set up handlers
+  initToggles();
+  setupToggleHandlers();
+});
+</script>
+{% endblock %}
+
 {% block content %}
 
 <!-- Greeting: first name + today's date -->
@@ -7,6 +69,30 @@
   <div class="sh-container">
     <h1 class="sh-heading-1">Welcome back, {{ first_name }}</h1>
     <p class="sh-mono sh-text-muted">Today is {{ today_display }}</p>
+  </div>
+</section>
+
+<!-- Widget preferences -->
+<section class="sh-section" aria-labelledby="widgets-heading">
+  <div class="sh-container">
+    <div class="sh-section-head">
+      <h2 class="sh-heading-2" id="widgets-heading">Dashboard widgets</h2>
+      <p class="sh-mono sh-text-muted small">Customize which widgets appear on your dashboard.</p>
+    </div>
+    <div class="sh-widget-toggle-group">
+      <label class="sh-widget-toggle">
+        <input type="checkbox" id="toggle-homework" {{ 'checked' if widget_prefs.show_homework else '' }} />
+        <span>Upcoming homework</span>
+      </label>
+      <label class="sh-widget-toggle">
+        <input type="checkbox" id="toggle-resources" {{ 'checked' if widget_prefs.show_resources else '' }} />
+        <span>Resources count</span>
+      </label>
+      <label class="sh-widget-toggle">
+        <input type="checkbox" id="toggle-practice-stats" {{ 'checked' if widget_prefs.show_practice_stats else '' }} />
+        <span>Practice attempts stats</span>
+      </label>
+    </div>
   </div>
 </section>
 

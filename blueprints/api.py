@@ -1,10 +1,11 @@
 """API blueprint: homework CRUD, practice questions, user classes."""
 
 from datetime import datetime
+import json as _json
 from flask import Blueprint, jsonify, request, session
 
 from security import api_unauthorized, current_user
-from models import db, Homework
+from models import db, Homework, User
 
 api_bp = Blueprint('api', __name__)
 
@@ -122,3 +123,26 @@ def api_user_classes():
     user.chosen_classes_list = classes
     db.session.commit()
     return jsonify({'success': True, 'classes': user.chosen_classes_list})
+
+
+@api_bp.route('/api/user/dashboard/widgets', methods=['GET', 'POST'], endpoint='api_user_dashboard_widgets')
+@api_unauthorized
+def api_user_dashboard_widgets():
+    user = current_user()
+    if not user:
+        return jsonify({'error': 'unauthorized'}), 401
+    if request.method == 'GET':
+        return jsonify({
+            'success': True,
+            'widget_prefs': user.widget_prefs,
+        })
+    data = request.get_json() or {}
+    prefs = data.get('widget_prefs', {})
+    if not isinstance(prefs, dict):
+        return jsonify({'error': 'widget_prefs must be a dict'}), 400
+    user.widget_prefs = prefs
+    db.session.commit()
+    return jsonify({
+        'success': True,
+        'widget_prefs': user.widget_prefs,
+    })

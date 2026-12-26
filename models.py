@@ -110,6 +110,8 @@ class User(db.Model):
         db.Boolean, default=False, nullable=False, server_default=sa.false()
     )
     theme_pref = db.Column(db.String(20), default='system', nullable=False)  # 'light' | 'dark' | 'system'
+    widget_prefs = db.Column(db.Text, nullable=True)  # JSON string of widget visibility preferences
+    profile_picture_url = db.Column(db.String(256), nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
     
     def set_password(self, password):
@@ -157,6 +159,29 @@ class User(db.Model):
         valid_slugs = set(subject_slugs())
         slugs = [str(slug) for slug in (classes or []) if str(slug) in valid_slugs]
         self.chosen_classes = json.dumps(slugs)
+
+    @property
+    def widget_prefs(self):
+        """Get widget preferences as a dict (stored as JSON text)."""
+        if not self.widget_prefs:
+            return {
+                'show_homework': True,
+                'show_resources': True,
+                'show_practice_stats': True,
+            }
+        try:
+            return json.loads(self.widget_prefs)
+        except (ValueError, TypeError):
+            return {
+                'show_homework': True,
+                'show_resources': True,
+                'show_practice_stats': True,
+            }
+
+    @widget_prefs.setter
+    def widget_prefs(self, prefs):
+        """Store widget preferences as JSON text."""
+        self.widget_prefs = json.dumps(prefs or {})
 
 
 class PracticeAttempt(db.Model):

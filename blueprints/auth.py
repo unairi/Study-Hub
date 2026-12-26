@@ -5,6 +5,8 @@ via the ``require_csrf`` hook registered in ``app.py``.
 """
 
 from urllib.parse import urlparse
+import os
+from werkzeug.utils import secure_filename
 
 from flask import Blueprint, flash, jsonify, render_template, request, session, redirect, url_for
 
@@ -263,6 +265,126 @@ def settings_theme():
     user.theme_pref = theme
     db.session.commit()
     return jsonify({'success': True, 'theme': theme})
+
+
+@auth_bp.route('/customize', methods=['GET'], endpoint='customize')
+@login_required
+def customize():
+    """Customize page: all user preferences in one place."""
+    user = current_user()
+    if user is None:
+        session.clear()
+        return redirect(url_for('auth.login'))
+
+    catalogue = subjects()
+    groups = _onboarding_groups(catalogue)
+
+    return render_template(
+        'customize.html',
+        user=user,
+        groups=groups,
+        theme_pref=user.theme_pref or 'system',
+        chosen_classes=user.chosen_classes_list or [],
+        widget_prefs=user.widget_prefs,
+    )
+
+
+@auth_bp.route('/customize', methods=['POST'], endpoint='customize_save')
+@login_required
+def customize_save():
+    """Save all customization preferences."""
+    user = current_user()
+    if user is None:
+        session.clear()
+        return redirect(url_for('auth.login'))
+
+    # Handle profile picture
+    if 'profile_picture' in request.files:
+        from security import _save_profile_picture
+        result = _save_profile_picture(request.files['profile_picture'], user)
+        if result.get('ok'):
+            user.profile_picture_url = result['url']
+        else:
+            flash(result.get('err', 'Could not save profile picture.'), 'error')
+
+    # Handle name
+    name = (request.form.get('name') or '').strip()
+    if name:
+        user.name = name
+
+    # Handle theme
+    theme = (request.form.get('theme') or '').strip()
+    if theme in ('light', 'dark', 'system'):
+        user.theme_pref = theme
+
+    # Handle classes
+    catalogue = subjects()
+    valid_slugs = {s['slug'] for s in catalogue}
+    classes = [c for c in request.form.getlist('classes') if c in valid_slugs]
+    if classes:
+        user.chosen_classes_list = classes
+
+    # Handle widget preferences
+    widget_prefs = (request.form.get('widget_prefs') or '').strip()
+    if widget_prefs:
+        try:
+            import json
+            user.widget_prefs = widget_prefs
+        except (ValueError, TypeError):
+            pass
+
+    db.session.commit()
+    flash('Changes saved.', 'success')
+    return redirect(url_for('auth.settings'))
+
+
+def _save_profile_picture(file_storage, user):
+    """Save an uploaded profile picture and return the URL.
+
+    Saves to ``static/profile_pictures/`` with a unique filename.
+    Returns the static URL path (e.g. ``/static/profile_pictures/xxx.jpg``).
+    """
+    if not file_storage or not file_storage.filename:
+        return None
+    # Allow common image types only
+    allowed = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
+    ext = file_storage.filename.rsplit('.', 1)[-1].lower() if '.' in file_storage.filename else ''
+    if ext not in allowed:
+        return None
+    # Generate a unique filename based on user id and a timestamp/uuid
+    filename = f'user_{user.id}_profile.{ext}'
+    # Use a simple approach: append a random suffix to avoid collisions
+    import uuid
+    filename = f'user_{user.id}_{uuid.uuid4().hex[:8]}_profile.{ext}'
+    upload_dir = os.path.join('static', 'profile_pictures')
+    os.makedirs(upload_dir, exist_ok=True)
+    filepath = os.path.join(upload_dir, filename)
+    file_storage.save(filepath)
+    # Return a URL that works both locally and on Vercel.
+    # On Vercel, static files are served from the root /static/... path.
+    return f'/static/profile_pictures/{filename}'
+
+
+@auth_bp.route('/settings/profile-picture', methods=['POST'], endpoint='settings_profile_picture')
+@login_required
+def settings_profile_picture():
+    """Handle profile picture upload.
+
+    Expects a multipart/form-data POST with a file field named ``profile_picture``.
+    Returns JSON with the picture URL or error status.
+    """
+    user = current_user()
+    if user is None:
+        return jsonify({'error': 'unauthorized'}), 401
+
+    file_storage = request.files.get('profile_picture')
+    url = _save_profile_picture(file_storage, user)
+    if url is None:
+        return jsonify({'error': 'Invalid or missing file.'}), 400
+
+    user.profile_picture_url = url
+    db.session.commit()
+    return jsonify({'success': True, 'url': url})
 
 
 @auth_bp.route('/settings/delete', methods=['POST'], endpoint='settings_delete')

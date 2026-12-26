@@ -163,3 +163,34 @@ def delete_account(user, confirm_email):
     db.session.delete(user)
     db.session.commit()
     return True, None
+
+
+def _save_profile_picture(file_storage, user):
+    """Save a uploaded profile picture for a user.
+
+    Validates file type, generates a unique filename, saves to
+    ``static/profile_pictures/``, and returns ``(ok, url)`` or ``(err, None)``.
+    """
+    import os
+    from werkzeug.utils import secure_filename
+    from models import db
+
+    # Validate file type
+    allowed = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
+    filename = secure_filename(file_storage.filename or '')
+    if not filename:
+        return False, 'No filename.'
+    ext = filename.rsplit('.', 1)[1].lower() if '.' in filename else ''
+    if ext not in allowed:
+        return False, f'Invalid file type. Allowed: {", ".join(allowed)}'
+
+    # Generate unique filename: user_{id}_{uuid}.{ext}
+    import uuid
+    unique_name = f'user_{user.id}_{uuid.uuid4().hex[:8]}.{ext}'
+    upload_dir = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'static', 'profile_pictures')
+    os.makedirs(upload_dir, exist_ok=True)
+    file_path = os.path.join(upload_dir, unique_name)
+    file_storage.save(file_path)
+
+    url = f'/static/profile_pictures/{unique_name}'
+    return True, url
