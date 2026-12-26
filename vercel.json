@@ -2,5 +2,9 @@
   "buildCommand": "pip install -r requirements.txt",
   "outputDirectory": ".",
   "framework": "flask",
-  "functions": "vercel.py"
+  "functions": {
+    "vercel.py": {
+      "runtime": "python3.12"
+    }
+  }
 }
