@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="{{ csrf_token() }}">
     {% if user_id %}<meta name="sh-theme-server" content="{{ user_theme_pref }}">{% endif %}
     <title>{% block title %}Study Hub{% endblock %} – Study Hub by Unai</title>
     {% block stylesheets %}
@@ -80,7 +79,7 @@
                     </button>
                     <div class="sh-menu" hidden>
                         <form method="post" action="/logout" class="sh-menu-item--form">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="hidden" name="csrf_token" value="placeholder">
                             <button type="submit">{{ icon('log-out', size=16) }}<span>Sign out</span></button>
                         </form>
                         <a class="sh-menu-item" href="/customize">{{ icon('settings', size=16) }}<span>Customize</span></a>
@@ -135,7 +134,7 @@
         </div>
         <div class="sh-drawer-section">
             <form method="post" action="/logout" class="sh-drawer-item sh-drawer-item--danger sh-drawer-item--form">
-                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" name="csrf_token" value="placeholder">
                 <button type="submit" class="sh-drawer-item__btn">{{ icon('log-out') }}<span>Sign out</span></button>
             </form>
         </div>
