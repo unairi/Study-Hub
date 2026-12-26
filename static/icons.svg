@@ -198,6 +198,21 @@
     <path d="M4.47 5H19.53a4 4 0 0 0-3.53 1.87M10 15l-3-3 3-3 3 3 3-3 3 3L14 15z"/>
   </symbol>
 
+  <symbol id="icon-math" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="12" y1="1" x2="12" y2="23"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+    <line x1="1" y1="12" x2="3" y2="12"/>
+    <line x1="21" y1="12" x2="23" y2="12"/>
+  </symbol>
+
+  <symbol id="icon-science" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"/>
+    <line x1="12" y1="8" x2="12" y2="12"/>
+    <line x1="12" y1="16" x2="12" y2="16"/>
+    <path d="M8 14h8"/>
+  </symbol>
+
   <symbol id="icon-ee" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <rect x="8" y="3" width="8" height="18" rx="1" ry="1"/>
     <path d="M12 3v18M8 12h8"/>
@@ -208,5 +223,20 @@
     <circle cx="12" cy="12" r="2"/>
     <circle cx="18" cy="12" r="2"/>
     <path d="M4 12h2M10 12h4M18 12h2"/>
+  </symbol>
+
+  <symbol id="icon-geography" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 7h10a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2H7"/>
+    <path d="M7 17h10"/>
+    <line x1="12" y1="3" x2="12" y2="11"/>
+    <line x1="12" y1="13" x2="12" y2="21"/>
+  </symbol>
+
+  <symbol id="icon-history" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="10" r="7"/>
+    <line x1="12" y1="3" x2="12" y2="10"/>
+    <line x1="12" y1="20" x2="12" y2="21"/>
+    <path d="M7 13h2a4 4 0 0 1 4 4v1a4 4 0 0 1-4-4H7z"/>
+    <path d="M17 13h2a4 4 0 0 1 4 4v1a4 4 0 0 1-4-4h-2z"/>
   </symbol>
 </svg>

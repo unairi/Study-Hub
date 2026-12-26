@@ -379,20 +379,19 @@ def onboarding():
                             slug = slug + '-sl'
                 classes.append(slug)
             
-            if not classes:
-                # If no classes selected via form, check if draft already has classes (e.g., from prior session)
-                if draft.get('classes'):
-                    classes = draft['classes']
-                else:
-                    flash('Pick at least one class to continue.', 'error')
-                    return render_template(
-                        'onboarding.html',
-                        step='2',
-                        draft=draft,
-                        groups=groups,
-                        subjects_by_slug=subjects_by_slug,
-                        user=user,
-                    )
+            if not classes and not draft.get('classes'):
+                flash('Pick at least one class to continue.', 'error')
+                return render_template(
+                    'onboarding.html',
+                    step='2',
+                    draft=draft,
+                    groups=groups,
+                    subjects_by_slug=subjects_by_slug,
+                    user=user,
+                )
+            elif not classes and draft.get('classes'):
+                # Use draft classes if form has none (e.g., returning user)
+                classes = draft['classes']
             
             draft['classes'] = classes
             session['onboarding_draft'] = draft
