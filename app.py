@@ -267,20 +267,29 @@ def create_app():
         database_url = database_url.replace('postgres://', 'postgresql://', 1)
 
     app_dir = os.path.dirname(os.path.abspath(__file__))
-    default_db_uri = 'sqlite:///' + os.path.join(app_dir, 'instance', 'study_hub.db')
+    if os.environ.get('VERCEL') == '1':
+        # On Vercel, the filesystem is read-only except /tmp.
+        # Use /tmp for SQLite fallback (not recommended for production; set DATABASE_URL).
+        default_db_uri = 'sqlite:////tmp/study_hub.db'
+    else:
+        default_db_uri = 'sqlite:///' + os.path.join(app_dir, 'instance', 'study_hub.db')
     app.config['SQLALCHEMY_DATABASE_URI'] = database_url or default_db_uri
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
     db.init_app(app)
     Migrate(app, db)
-
+    
     # CSRF protection for state-changing requests (POST/PUT/PATCH/DELETE).
     require_csrf(app)
-
-    # Ensure instance folder exists
-    os.makedirs(os.path.join(app_dir, 'instance'), exist_ok=True)
+    
+    # Ensure instance folder exists (only for local development)
+    if os.environ.get('VERCEL') != '1':
+        os.makedirs(os.path.join(app_dir, 'instance'), exist_ok=True)
 
     with app.app_context():
-        db.create_all()
+        try:
+            db.create_all()
+        except Exception as e:
+            print(f"Warning: Could not create database tables: {e}")
 
     # Register all blueprints (route definitions live in blueprints/*.py)
     register_blueprints(app)
